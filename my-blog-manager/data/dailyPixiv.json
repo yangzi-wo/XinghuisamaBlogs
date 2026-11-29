@@ -1,11 +1,11 @@
 {
   "updatedAt": "2026.11.30",
   "rankingDate": "2026.11.28",
-  "count": 29,
+  "count": 30,
   "items": [
     {
       "id": "152587659",
-      "rank": 1,
+      "rank": 37,
       "title": "博麗霊夢",
       "artist": "雨音🌧️",
       "artistId": "90975824",
@@ -25,7 +25,7 @@
     },
     {
       "id": "152563241",
-      "rank": 2,
+      "rank": 4,
       "title": "別の世界の一瞬",
       "artist": "torino",
       "artistId": "1960050",
@@ -46,7 +46,7 @@
     },
     {
       "id": "152526839",
-      "rank": 3,
+      "rank": 5,
       "title": "けいおん!の唯ちゃん",
       "artist": "CORE",
       "artistId": "11211325",
@@ -67,7 +67,7 @@
     },
     {
       "id": "152563229",
-      "rank": 4,
+      "rank": 6,
       "title": "気づいて",
       "artist": "Re°",
       "artistId": "1243903",
@@ -84,7 +84,7 @@
     },
     {
       "id": "152528969",
-      "rank": 5,
+      "rank": 7,
       "title": "涂山小玉",
       "artist": "Criin",
       "artistId": "4460847",
@@ -100,11 +100,11 @@
       "width": 1485,
       "height": 2100,
       "date": "2026年11月27日 01:02",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
       "id": "152526513",
-      "rank": 6,
+      "rank": 8,
       "title": "アリス（天使）＆ロス（悪魔）",
       "artist": "Rosuuri",
       "artistId": "2993192",
@@ -121,7 +121,7 @@
     },
     {
       "id": "152542215",
-      "rank": 7,
+      "rank": 10,
       "title": ":D",
       "artist": "SWKL:D",
       "artistId": "56627683",
@@ -140,7 +140,7 @@
     },
     {
       "id": "152547508",
-      "rank": 8,
+      "rank": 11,
       "title": "格爾黛",
       "artist": "儒宅 Ruzhai",
       "artistId": "12539859",
@@ -157,11 +157,11 @@
       "width": 900,
       "height": 1233,
       "date": "2026年11月27日 18:00",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
       "id": "152529569",
-      "rank": 9,
+      "rank": 12,
       "title": "Marian",
       "artist": "Ursica@お仕事募集中",
       "artistId": "28458531",
@@ -178,11 +178,11 @@
       "width": 2497,
       "height": 3279,
       "date": "2026年11月27日 01:23",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
       "id": "152565915",
-      "rank": 10,
+      "rank": 15,
       "title": "最高の友達",
       "artist": "Nun Nu",
       "artistId": "23395092",
@@ -203,7 +203,7 @@
     },
     {
       "id": "152562509",
-      "rank": 11,
+      "rank": 16,
       "title": "姉妹百合まとめ5┊あおまい",
       "artist": "紫藤唯@お仕事募集中",
       "artistId": "14789100",
@@ -224,7 +224,7 @@
     },
     {
       "id": "152543565",
-      "rank": 12,
+      "rank": 17,
       "title": "画点御姐",
       "artist": "红油奇亚籽",
       "artistId": "94520296",
@@ -244,8 +244,29 @@
       "isSensitive": false
     },
     {
+      "id": "152536260",
+      "rank": 18,
+      "title": "メルメタルモチーフの騎士（ポケモン）",
+      "artist": "SukeP（すけぴー）",
+      "artistId": "36428089",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/16/25/31/152536260_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/16/25/31/152536260_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152536260",
+      "tags": [
+        "メルメタル",
+        "ポケモン",
+        "ポケットモンスター",
+        "厚塗り",
+        "騎士"
+      ],
+      "width": 3659,
+      "height": 5003,
+      "date": "2026年11月27日 08:28",
+      "isSensitive": false
+    },
+    {
       "id": "152592871",
-      "rank": 13,
+      "rank": 19,
       "title": "アズールプロミリア-塗山小玉",
       "artist": "MeioN",
       "artistId": "5271609",
@@ -262,11 +283,11 @@
       "width": 1800,
       "height": 2560,
       "date": "2026年11月28日 19:36",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
       "id": "152526299",
-      "rank": 14,
+      "rank": 20,
       "title": "薄暮の遊息",
       "artist": "防人",
       "artistId": "211515",
@@ -287,7 +308,7 @@
     },
     {
       "id": "152550274",
-      "rank": 15,
+      "rank": 21,
       "title": "時のジンベイザメ-星の海-",
       "artist": "まころん夏コミC48土お52日",
       "artistId": "54390221",
@@ -308,7 +329,7 @@
     },
     {
       "id": "152541917",
-      "rank": 16,
+      "rank": 22,
       "title": "同游（2026 remake）",
       "artist": "霖晴Phosphorus",
       "artistId": "105995704",
@@ -329,7 +350,7 @@
     },
     {
       "id": "152570926",
-      "rank": 17,
+      "rank": 23,
       "title": "Hsin",
       "artist": "猫打",
       "artistId": "3259336",
@@ -346,260 +367,259 @@
       "width": 2000,
       "height": 3000,
       "date": "2026年11月28日 04:40",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
-      "id": "98312207",
-      "rank": 18,
-      "title": "一果ちゃん二枚目（リクエスト）",
-      "artist": "狐狸fuli",
-      "artistId": "52325080",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2022/05/13/16/37/51/98312207_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2022/05/13/16/37/51/98312207_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/98312207",
-      "tags": [
-        "R-18",
-        "であいもん",
-        "相合之物",
-        "雪平一果",
-        "Itsuka Yikihira"
-      ],
-      "width": 2480,
-      "height": 3508,
-      "date": "2026.11.30",
-      "isSensitive": false
-    },
-    {
-      "id": "133040044",
+      "id": "150064940",
       "rank": 19,
-      "title": "総集編DLsite版発売開始しました。",
-      "artist": "呉マサヒロ",
-      "artistId": "18158",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2025/07/24/00/01/19/133040044_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2025/07/24/00/01/19/133040044_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/133040044",
+      "title": "Don’t make me wait, okay?",
+      "artist": "Kangbus",
+      "artistId": "29493124",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/09/24/23/00/12/150064940_p1_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2026/09/24/23/00/12/150064940_p1_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/150064940",
       "tags": [
         "R-18",
-        "オリジナル",
-        "原创",
-        "極上の乳",
-        "极上乳房"
+        "UmARTi",
+        "Vチューバー",
+        "Virtual YouTuber",
+        "ガラス越し"
       ],
-      "width": 980,
-      "height": 1334,
+      "width": 1169,
+      "height": 1654,
       "date": "2026.11.30",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
-      "id": "111183471",
+      "id": "108544094",
       "rank": 20,
-      "title": "お祭りアコちゃん",
-      "artist": "ラマンダ",
-      "artistId": "5587361",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2023/08/26/22/11/12/111183471_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2023/08/26/22/11/12/111183471_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/111183471",
+      "title": "Bunny Girl // Marin Kitagawa",
+      "artist": "Apel | AI Art",
+      "artistId": "89129423",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2023/05/29/15/44/52/108544094_p2_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2023/05/29/15/44/52/108544094_p2_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/108544094",
       "tags": [
         "R-18",
-        "ブルーアーカイブ",
-        "碧蓝档案",
-        "天雨アコ",
-        "Ako Amau"
+        "Girl",
+        "腋",
+        "腋下",
+        "巨乳"
       ],
-      "width": 4299,
-      "height": 6071,
+      "width": 960,
+      "height": 1280,
       "date": "2026.11.30",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
-      "id": "89682678",
+      "id": "97149688",
       "rank": 21,
-      "title": "チルノ、大妖精",
-      "artist": "捺",
-      "artistId": "53595775",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2021/05/08/04/08/51/89682678_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2021/05/08/04/08/51/89682678_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/89682678",
-      "tags": [
-        "R-18",
-        "東方",
-        "东方",
-        "東方Project",
-        "东方Project"
-      ],
-      "width": 3035,
-      "height": 2149,
-      "date": "2026.11.30",
-      "isSensitive": false
-    },
-    {
-      "id": "95113029",
-      "rank": 22,
-      "title": "オ〇ロ・クロニー　競技服",
-      "artist": "黒い砂🔞",
-      "artistId": "60170970",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2021/12/29/19/31/53/95113029_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2021/12/29/19/31/53/95113029_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/95113029",
-      "tags": [
-        "R-18",
-        "バーチャルYouTuber",
-        "虚拟主播",
-        "VTuber",
-        "virtual YouTuber"
-      ],
-      "width": 2133,
-      "height": 1600,
-      "date": "2026.11.30",
-      "isSensitive": false
-    },
-    {
-      "id": "98786446",
-      "rank": 23,
-      "title": "【強化人類アムネロ】いないいないバァ【ぱい】",
-      "artist": "ひょころー",
-      "artistId": "21637188",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2022/06/03/00/30/12/98786446_p1_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2022/06/03/00/30/12/98786446_p1_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/98786446",
+      "title": "ガーターベルトしか勝たん…",
+      "artist": "としぞう",
+      "artistId": "13835102",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2022/03/25/00/00/44/97149688_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2022/03/25/00/00/44/97149688_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/97149688",
       "tags": [
         "R-18",
         "オリジナル",
         "原创",
-        "創作",
-        "おっぱい"
+        "ロリ",
+        "萝莉"
       ],
-      "width": 1233,
-      "height": 1752,
+      "width": 2236,
+      "height": 3613,
       "date": "2026.11.30",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
-      "id": "85000529",
+      "id": "122608471",
+      "rank": 22,
+      "title": "Illya 🐱",
+      "artist": "まぐろ２７",
+      "artistId": "24417561",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2024/09/20/19/23/22/122608471_p1_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2024/09/20/19/23/22/122608471_p1_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/122608471",
+      "tags": [
+        "R-18",
+        "イリヤスフィール・フォン・アインツベルン",
+        "伊莉雅丝菲尔・冯・爱因兹贝伦",
+        "プリズマ☆イリヤ",
+        "魔法少女☆伊莉雅"
+      ],
+      "width": 924,
+      "height": 1796,
+      "date": "2026.11.30",
+      "isSensitive": true
+    },
+    {
+      "id": "130761450",
+      "rank": 23,
+      "title": "コミティア新刊表紙",
+      "artist": "いちはや",
+      "artistId": "10704",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2025/05/24/20/04/58/130761450_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2025/05/24/20/04/58/130761450_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/130761450",
+      "tags": [
+        "R-18",
+        "ロリ",
+        "萝莉",
+        "ぱんつ",
+        "胖次"
+      ],
+      "width": 533,
+      "height": 746,
+      "date": "2026.11.30",
+      "isSensitive": true
+    },
+    {
+      "id": "97403906",
       "rank": 24,
-      "title": "随便白嫖的抱枕系列3——芭芭拉冲鸭！",
-      "artist": "Junp.bit",
-      "artistId": "13728935",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2020/10/14/01/44/47/85000529_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2020/10/14/01/44/47/85000529_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/85000529",
+      "title": "クラスの男子の家に遊びに来た周防桃子さん",
+      "artist": "セネトです",
+      "artistId": "6102855",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2022/04/04/18/27/25/97403906_p1_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2022/04/04/18/27/25/97403906_p1_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/97403906",
       "tags": [
         "R-18",
-        "抱き枕",
-        "抱枕",
-        "芭芭拉",
-        "Barbara"
+        "アイドルマスターミリオンライブ!",
+        "偶像大师 百万人演唱会!",
+        "周防桃子",
+        "Momoko Suou"
       ],
-      "width": 4841,
-      "height": 2480,
+      "width": 1500,
+      "height": 1200,
       "date": "2026.11.30",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
-      "id": "112362732",
+      "id": "101664883",
       "rank": 25,
-      "title": "할머니 3돌",
-      "artist": "skyhood",
-      "artistId": "16794224",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2023/10/08/03/22/20/112362732_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2023/10/08/03/22/20/112362732_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/112362732",
+      "title": "久违的涩涩",
+      "artist": "Loran",
+      "artistId": "18851282",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2022/10/03/20/38/15/101664883_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2022/10/03/20/38/15/101664883_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/101664883",
       "tags": [
         "R-18",
-        "girl",
-        "原神",
-        "Genshin Impact",
-        "GenshinImpact"
+        "萝莉",
+        "loli",
+        "双马尾",
+        "twin pig tails"
       ],
-      "width": 2030,
-      "height": 4008,
+      "width": 1476,
+      "height": 3149,
       "date": "2026.11.30",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
-      "id": "145434939",
+      "id": "126591490",
       "rank": 26,
-      "title": "Etna",
-      "artist": "Hirosochi",
-      "artistId": "26157153",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/05/31/17/55/36/145434939_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2026/05/31/17/55/36/145434939_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/145434939",
+      "title": "Astra Yao",
+      "artist": "MSK",
+      "artistId": "2864095",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2025/01/26/17/00/08/126591490_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2025/01/26/17/00/08/126591490_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/126591490",
       "tags": [
         "R-18",
-        "エトナ",
-        "艾多娜",
-        "ディスガイア",
-        "魔界战记"
+        "巨乳",
+        "large breasts",
+        "アストラ・ヤオ",
+        "zzzero"
       ],
-      "width": 1152,
-      "height": 1792,
+      "width": 900,
+      "height": 1390,
       "date": "2026.11.30",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
-      "id": "100896573",
+      "id": "124847497",
       "rank": 27,
-      "title": "Barbara",
-      "artist": "鶸虫wolm",
-      "artistId": "6048589",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2022/08/31/19/12/27/100896573_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2022/08/31/19/12/27/100896573_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/100896573",
+      "title": "チャイナぐだ子搾精",
+      "artist": "MだSたろう",
+      "artistId": "3316400",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2024/12/03/00/03/09/124847497_p6_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2024/12/03/00/03/09/124847497_p6_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/124847497",
       "tags": [
         "R-18",
-        "Genshin",
-        "Barbara",
-        "バーバラ(原神)",
-        "芭芭拉（原神）"
+        "Fate/GrandOrder",
+        "命运－冠位指定",
+        "FGO",
+        "Fate/Grand Order"
       ],
-      "width": 1063,
-      "height": 1772,
+      "width": 1803,
+      "height": 2528,
       "date": "2026.11.30",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
-      "id": "149428101",
+      "id": "80005869",
       "rank": 28,
-      "title": "ナースチノちゃん",
-      "artist": "タク道",
-      "artistId": "7774279",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/09/08/19/15/35/149428101_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2026/09/08/19/15/35/149428101_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/149428101",
+      "title": "天火",
+      "artist": "˚☼。",
+      "artistId": "10013868",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2020/03/09/19/49/59/80005869_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2020/03/09/19/49/59/80005869_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/80005869",
       "tags": [
         "R-18",
-        "ごちうさ",
-        "点兔",
-        "香風智乃",
-        "香风智乃"
+        "アークナイツ",
+        "明日方舟",
+        "Arknights",
+        "天火"
       ],
       "width": 1000,
-      "height": 1414,
+      "height": 1352,
       "date": "2026.11.30",
-      "isSensitive": false
+      "isSensitive": true
     },
     {
-      "id": "138667393",
+      "id": "140584271",
       "rank": 29,
-      "title": "CP",
-      "artist": "KuroiDa",
-      "artistId": "10832431",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2025/12/16/14/09/02/138667393_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2025/12/16/14/09/02/138667393_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/138667393",
+      "title": "千夏裏アカ",
+      "artist": "NC731",
+      "artistId": "3372346",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/01/31/12/11/38/140584271_p1_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2026/01/31/12/11/38/140584271_p1_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/140584271",
       "tags": [
         "R-18",
-        "pixivSnowEffect",
         "女の子",
         "女孩子",
-        "双马尾"
+        "ロリ",
+        "萝莉"
       ],
-      "width": 4264,
-      "height": 2400,
+      "width": 579,
+      "height": 819,
       "date": "2026.11.30",
-      "isSensitive": false
+      "isSensitive": true
+    },
+    {
+      "id": "94915696",
+      "rank": 30,
+      "title": "圣诞快乐啊",
+      "artist": "画画的阿洛",
+      "artistId": "69525917",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2021/12/21/16/15/53/94915696_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2021/12/21/16/15/53/94915696_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/94915696",
+      "tags": [
+        "R-18",
+        "插画",
+        "illustration",
+        "女の子",
+        "女孩子"
+      ],
+      "width": 1480,
+      "height": 2086,
+      "date": "2026.11.30",
+      "isSensitive": true
     }
-  ],
-  "curated": true
+  ]
 }
