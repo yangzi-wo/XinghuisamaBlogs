@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, PanInfo } from 'framer-motion';
 import { siteConfig } from '../siteConfig';
 import AuthWidget from './AuthWidget';
+import AnnouncementInbox from './AnnouncementInbox';
 
 export default function Navbar() {
   const [showNav, setShowNav] = useState(true);
@@ -112,14 +113,18 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <AuthWidget />
+            <div className="flex items-center gap-2.5">
+              <AnnouncementInbox />
+              <AuthWidget />
+            </div>
           </nav>
         </div>
       </header>
 
-      {/* 📱 手机端：右上角固定在页面顶部的登录/签到入口 + 可拖拽吸附的触发球 */}
+      {/* 📱 手机端：右上角固定在页面顶部的登录/签到入口 + 公告收件箱 + 可拖拽吸附的触发球 */}
       <div className="md:hidden">
-        <div className="absolute top-4 right-4 z-[60]">
+        <div className="absolute top-4 right-4 z-[60] flex items-center gap-2">
+          <AnnouncementInbox />
           <AuthWidget />
         </div>
         <motion.button

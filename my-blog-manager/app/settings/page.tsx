@@ -17,6 +17,7 @@ import DisplaySection from '../../components/settings/DisplaySection';
 import DanmakuSection from '../../components/settings/DanmakuSection';
 import FooterSection from '../../components/settings/FooterSection';
 import StorageSection from '../../components/settings/StorageSection';
+import AnnouncementSection from '../../components/settings/AnnouncementSection';
 
 function SettingsContent() {
   const { operations, addOperation } = useOperations();
@@ -27,7 +28,7 @@ function SettingsContent() {
   useEffect(() => {
     const readTab = () => {
       const tab = new URLSearchParams(window.location.search).get('tab');
-      if (tab && ['profile', 'display', 'background', 'music', 'footer', 'danmaku', 'repo', 'briefing', 'storage'].includes(tab)) {
+      if (tab && ['profile', 'display', 'background', 'music', 'footer', 'danmaku', 'announcements', 'repo', 'briefing', 'storage'].includes(tab)) {
         setActiveTab(tab);
         if (tab === 'briefing') setBriefingVisited(true);
       }
@@ -225,6 +226,7 @@ function SettingsContent() {
     { id: 'music', name: '音乐播放设置', icon: '🎵' },
     { id: 'footer', name: '首页底部设置', icon: '🧩' },
     { id: 'danmaku', name: '全站弹幕设置', icon: '⚡' },
+    { id: 'announcements', name: '网站维护公告', icon: '📢' },
     { id: 'storage', name: '存储空间', icon: '📦' },
     { id: 'repo', name: '项目仓库设置', icon: '🚀' },
   ];
@@ -269,6 +271,7 @@ function SettingsContent() {
               {activeTab === 'music' && <MusicSection key="music" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} showToast={showToast} />}
               {activeTab === 'footer' && <FooterSection key="footer" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} />}
               {activeTab === 'danmaku' && <DanmakuSection key="danmaku" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} />}
+              {activeTab === 'announcements' && <AnnouncementSection key="announcements" showToast={showToast} />}
 
               {activeTab === 'repo' && backendMode === 'live' && <RepoSection key="repo" />}
             </AnimatePresence>
