@@ -1,11 +1,11 @@
 {
   "updatedAt": "2026.11.30",
   "rankingDate": "2026.11.28",
-  "count": 30,
+  "count": 27,
   "items": [
     {
       "id": "152587659",
-      "rank": 37,
+      "rank": 1,
       "title": "博麗霊夢",
       "artist": "雨音🌧️",
       "artistId": "90975824",
@@ -25,7 +25,7 @@
     },
     {
       "id": "152563241",
-      "rank": 4,
+      "rank": 2,
       "title": "別の世界の一瞬",
       "artist": "torino",
       "artistId": "1960050",
@@ -46,7 +46,7 @@
     },
     {
       "id": "152526839",
-      "rank": 5,
+      "rank": 3,
       "title": "けいおん!の唯ちゃん",
       "artist": "CORE",
       "artistId": "11211325",
@@ -67,7 +67,7 @@
     },
     {
       "id": "152563229",
-      "rank": 6,
+      "rank": 4,
       "title": "気づいて",
       "artist": "Re°",
       "artistId": "1243903",
@@ -84,7 +84,7 @@
     },
     {
       "id": "152528969",
-      "rank": 7,
+      "rank": 5,
       "title": "涂山小玉",
       "artist": "Criin",
       "artistId": "4460847",
@@ -100,11 +100,11 @@
       "width": 1485,
       "height": 2100,
       "date": "2026年11月27日 01:02",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152526513",
-      "rank": 8,
+      "rank": 6,
       "title": "アリス（天使）＆ロス（悪魔）",
       "artist": "Rosuuri",
       "artistId": "2993192",
@@ -121,7 +121,7 @@
     },
     {
       "id": "152542215",
-      "rank": 10,
+      "rank": 7,
       "title": ":D",
       "artist": "SWKL:D",
       "artistId": "56627683",
@@ -140,7 +140,7 @@
     },
     {
       "id": "152547508",
-      "rank": 11,
+      "rank": 8,
       "title": "格爾黛",
       "artist": "儒宅 Ruzhai",
       "artistId": "12539859",
@@ -157,11 +157,11 @@
       "width": 900,
       "height": 1233,
       "date": "2026年11月27日 18:00",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152529569",
-      "rank": 12,
+      "rank": 9,
       "title": "Marian",
       "artist": "Ursica@お仕事募集中",
       "artistId": "28458531",
@@ -178,11 +178,11 @@
       "width": 2497,
       "height": 3279,
       "date": "2026年11月27日 01:23",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152565915",
-      "rank": 15,
+      "rank": 10,
       "title": "最高の友達",
       "artist": "Nun Nu",
       "artistId": "23395092",
@@ -203,7 +203,7 @@
     },
     {
       "id": "152562509",
-      "rank": 16,
+      "rank": 11,
       "title": "姉妹百合まとめ5┊あおまい",
       "artist": "紫藤唯@お仕事募集中",
       "artistId": "14789100",
@@ -224,7 +224,7 @@
     },
     {
       "id": "152543565",
-      "rank": 17,
+      "rank": 12,
       "title": "画点御姐",
       "artist": "红油奇亚籽",
       "artistId": "94520296",
@@ -244,29 +244,8 @@
       "isSensitive": false
     },
     {
-      "id": "152536260",
-      "rank": 18,
-      "title": "メルメタルモチーフの騎士（ポケモン）",
-      "artist": "SukeP（すけぴー）",
-      "artistId": "36428089",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/16/25/31/152536260_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/16/25/31/152536260_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152536260",
-      "tags": [
-        "メルメタル",
-        "ポケモン",
-        "ポケットモンスター",
-        "厚塗り",
-        "騎士"
-      ],
-      "width": 3659,
-      "height": 5003,
-      "date": "2026年11月27日 08:28",
-      "isSensitive": false
-    },
-    {
       "id": "152592871",
-      "rank": 19,
+      "rank": 13,
       "title": "アズールプロミリア-塗山小玉",
       "artist": "MeioN",
       "artistId": "5271609",
@@ -286,50 +265,8 @@
       "isSensitive": true
     },
     {
-      "id": "152526299",
-      "rank": 20,
-      "title": "薄暮の遊息",
-      "artist": "防人",
-      "artistId": "211515",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/00/00/26/152526299_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/00/00/26/152526299_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152526299",
-      "tags": [
-        "オリジナル",
-        "女の子",
-        "風景",
-        "空",
-        "雲"
-      ],
-      "width": 945,
-      "height": 1680,
-      "date": "2026年11月27日 00:00",
-      "isSensitive": false
-    },
-    {
-      "id": "152550274",
-      "rank": 21,
-      "title": "時のジンベイザメ-星の海-",
-      "artist": "まころん夏コミC48土お52日",
-      "artistId": "54390221",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/19/10/00/152550274_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/19/10/00/152550274_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152550274",
-      "tags": [
-        "風景",
-        "背景",
-        "イラスト",
-        "オリジナル",
-        "創作"
-      ],
-      "width": 6438,
-      "height": 8891,
-      "date": "2026年11月27日 19:10",
-      "isSensitive": false
-    },
-    {
       "id": "152541917",
-      "rank": 22,
+      "rank": 14,
       "title": "同游（2026 remake）",
       "artist": "霖晴Phosphorus",
       "artistId": "105995704",
@@ -350,7 +287,7 @@
     },
     {
       "id": "152570926",
-      "rank": 23,
+      "rank": 15,
       "title": "Hsin",
       "artist": "猫打",
       "artistId": "3259336",
@@ -371,7 +308,7 @@
     },
     {
       "id": "150064940",
-      "rank": 19,
+      "rank": 16,
       "title": "Don’t make me wait, okay?",
       "artist": "Kangbus",
       "artistId": "29493124",
@@ -392,7 +329,7 @@
     },
     {
       "id": "108544094",
-      "rank": 20,
+      "rank": 17,
       "title": "Bunny Girl // Marin Kitagawa",
       "artist": "Apel | AI Art",
       "artistId": "89129423",
@@ -413,7 +350,7 @@
     },
     {
       "id": "97149688",
-      "rank": 21,
+      "rank": 18,
       "title": "ガーターベルトしか勝たん…",
       "artist": "としぞう",
       "artistId": "13835102",
@@ -434,7 +371,7 @@
     },
     {
       "id": "122608471",
-      "rank": 22,
+      "rank": 19,
       "title": "Illya 🐱",
       "artist": "まぐろ２７",
       "artistId": "24417561",
@@ -455,7 +392,7 @@
     },
     {
       "id": "130761450",
-      "rank": 23,
+      "rank": 20,
       "title": "コミティア新刊表紙",
       "artist": "いちはや",
       "artistId": "10704",
@@ -476,7 +413,7 @@
     },
     {
       "id": "97403906",
-      "rank": 24,
+      "rank": 21,
       "title": "クラスの男子の家に遊びに来た周防桃子さん",
       "artist": "セネトです",
       "artistId": "6102855",
@@ -497,7 +434,7 @@
     },
     {
       "id": "101664883",
-      "rank": 25,
+      "rank": 22,
       "title": "久违的涩涩",
       "artist": "Loran",
       "artistId": "18851282",
@@ -518,7 +455,7 @@
     },
     {
       "id": "126591490",
-      "rank": 26,
+      "rank": 23,
       "title": "Astra Yao",
       "artist": "MSK",
       "artistId": "2864095",
@@ -539,7 +476,7 @@
     },
     {
       "id": "124847497",
-      "rank": 27,
+      "rank": 24,
       "title": "チャイナぐだ子搾精",
       "artist": "MだSたろう",
       "artistId": "3316400",
@@ -560,7 +497,7 @@
     },
     {
       "id": "80005869",
-      "rank": 28,
+      "rank": 25,
       "title": "天火",
       "artist": "˚☼。",
       "artistId": "10013868",
@@ -581,7 +518,7 @@
     },
     {
       "id": "140584271",
-      "rank": 29,
+      "rank": 26,
       "title": "千夏裏アカ",
       "artist": "NC731",
       "artistId": "3372346",
@@ -602,7 +539,7 @@
     },
     {
       "id": "94915696",
-      "rank": 30,
+      "rank": 27,
       "title": "圣诞快乐啊",
       "artist": "画画的阿洛",
       "artistId": "69525917",
@@ -621,5 +558,6 @@
       "date": "2026.11.30",
       "isSensitive": true
     }
-  ]
+  ],
+  "curated": true
 }

@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import concurrent.futures
 import datetime as dt
 import json
 import re
@@ -79,7 +80,7 @@ def is_image_alive(url: str) -> bool:
             method="HEAD",
             headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0"},
         )
-        with urllib.request.urlopen(req, timeout=6) as resp:
+        with urllib.request.urlopen(req, timeout=4) as resp:
             return 200 <= resp.status < 400
     except Exception:
         return False
@@ -92,19 +93,21 @@ def fetch_r18_supplements(
     blocked_tags: set[str],
     preferred_tags: list[str],
 ) -> list[dict]:
-    """从公共 Pixiv 接口获取 R-18 插画补充进每日轮换列表（全部标记 isSensitive=True，并校验非 404）。"""
+    """从公共 Pixiv 接口获取 R-18 插画补充进每日轮换列表（并发校验非 404，避免串行超时）。"""
     if max_count <= 0:
         return []
     items: list[dict] = []
     try:
-        fetch_num = min(20, max_count * 2 + 4)
+        fetch_num = min(20, max_count + 6)
         url = f"https://api.lolicon.app/setu/v2?r18=1&num={fetch_num}&size=regular&size=small&size=original&proxy=i.pixiv.re"
         req = urllib.request.Request(
             url,
             headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0"},
         )
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=10) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
+
+        candidates: list[dict] = []
         for entry in payload.get("data") or []:
             pid = entry.get("pid")
             urls = entry.get("urls") or {}
@@ -121,22 +124,37 @@ def fetch_r18_supplements(
             tags = [str(t).strip() for t in (entry.get("tags") or []) if str(t).strip()]
             if is_blocked_item(artist, artist_id, tags, blocked_artists, blocked_tags):
                 continue
-            if not is_image_alive(img_url):
-                print(f"[skip] R-18 作品 PID {pid} 已失效 (404)，自动跳过", file=sys.stderr)
-                continue
-
             seen_ids.add(int(pid))
+            candidates.append({
+                "pid": pid,
+                "entry": entry,
+                "artist": artist,
+                "artist_id": artist_id,
+                "tags": tags,
+                "img_url": img_url,
+                "thumb_url": thumb_url,
+            })
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+            alive_flags = list(pool.map(lambda c: is_image_alive(c["img_url"]), candidates))
+
+        for cand, alive in zip(candidates, alive_flags):
+            if not alive:
+                print(f"[skip] R-18 作品 PID {cand['pid']} 已失效 (404)，自动跳过", file=sys.stderr)
+                continue
+            tags = cand["tags"]
             if "R-18" not in tags:
                 tags.insert(0, "R-18")
+            entry = cand["entry"]
             items.append({
-                "id": str(pid),
+                "id": str(cand["pid"]),
                 "rank": 0,
                 "title": str(entry.get("title") or "無題").strip(),
-                "artist": artist,
-                "artistId": artist_id,
-                "imageUrl": img_url,
-                "thumbUrl": thumb_url,
-                "artworkUrl": f"https://www.pixiv.net/artworks/{pid}",
+                "artist": cand["artist"],
+                "artistId": cand["artist_id"],
+                "imageUrl": cand["img_url"],
+                "thumbUrl": cand["thumb_url"],
+                "artworkUrl": f"https://www.pixiv.net/artworks/{cand['pid']}",
                 "tags": tags[:5],
                 "width": int(entry.get("width") or 1200),
                 "height": int(entry.get("height") or 900),

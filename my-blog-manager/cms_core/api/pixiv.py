@@ -177,7 +177,9 @@ async def refresh_daily_pixiv():
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
-            timeout=35,
+            encoding="utf-8",
+            errors="replace",
+            timeout=60,
         )
         if res.returncode != 0:
             return {"success": False, "message": f"抓取脚本返回错误: {(res.stderr or res.stdout)[:120]}"}
