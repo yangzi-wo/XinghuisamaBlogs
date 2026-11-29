@@ -122,6 +122,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const randomHistoryRef = useRef<number[]>([]);
+  const isPlayingRef = useRef(isPlaying);
+  isPlayingRef.current = isPlaying;
 
   useEffect(() => {
     try {
@@ -186,10 +188,12 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         .catch(() => { if (isMounted) setCurrentLyric("\u266a \u7eaf\u4eab\u97f3\u4e50 \u266a"); });
     }
 
-    if (isPlaying && audioRef.current) {
+    if (isPlayingRef.current && audioRef.current) {
       const playPromise = audioRef.current.play();
       if (playPromise !== undefined) {
-        playPromise.catch(() => setIsPlaying(false));
+        playPromise.catch((err) => {
+          if (err?.name !== 'AbortError') setIsPlaying(false);
+        });
       }
     }
     return () => { isMounted = false; };
@@ -230,9 +234,11 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       return;
     }
     if (playMode === 'random') {
-      randomHistoryRef.current.push(currentIndex);
-      if (randomHistoryRef.current.length > 50) randomHistoryRef.current.shift();
-      setCurrentIndex(pickRandomIndex(currentIndex, playlist.length));
+      setCurrentIndex(prev => {
+        randomHistoryRef.current.push(prev);
+        if (randomHistoryRef.current.length > 50) randomHistoryRef.current.shift();
+        return pickRandomIndex(prev, playlist.length);
+      });
     } else {
       setCurrentIndex((prev) => (prev + 1) % playlist.length);
     }
@@ -287,7 +293,9 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const handleEnded = () => {
     if ((playMode === 'single' || playlist.length <= 1) && audioRef.current) {
       audioRef.current.currentTime = 0;
-      audioRef.current.play().catch(() => setIsPlaying(false));
+      audioRef.current.play().catch((err) => {
+        if (err?.name !== 'AbortError') setIsPlaying(false);
+      });
     } else {
       nextSong();
     }

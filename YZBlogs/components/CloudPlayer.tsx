@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useMusic } from './MusicProvider';
 // 🌟 核心引入：Next.js 路由钩子
 import { useRouter } from 'next/navigation';
+import { Repeat, Repeat1, Shuffle } from 'lucide-react';
 
 const formatTime = (time: number) => {
   if (!time || isNaN(time)) return "00:00";
@@ -12,7 +13,7 @@ const formatTime = (time: number) => {
 };
 
 export default function CloudPlayer() {
-  const { playlist, currentSong, isPlaying, progress, currentTime, duration, currentLyric, isLoading, togglePlay, nextSong, prevSong, handleSeek } = useMusic();
+  const { playlist, currentSong, isPlaying, progress, currentTime, duration, currentLyric, isLoading, playMode, togglePlayMode, togglePlay, nextSong, prevSong, handleSeek } = useMusic();
   const [displayedLyric, setDisplayedLyric] = useState("");
   // 🌟 初始化路由
   const router = useRouter();
@@ -110,8 +111,19 @@ export default function CloudPlayer() {
           </div>
 
           <div className="flex-col overflow-hidden w-full">
-            <div className="flex items-center justify-between mb-1">
+            <div className="flex items-center justify-between mb-1 gap-2">
               <span className="text-[10px] font-black text-indigo-500 dark:text-indigo-400 tracking-widest uppercase bg-white/50 dark:bg-slate-900/50 px-2 py-0.5 rounded-sm shadow-sm transition-colors duration-700">Cloud Music</span>
+              <button
+                type="button"
+                onClick={(e) => { e.preventDefault(); e.stopPropagation(); togglePlayMode(); }}
+                onPointerDown={(e) => e.stopPropagation()}
+                title={playMode === 'single' ? '单曲循环' : playMode === 'random' ? '随机播放' : '列表循环'}
+                aria-label={playMode === 'single' ? '单曲循环' : playMode === 'random' ? '随机播放' : '列表循环'}
+                className="inline-flex items-center gap-1 rounded-full bg-white/50 dark:bg-slate-900/50 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 border border-white/40 dark:border-white/10 transition-colors"
+              >
+                {playMode === 'single' ? <Repeat1 size={11} className="text-indigo-500" /> : playMode === 'random' ? <Shuffle size={11} className="text-indigo-500" /> : <Repeat size={11} />}
+                <span>{playMode === 'single' ? '单曲' : playMode === 'random' ? '随机' : '循环'}</span>
+              </button>
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-white truncate drop-shadow-sm transition-colors duration-700">{currentSong.title}</h3>
             <p className="text-sm text-slate-700 dark:text-slate-300 font-medium truncate drop-shadow-sm transition-colors duration-700">{currentSong.artist}</p>

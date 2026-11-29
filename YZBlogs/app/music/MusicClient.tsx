@@ -176,7 +176,10 @@ export default function MusicClient() {
                   <div className="flex justify-between text-[10px] md:text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums"><span>{formatTime(currentTime)}</span><span>{formatTime(duration)}</span></div>
                 </div>
                 <div className="w-full flex items-center justify-between px-1 md:px-2 lg:px-4">
-                  <button onClick={togglePlayMode} title={playModeLabel} aria-label={playModeLabel} className="p-2 transition-transform hover:scale-110">{getPlayModeIcon()}</button>
+                  <button type="button" onClick={togglePlayMode} title={playModeLabel} aria-label={playModeLabel} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-transform hover:scale-105 active:scale-95 bg-white/40 dark:bg-slate-900/40 border border-white/30 dark:border-white/10">
+                    {getPlayModeIcon()}
+                    <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300">{playModeLabel}</span>
+                  </button>
                   <div className="flex items-center gap-3 md:gap-4 lg:gap-6">
                     <button onClick={prevSong} className="p-2 text-slate-700 dark:text-slate-300 hover:text-indigo-500 transition-transform hover:scale-110"><SkipBack size={24} className="md:w-7 md:h-7" fill="currentColor" /></button>
                     <button onClick={togglePlay} className="w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 flex items-center justify-center bg-indigo-500 text-white rounded-full hover:scale-105 shadow-xl shadow-indigo-500/40">
