@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, Minus, Plus, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, Minus, Plus, ShieldAlert, Sparkles, X } from "lucide-react";
 import fallbackData from "../data/dailyPixiv.json";
 
 export interface PixivIllustItem {
@@ -17,6 +17,7 @@ export interface PixivIllustItem {
   width?: number;
   height?: number;
   date?: string;
+  isSensitive?: boolean;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -30,11 +31,12 @@ export default function DailyPixivGallery() {
   const [expanded, setExpanded] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<PixivIllustItem | null>(null);
+  const [revealedIds, setRevealedIds] = useState<string[]>([]);
 
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
 
-  // 尝试从云端 Pages Function 拉取当日最新一期榜单（失败则无缝使用静态 JSON）
+  // 尝试从云端 Pages Function 拉取当日最新 20 张榜单（失败则使用静态 JSON）
   useEffect(() => {
     let active = true;
     fetch("/api/pixiv-daily")
@@ -77,6 +79,11 @@ export default function DailyPixivGallery() {
   if (items.length === 0) return null;
 
   const current = items[activeIndex % items.length] || items[0];
+  const isCurrentBlocked = Boolean(current.isSensitive && !revealedIds.includes(current.id));
+
+  const toggleReveal = (id: string) => {
+    setRevealedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
 
   const stepSlide = (delta: 1 | -1) => {
     setActiveIndex((prev) => (prev + delta + items.length) % items.length);
@@ -127,12 +134,17 @@ export default function DailyPixivGallery() {
               swiped.current = false;
               return;
             }
+            if (isCurrentBlocked) {
+              toggleReveal(current.id);
+              return;
+            }
             setLightboxItem(current);
           }}
-          className="group relative min-h-[220px] w-full cursor-pointer touch-pan-y overflow-hidden bg-slate-900 text-left sm:min-h-[250px]"
+          className="group relative min-h-[225px] w-full cursor-pointer touch-pan-y overflow-hidden bg-slate-900 text-left sm:min-h-[255px]"
         >
           {items.map((item, idx) => {
             const isCurrent = idx === activeIndex % items.length;
+            const blocked = Boolean(item.isSensitive && !revealedIds.includes(item.id));
             return (
               <img
                 key={item.id}
@@ -142,7 +154,9 @@ export default function DailyPixivGallery() {
                 loading={idx === 0 ? "eager" : "lazy"}
                 referrerPolicy="no-referrer"
                 style={{ opacity: isCurrent ? 1 : 0 }}
-                className="absolute inset-0 h-full w-full object-cover object-[center_28%] transition-opacity duration-700"
+                className={`absolute inset-0 h-full w-full object-cover object-[center_28%] transition-all duration-700 ${
+                  blocked ? "scale-110 blur-2xl brightness-50" : "scale-100 blur-0"
+                }`}
               />
             );
           })}
@@ -156,12 +170,12 @@ export default function DailyPixivGallery() {
             className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/25"
           />
 
-          {/* 右上角：与每日选刊同款靛紫药丸指示条（10 张） */}
+          {/* 右上角：与每日选刊同款靛紫药丸指示条（20 张自适应换行） */}
           <div
             role="group"
             aria-label="切换今日 Pixiv 插画"
             onClick={(e) => e.stopPropagation()}
-            className="absolute right-5 top-6 z-10 flex items-center gap-1.5 sm:right-8 sm:top-7"
+            className="absolute right-4 top-5 z-10 flex max-w-[52%] flex-wrap items-center justify-end gap-1 sm:right-8 sm:top-7 sm:max-w-none sm:gap-1.5"
           >
             {items.map((item, idx) => {
               const active = idx === activeIndex % items.length;
@@ -174,8 +188,10 @@ export default function DailyPixivGallery() {
                   onClick={() => setActiveIndex(idx)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     active
-                      ? "w-5 bg-indigo-400 shadow-sm shadow-indigo-500/40"
-                      : "w-1.5 bg-white/40 hover:bg-white/75"
+                      ? "w-4 bg-indigo-400 shadow-sm shadow-indigo-500/40 sm:w-5"
+                      : item.isSensitive
+                        ? "w-1.5 bg-rose-400/60 hover:bg-rose-300"
+                        : "w-1.5 bg-white/40 hover:bg-white/75"
                   }`}
                 />
               );
@@ -183,21 +199,26 @@ export default function DailyPixivGallery() {
           </div>
 
           {/* 海报文字与操作层 */}
-          <div className="relative flex min-h-[220px] flex-col justify-between p-5 sm:min-h-[250px] sm:px-8 sm:py-6">
-            <div className="flex min-h-8 items-center gap-2.5 pr-44 text-[9px] font-bold tracking-[0.2em] text-white/75 sm:text-[10px]">
+          <div className="relative flex min-h-[225px] flex-col justify-between p-5 sm:min-h-[255px] sm:px-8 sm:py-6">
+            <div className="flex min-h-8 items-center gap-2 pr-44 text-[9px] font-bold tracking-[0.2em] text-white/75 sm:text-[10px]">
               <span className="hidden rounded-md border border-white/15 bg-white/10 px-2 py-1 tracking-[0.15em] backdrop-blur-sm sm:inline">
                 DAILY PIXIV
               </span>
               <span className="font-mono tracking-wider">{rankingDate}</span>
               <span className="truncate text-white/55">
-                / 每日美图轮换 · #{pad(current.rank)}
+                / 每日美图 · #{pad(current.rank)}
               </span>
+              {current.isSensitive && (
+                <span className="rounded-full border border-rose-400/50 bg-rose-500/25 px-2 py-0.5 text-[9px] font-black tracking-wider text-rose-200 backdrop-blur-sm">
+                  R-18 / 防剧透
+                </span>
+              )}
             </div>
 
             <div className="my-3 max-w-[88%] sm:max-w-[70%]">
               <span className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.24em] text-indigo-200/90">
                 <Sparkles size={11} />
-                Pixiv 日榜精选 ({ (activeIndex % items.length) + 1 }/{items.length})
+                Pixiv 日榜精选 ({(activeIndex % items.length) + 1}/{items.length})
               </span>
               <h3 className="truncate text-2xl font-black leading-snug tracking-wide text-white drop-shadow-md sm:text-[28px]">
                 {current.title}
@@ -205,6 +226,24 @@ export default function DailyPixivGallery() {
               <p className="mt-1.5 truncate text-[11px] tracking-wide text-white/80 sm:text-xs">
                 画师：{current.artist}
               </p>
+
+              {/* 防剧透 / R-18 内容提醒横幅 */}
+              {current.isSensitive && (
+                <div
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleReveal(current.id);
+                  }}
+                  className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-rose-300/40 bg-slate-950/65 px-3.5 py-1.5 text-[11px] font-bold text-rose-100 shadow-lg backdrop-blur-md transition hover:border-rose-300/80 hover:bg-slate-950/85"
+                >
+                  <ShieldAlert size={13} className="text-rose-400" />
+                  <span>
+                    {isCurrentBlocked
+                      ? "防剧透 / R-18 内容提醒 · 点击解除模糊查看"
+                      : "已解除防剧透模糊 · 点击重新隐藏"}
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="flex items-end justify-between gap-3">
@@ -212,7 +251,11 @@ export default function DailyPixivGallery() {
                 {current.tags.slice(0, 4).map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/15 bg-white/10 px-2 py-0.5 backdrop-blur-sm"
+                    className={`rounded-full border px-2 py-0.5 backdrop-blur-sm ${
+                      tag.toUpperCase().includes("R-18")
+                        ? "border-rose-400/50 bg-rose-500/25 text-rose-200"
+                        : "border-white/15 bg-white/10"
+                    }`}
                   >
                     #{tag}
                   </span>
@@ -249,16 +292,16 @@ export default function DailyPixivGallery() {
           </div>
         </div>
 
-        {/* 展开的 10 张缩略图网格 */}
+        {/* 展开的 20 张缩略图网格 */}
         {expanded && (
           <div className="border-t border-white/30 px-5 py-5 sm:px-7 sm:py-6 dark:border-white/10">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-baseline gap-2.5">
                 <h4 className="text-sm font-bold tracking-wider text-slate-800 dark:text-white">
-                  今日 Pixiv 插画日榜 Top {items.length}
+                  今日 Pixiv 插画轮换 Top {items.length}
                 </h4>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400">
-                  {rankingDate} · 点击任意插画可切换主图并放大预览
+                  {rankingDate} · 含 R-18 / 敏感内容自动打上防剧透模糊提醒
                 </span>
               </div>
               <a
@@ -275,6 +318,7 @@ export default function DailyPixivGallery() {
             <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-5">
               {items.map((item, idx) => {
                 const isSelected = idx === activeIndex % items.length;
+                const blocked = Boolean(item.isSensitive && !revealedIds.includes(item.id));
                 return (
                   <button
                     key={item.id}
@@ -289,17 +333,34 @@ export default function DailyPixivGallery() {
                         : "border-white/40 bg-white/30 hover:border-indigo-300/60 dark:border-white/10 dark:bg-slate-900/35"
                     }`}
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900/40">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900/60">
                       <img
                         src={item.thumbUrl}
                         alt={item.title}
                         loading="lazy"
                         referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        className={`h-full w-full object-cover object-top transition-all duration-500 ${
+                          blocked
+                            ? "scale-110 blur-xl brightness-50"
+                            : "group-hover:scale-105"
+                        }`}
                       />
                       <span className="absolute left-2 top-2 rounded-full border border-white/25 bg-slate-950/60 px-2 py-0.5 font-mono text-[9px] font-bold text-white backdrop-blur-md">
                         #{pad(item.rank)}
                       </span>
+                      {item.isSensitive && (
+                        <span className="absolute right-2 top-2 rounded-full border border-rose-400/50 bg-rose-600/80 px-1.5 py-0.5 text-[8px] font-black text-white backdrop-blur-md">
+                          R-18
+                        </span>
+                      )}
+                      {blocked && (
+                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-slate-950/35 p-2 text-center text-white backdrop-blur-[2px]">
+                          <ShieldAlert size={16} className="text-rose-300" />
+                          <span className="text-[10px] font-bold tracking-wider text-rose-100">
+                            防剧透内容提醒
+                          </span>
+                        </div>
+                      )}
                     </div>
                     <div className="p-2.5">
                       <p className="truncate text-xs font-bold text-slate-800 group-hover:text-indigo-600 dark:text-slate-100 dark:group-hover:text-indigo-300">
@@ -337,6 +398,11 @@ export default function DailyPixivGallery() {
                   <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-indigo-600 dark:text-indigo-300">
                     #{pad(lightboxItem.rank)}
                   </span>
+                  {lightboxItem.isSensitive && (
+                    <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-600 dark:text-rose-300">
+                      R-18 / 敏感内容
+                    </span>
+                  )}
                   <h3 className="truncate text-sm font-black sm:text-base">
                     {lightboxItem.title}
                   </h3>
@@ -345,23 +411,44 @@ export default function DailyPixivGallery() {
                   画师：{lightboxItem.artist} · PID {lightboxItem.id}
                 </p>
               </div>
-              <button
-                type="button"
-                aria-label="关闭大图预览"
-                onClick={() => setLightboxItem(null)}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200/70 bg-white/60 text-slate-600 transition hover:bg-white dark:border-white/15 dark:bg-slate-800/70 dark:text-slate-200"
-              >
-                <X size={16} />
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                {lightboxItem.isSensitive && (
+                  <button
+                    type="button"
+                    onClick={() => toggleReveal(lightboxItem.id)}
+                    className="inline-flex items-center gap-1 rounded-full border border-rose-400/40 bg-rose-500/10 px-3 py-1 text-[11px] font-bold text-rose-600 transition hover:bg-rose-500/20 dark:text-rose-300"
+                  >
+                    {revealedIds.includes(lightboxItem.id) ? (
+                      <>
+                        <EyeOff size={13} />
+                        重新打码
+                      </>
+                    ) : (
+                      <>
+                        <Eye size={13} />
+                        解除模糊
+                      </>
+                    )}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  aria-label="关闭大图预览"
+                  onClick={() => setLightboxItem(null)}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200/70 bg-white/60 text-slate-600 transition hover:bg-white dark:border-white/15 dark:bg-slate-800/70 dark:text-slate-200"
+                >
+                  <X size={16} />
+                </button>
+              </div>
             </div>
 
             {/* 图片展示区 */}
-            <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-y-auto bg-slate-950/20 p-3 sm:p-5">
+            <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-slate-950/30 p-3 sm:p-5">
               <button
                 type="button"
                 aria-label="上一张插画"
                 onClick={() => stepLightbox(-1)}
-                className="absolute left-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-slate-950/55 text-white backdrop-blur-md transition hover:bg-slate-950/80"
+                className="absolute left-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-slate-950/55 text-white backdrop-blur-md transition hover:bg-slate-950/80"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -369,13 +456,38 @@ export default function DailyPixivGallery() {
                 src={lightboxItem.imageUrl}
                 alt={lightboxItem.title}
                 referrerPolicy="no-referrer"
-                className="max-h-[66dvh] w-auto max-w-full rounded-2xl object-contain shadow-xl"
+                className={`max-h-[66dvh] w-auto max-w-full rounded-2xl object-contain shadow-xl transition-all duration-500 ${
+                  lightboxItem.isSensitive && !revealedIds.includes(lightboxItem.id)
+                    ? "scale-105 blur-2xl brightness-50"
+                    : "scale-100 blur-0"
+                }`}
               />
+              {lightboxItem.isSensitive && !revealedIds.includes(lightboxItem.id) && (
+                <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
+                  <div className="max-w-xs rounded-3xl border border-white/30 bg-slate-900/80 p-6 text-center text-white shadow-2xl backdrop-blur-xl">
+                    <ShieldAlert size={28} className="mx-auto mb-2.5 text-rose-400" />
+                    <h4 className="text-sm font-black tracking-wide">
+                      防剧透 / R-18 内容提醒
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                      该插画包含 R-18 或敏感标签，已自动启用毛玻璃防剧透遮罩。
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => toggleReveal(lightboxItem.id)}
+                      className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-rose-500 px-4 py-2 text-xs font-black text-white shadow-lg shadow-rose-500/30 transition hover:bg-rose-600"
+                    >
+                      <Eye size={14} />
+                      点击显示原图
+                    </button>
+                  </div>
+                </div>
+              )}
               <button
                 type="button"
                 aria-label="下一张插画"
                 onClick={() => stepLightbox(1)}
-                className="absolute right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-slate-950/55 text-white backdrop-blur-md transition hover:bg-slate-950/80"
+                className="absolute right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-slate-950/55 text-white backdrop-blur-md transition hover:bg-slate-950/80"
               >
                 <ChevronRight size={18} />
               </button>
@@ -387,7 +499,11 @@ export default function DailyPixivGallery() {
                 {lightboxItem.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-[10px] font-medium text-indigo-600 dark:text-indigo-300"
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium ${
+                      tag.toUpperCase().includes("R-18")
+                        ? "bg-rose-500/15 font-bold text-rose-600 dark:text-rose-300"
+                        : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-300"
+                    }`}
                   >
                     #{tag}
                   </span>

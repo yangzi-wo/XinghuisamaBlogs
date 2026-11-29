@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026.11.30",
   "rankingDate": "2026.11.28",
-  "count": 10,
+  "count": 20,
   "items": [
     {
       "id": "152526309",
@@ -20,7 +20,8 @@
       ],
       "width": 1061,
       "height": 1500,
-      "date": "2026年11月27日 00:00"
+      "date": "2026年11月27日 00:00",
+      "isSensitive": false
     },
     {
       "id": "152530432",
@@ -40,7 +41,8 @@
       ],
       "width": 1200,
       "height": 1616,
-      "date": "2026年11月27日 02:00"
+      "date": "2026年11月27日 02:00",
+      "isSensitive": false
     },
     {
       "id": "152553504",
@@ -60,7 +62,8 @@
       ],
       "width": 1000,
       "height": 1000,
-      "date": "2026年11月27日 20:30"
+      "date": "2026年11月27日 20:30",
+      "isSensitive": false
     },
     {
       "id": "152563241",
@@ -80,7 +83,8 @@
       ],
       "width": 1600,
       "height": 1953,
-      "date": "2026年11月28日 00:00"
+      "date": "2026年11月28日 00:00",
+      "isSensitive": false
     },
     {
       "id": "152526839",
@@ -100,7 +104,8 @@
       ],
       "width": 932,
       "height": 1213,
-      "date": "2026年11月27日 00:04"
+      "date": "2026年11月27日 00:04",
+      "isSensitive": false
     },
     {
       "id": "152563229",
@@ -116,7 +121,28 @@
       ],
       "width": 1354,
       "height": 1095,
-      "date": "2026年11月28日 00:00"
+      "date": "2026年11月28日 00:00",
+      "isSensitive": false
+    },
+    {
+      "id": "152528969",
+      "rank": 7,
+      "title": "涂山小玉",
+      "artist": "Criin",
+      "artistId": "4460847",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/01/02/47/152528969_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/01/02/47/152528969_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152528969",
+      "tags": [
+        "女の子",
+        "アズールプロミリア",
+        "塗山小玉",
+        "ハイヒール"
+      ],
+      "width": 1485,
+      "height": 2100,
+      "date": "2026年11月27日 01:02",
+      "isSensitive": true
     },
     {
       "id": "152526513",
@@ -132,7 +158,8 @@
       ],
       "width": 2000,
       "height": 2638,
-      "date": "2026年11月27日 00:01"
+      "date": "2026年11月27日 00:01",
+      "isSensitive": false
     },
     {
       "id": "152526499",
@@ -152,7 +179,8 @@
       ],
       "width": 634,
       "height": 900,
-      "date": "2026年11月27日 00:01"
+      "date": "2026年11月27日 00:01",
+      "isSensitive": false
     },
     {
       "id": "152542215",
@@ -170,7 +198,29 @@
       ],
       "width": 3090,
       "height": 5338,
-      "date": "2026年11月27日 14:02"
+      "date": "2026年11月27日 14:02",
+      "isSensitive": false
+    },
+    {
+      "id": "152547508",
+      "rank": 11,
+      "title": "格爾黛",
+      "artist": "儒宅 Ruzhai",
+      "artistId": "12539859",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/18/00/30/152547508_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/18/00/30/152547508_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152547508",
+      "tags": [
+        "WutheringWaves",
+        "鳴潮",
+        "鸣潮",
+        "格爾黛",
+        "格尔黛"
+      ],
+      "width": 900,
+      "height": 1233,
+      "date": "2026年11月27日 18:00",
+      "isSensitive": true
     },
     {
       "id": "152529569",
@@ -190,7 +240,173 @@
       ],
       "width": 2497,
       "height": 3279,
-      "date": "2026年11月27日 01:23"
+      "date": "2026年11月27日 01:23",
+      "isSensitive": true
+    },
+    {
+      "id": "152568183",
+      "rank": 13,
+      "title": "オナ中ヤンキーは風紀委員　その27（完）",
+      "artist": "ハミタ",
+      "artistId": "6667588",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/28/02/06/31/152568183_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/28/02/06/31/152568183_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152568183",
+      "tags": [
+        "漫画",
+        "オナ中ヤンキーは風紀委員"
+      ],
+      "width": 2150,
+      "height": 3035,
+      "date": "2026年11月28日 02:06",
+      "isSensitive": false
+    },
+    {
+      "id": "152572016",
+      "rank": 14,
+      "title": "個人メモ：背中の立体感",
+      "artist": "漫画素材工房",
+      "artistId": "16776564",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/28/06/00/25/152572016_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/28/06/00/25/152572016_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152572016",
+      "tags": [
+        "漫画素材工房",
+        "描き方",
+        "人体",
+        "身体",
+        "美術解剖学"
+      ],
+      "width": 920,
+      "height": 1506,
+      "date": "2026年11月28日 06:00",
+      "isSensitive": true
+    },
+    {
+      "id": "152565915",
+      "rank": 15,
+      "title": "最高の友達",
+      "artist": "Nun Nu",
+      "artistId": "23395092",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/28/00/54/21/152565915_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/28/00/54/21/152565915_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152565915",
+      "tags": [
+        "まどマギ",
+        "魔法少女まどかマギカ",
+        "魔法少女まどか☆マギカ",
+        "暁美ほむら",
+        "鹿目まどか"
+      ],
+      "width": 2769,
+      "height": 5232,
+      "date": "2026年11月28日 00:54",
+      "isSensitive": false
+    },
+    {
+      "id": "152562509",
+      "rank": 16,
+      "title": "姉妹百合まとめ5┊あおまい",
+      "artist": "紫藤唯@お仕事募集中",
+      "artistId": "14789100",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/23/46/47/152562509_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/23/46/47/152562509_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152562509",
+      "tags": [
+        "女の子",
+        "創作",
+        "オリジナル",
+        "OC",
+        "制服"
+      ],
+      "width": 1479,
+      "height": 1867,
+      "date": "2026年11月27日 23:46",
+      "isSensitive": false
+    },
+    {
+      "id": "149209159",
+      "rank": 17,
+      "title": "召し上がってください 請享用（鈴蘭）",
+      "artist": "Moumaもうま",
+      "artistId": "16386606",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/09/03/01/50/35/149209159_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2026/09/03/01/50/35/149209159_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/149209159",
+      "tags": [
+        "R-18",
+        "R-18G",
+        "女の子",
+        "女孩子",
+        "獣耳"
+      ],
+      "width": 1249,
+      "height": 1925,
+      "date": "2026.11.30",
+      "isSensitive": true
+    },
+    {
+      "id": "125191713",
+      "rank": 18,
+      "title": "KT子充电中2",
+      "artist": "KTcube",
+      "artistId": "21199197",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2024/12/14/23/59/43/125191713_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2024/12/14/23/59/43/125191713_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/125191713",
+      "tags": [
+        "R-18",
+        "黒ニーソ",
+        "黑色过膝袜",
+        "失神",
+        "fainting"
+      ],
+      "width": 2894,
+      "height": 4093,
+      "date": "2026.11.30",
+      "isSensitive": true
+    },
+    {
+      "id": "112241359",
+      "rank": 19,
+      "title": "桂乃芬 Guinaifen R-18",
+      "artist": "bright sky",
+      "artistId": "35688828",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2023/10/03/17/44/27/112241359_p3_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2023/10/03/17/44/27/112241359_p3_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/112241359",
+      "tags": [
+        "R-18",
+        "桂乃芬",
+        "Guinaifen",
+        "女の子",
+        "女孩子"
+      ],
+      "width": 2240,
+      "height": 2560,
+      "date": "2026.11.30",
+      "isSensitive": true
+    },
+    {
+      "id": "104573741",
+      "rank": 20,
+      "title": "Playtime (Part I)",
+      "artist": "Agent_SS",
+      "artistId": "34045771",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2023/01/16/21/45/18/104573741_p1_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2023/01/16/21/45/18/104573741_p1_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/104573741",
+      "tags": [
+        "R-18",
+        "拘束",
+        "束缚",
+        "調教",
+        "调教"
+      ],
+      "width": 1475,
+      "height": 2099,
+      "date": "2026.11.30",
+      "isSensitive": true
     }
   ]
 }
