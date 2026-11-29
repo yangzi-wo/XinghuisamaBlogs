@@ -28,7 +28,7 @@ function SettingsContent() {
   useEffect(() => {
     const readTab = () => {
       const tab = new URLSearchParams(window.location.search).get('tab');
-      if (tab && ['profile', 'display', 'background', 'music', 'footer', 'danmaku', 'announcements', 'repo', 'briefing', 'storage'].includes(tab)) {
+      if (tab && ['profile', 'display', 'background', 'music', 'footer', 'danmaku', 'repo', 'briefing', 'storage', 'announcements'].includes(tab)) {
         setActiveTab(tab);
         if (tab === 'briefing') setBriefingVisited(true);
       }
@@ -220,13 +220,13 @@ function SettingsContent() {
 
   const menuItems = [
     { id: 'profile', name: '个人名片设置', icon: '👤' },
+    { id: 'announcements', name: '网站维护公告', icon: '📢' },
     { id: 'briefing', name: '每日选刊', icon: '📖' },
     { id: 'display', name: '视窗画面设置', icon: '🪟' },
     { id: 'background', name: '视觉背景配置', icon: '🌌' },
     { id: 'music', name: '音乐播放设置', icon: '🎵' },
     { id: 'footer', name: '首页底部设置', icon: '🧩' },
     { id: 'danmaku', name: '全站弹幕设置', icon: '⚡' },
-    { id: 'announcements', name: '网站维护公告', icon: '📢' },
     { id: 'storage', name: '存储空间', icon: '📦' },
     { id: 'repo', name: '项目仓库设置', icon: '🚀' },
   ];
@@ -266,12 +266,12 @@ function SettingsContent() {
             <fieldset disabled={backendMode !== 'live'} hidden={activeTab === 'briefing' || activeTab === 'storage'} className="min-w-0 w-full border-0 p-0">
             <AnimatePresence mode="wait">
               {activeTab === 'profile' && <ProfileSection key="profile" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} />}
+              {activeTab === 'announcements' && <AnnouncementSection key="announcements" showToast={showToast} />}
               {activeTab === 'display' && <DisplaySection key="display" showToast={showToast} />}
               {activeTab === 'background' && <BackgroundSection key="background" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} />}
               {activeTab === 'music' && <MusicSection key="music" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} showToast={showToast} />}
               {activeTab === 'footer' && <FooterSection key="footer" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} />}
               {activeTab === 'danmaku' && <DanmakuSection key="danmaku" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} />}
-              {activeTab === 'announcements' && <AnnouncementSection key="announcements" showToast={showToast} />}
 
               {activeTab === 'repo' && backendMode === 'live' && <RepoSection key="repo" />}
             </AnimatePresence>

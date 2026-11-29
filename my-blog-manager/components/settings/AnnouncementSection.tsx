@@ -1,118 +1,153 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Pin, Plus, Save, Trash2 } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { Plus, Trash2, Pin, Save, Edit3, X, Sparkles } from "lucide-react";
+import fallbackData from "../../data/announcements.json";
 
-type AnnouncementTag = '维护' | '更新' | '通知';
-
-type AnnouncementItem = {
+export interface AnnouncementItem {
   id: string;
   title: string;
   content: string;
-  tag: AnnouncementTag;
-  pinned?: boolean;
+  tag: string;
+  pinned: boolean;
   createdAt: string;
-};
+}
 
-type Props = {
-  showToast: (msg: string, type?: 'success' | 'error' | 'info' | 'warning') => void;
-};
+const TAG_OPTIONS = ["维护", "更新", "通知"] as const;
 
-const TAGS: AnnouncementTag[] = ['维护', '更新', '通知'];
+function nowBeijingStr() {
+  const now = new Date();
+  const fmt = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  return fmt.format(now).replace("T", " ");
+}
 
-const formatNow = () => {
-  const d = new Date();
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
-
-export default function AnnouncementSection({ showToast }: Props) {
-  const [items, setItems] = useState<AnnouncementItem[]>([]);
+export default function AnnouncementSection({
+  showToast,
+}: {
+  showToast: (msg: string, type?: "success" | "error" | "info" | "warning") => void;
+}) {
+  const [list, setList] = useState<AnnouncementItem[]>(
+    Array.isArray(fallbackData) ? (fallbackData as AnnouncementItem[]) : []
+  );
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
-  const [tag, setTag] = useState<AnnouncementTag>('维护');
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+  const [tag, setTag] = useState<string>("维护");
   const [pinned, setPinned] = useState(false);
+  const [createdAt, setCreatedAt] = useState(nowBeijingStr());
 
   useEffect(() => {
     const load = async () => {
       try {
         const cfgRes = await fetch(`/backend_config.json?t=${Date.now()}`);
         const cfg = await cfgRes.json();
-        const res = await fetch(`http://127.0.0.1:${cfg.api_port}/api/announcements`);
+        const res = await fetch(`http://127.0.0.1:${cfg.api_port}/api/announcements/list`, {
+          cache: "no-store",
+        });
         const data = await res.json();
-        if (data.success && Array.isArray(data.announcements)) {
-          setItems(data.announcements);
+        if (data.success && Array.isArray(data.data)) {
+          setList(data.data);
         }
       } catch {
-        showToast('读取维护公告失败，请确认本地后台已启动', 'error');
+        // fallback to static JSON
       } finally {
         setLoading(false);
       }
     };
     load();
-  }, [showToast]);
+  }, []);
 
-  const persist = async (nextItems: AnnouncementItem[], successMsg?: string) => {
+  const persistList = async (nextList: AnnouncementItem[], successHint?: string) => {
     setSaving(true);
     try {
       const cfgRes = await fetch(`/backend_config.json?t=${Date.now()}`);
       const cfg = await cfgRes.json();
-      const res = await fetch(`http://127.0.0.1:${cfg.api_port}/api/announcements`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ announcements: nextItems }),
+      const res = await fetch(`http://127.0.0.1:${cfg.api_port}/api/announcements/save`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ announcements: nextList }),
       });
       const data = await res.json();
       if (data.success) {
-        setItems(data.announcements || nextItems);
-        showToast(successMsg || data.message || '✨ 维护公告已保存！', 'success');
+        setList(Array.isArray(data.data) ? data.data : nextList);
+        showToast(successHint || data.message || "✅ 公告已保存！", "success");
+        return true;
       } else {
-        showToast(data.message || '保存失败', 'error');
+        showToast(data.message || "保存失败", "error");
+        return false;
       }
-    } catch (err: any) {
-      showToast(`连接本地后台失败: ${err?.message || err}`, 'error');
+    } catch {
+      showToast("无法连接到本地 Python 后端，请确认管理器后台已运行", "error");
+      return false;
     } finally {
       setSaving(false);
     }
   };
 
-  const handlePublish = async () => {
-    const cleanTitle = title.trim();
-    const cleanContent = content.trim();
-    if (!cleanTitle || !cleanContent) {
-      showToast('请填写公告标题和正文内容', 'warning');
+  const resetForm = () => {
+    setEditingId(null);
+    setTitle("");
+    setContent("");
+    setTag("维护");
+    setPinned(false);
+    setCreatedAt(nowBeijingStr());
+  };
+
+  const handleSubmit = async () => {
+    if (!title.trim() || !content.trim()) {
+      showToast("请填写公告标题和正文内容", "warning");
       return;
     }
-    const newItem: AnnouncementItem = {
-      id: `ann_${Date.now()}`,
-      title: cleanTitle,
-      content: cleanContent,
-      tag,
+    const item: AnnouncementItem = {
+      id: editingId || `ann_${Date.now()}`,
+      title: title.trim(),
+      content: content.trim(),
+      tag: tag || "维护",
       pinned,
-      createdAt: formatNow(),
+      createdAt: createdAt.trim() || nowBeijingStr(),
     };
-    const next = [newItem, ...items];
-    await persist(next, '✅ 公告已保存至本地与网站目录！记得在顶部点击「同步网站」推送上线。');
-    setTitle('');
-    setContent('');
-    setPinned(false);
-  };
+    const nextList = editingId
+      ? list.map((x) => (x.id === editingId ? item : x))
+      : [item, ...list];
 
-  const handleTogglePin = async (id: string) => {
-    const next = items.map((item) =>
-      item.id === id ? { ...item, pinned: !item.pinned } : item
+    const ok = await persistList(
+      nextList,
+      editingId ? "✅ 公告修改已保存并同步到本地网站目录！" : "🎉 新公告已投递并保存！"
     );
-    await persist(next, '📌 置顶状态已更新');
+    if (ok) resetForm();
   };
 
-  const handleDelete = async (id: string) => {
-    if (!window.confirm('确定删除这条维护公告吗？')) return;
-    const next = items.filter((item) => item.id !== id);
-    await persist(next, '🗑️ 公告已删除');
+  const handleEdit = (item: AnnouncementItem) => {
+    setEditingId(item.id);
+    setTitle(item.title);
+    setContent(item.content);
+    setTag(item.tag || "维护");
+    setPinned(Boolean(item.pinned));
+    setCreatedAt(item.createdAt || nowBeijingStr());
+  };
+
+  const handleTogglePin = async (item: AnnouncementItem) => {
+    const nextList = list.map((x) => (x.id === item.id ? { ...x, pinned: !x.pinned } : x));
+    await persistList(nextList, item.pinned ? "已取消置顶" : "📌 已置顶该公告");
+  };
+
+  const handleDelete = async (item: AnnouncementItem) => {
+    if (!window.confirm(`确定删除公告「${item.title}」吗？`)) return;
+    const nextList = list.filter((x) => x.id !== item.id);
+    if (editingId === item.id) resetForm();
+    await persistList(nextList, "🗑️ 公告已删除");
   };
 
   return (
@@ -122,128 +157,150 @@ export default function AnnouncementSection({ showToast }: Props) {
       exit={{ opacity: 0, y: -12 }}
       className="space-y-6"
     >
-      <div className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-3xl p-6 md:p-8 border border-white/50 dark:border-white/10 shadow-xl space-y-5">
-        <div className="flex items-center justify-between gap-3">
+      {/* 编写 / 编辑公告卡片 */}
+      <div className="rounded-3xl border border-white/50 bg-white/50 p-6 shadow-xl backdrop-blur-xl dark:border-slate-800/60 dark:bg-slate-900/50">
+        <div className="mb-5 flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-2">
-              <Mail size={20} className="text-indigo-500" />
-              网站维护公告
+            <h2 className="flex items-center gap-2 text-lg font-black text-slate-800 dark:text-white">
+              <Sparkles size={18} className="text-indigo-500" />
+              {editingId ? "编辑维护公告" : "撰写新维护公告"}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              写好的公告会直接同步到网站顶部「收件箱」，点击右上角「同步网站」即可推送至线上。
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              发布后会立即写入本地与前台数据文件，点击右上角「同步网站」即可推送到线上收件箱。
             </p>
           </div>
+          {editingId && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white/70 px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:border-indigo-400 dark:border-white/10 dark:bg-slate-800/70 dark:text-slate-300"
+            >
+              <X size={13} />
+              取消编辑
+            </button>
+          )}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="block text-[11px] font-black text-slate-500 dark:text-slate-400 mb-1.5">
-              公告标题
-            </label>
-            <input
-              type="text"
-              maxLength={80}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="例如：本周六凌晨服务器维护通知"
-              className="w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500"
-            />
+        <div className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1.5 block text-xs font-bold text-slate-600 dark:text-slate-300">
+                公告标题
+              </label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="例如：本周六凌晨评论服务维护通知"
+                className="w-full rounded-xl border border-slate-200/80 bg-white/80 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-indigo-400 dark:border-white/15 dark:bg-slate-900/70 dark:text-slate-100"
+              />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-bold text-slate-600 dark:text-slate-300">
+                发布时间
+              </label>
+              <input
+                type="text"
+                value={createdAt}
+                onChange={(e) => setCreatedAt(e.target.value)}
+                placeholder="YYYY-MM-DD HH:mm"
+                className="w-full rounded-xl border border-slate-200/80 bg-white/80 px-3.5 py-2.5 font-mono text-sm text-slate-800 outline-none transition focus:border-indigo-400 dark:border-white/15 dark:bg-slate-900/70 dark:text-slate-100"
+              />
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <label className="block text-[11px] font-black text-slate-500 dark:text-slate-400 mb-1.5">
-                公告分类
-              </label>
-              <div className="flex gap-2">
-                {TAGS.map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setTag(t)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
-                      tag === t
-                        ? 'bg-indigo-500 text-white border-indigo-500 shadow-md shadow-indigo-500/25'
-                        : 'bg-white/60 dark:bg-slate-900/50 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-indigo-400'
-                    }`}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-slate-600 dark:text-slate-300">公告类型：</span>
+              {TAG_OPTIONS.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTag(t)}
+                  className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
+                    tag === t
+                      ? "border-indigo-400 bg-indigo-500 text-white shadow-sm"
+                      : "border-white/40 bg-white/60 text-slate-600 hover:border-indigo-300 dark:border-white/10 dark:bg-slate-800/60 dark:text-slate-300"
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
             </div>
 
             <button
               type="button"
-              onClick={() => setPinned((p) => !p)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+              onClick={() => setPinned((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-bold transition ${
                 pinned
-                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-400/50'
-                  : 'bg-white/60 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-white/10'
+                  ? "border-rose-400/50 bg-rose-500/15 text-rose-600 dark:text-rose-300"
+                  : "border-white/40 bg-white/60 text-slate-500 dark:border-white/10 dark:bg-slate-800/60 dark:text-slate-400"
               }`}
             >
-              <Pin size={13} />
-              {pinned ? '已置顶' : '置顶'}
+              <Pin size={12} />
+              {pinned ? "已设为置顶" : "设为置顶"}
+            </button>
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-bold text-slate-600 dark:text-slate-300">
+              公告内容
+            </label>
+            <textarea
+              rows={4}
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+              placeholder="在这里输入维护时间、更新亮点或说明..."
+              className="w-full resize-none rounded-xl border border-slate-200/80 bg-white/80 p-3.5 text-sm leading-relaxed text-slate-800 outline-none transition focus:border-indigo-400 dark:border-white/15 dark:bg-slate-900/70 dark:text-slate-100"
+            />
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              disabled={saving}
+              onClick={handleSubmit}
+              className="inline-flex items-center gap-2 rounded-2xl bg-indigo-500 px-5 py-2.5 text-xs font-black text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-600 disabled:opacity-50"
+            >
+              {editingId ? <Save size={14} /> : <Plus size={14} />}
+              {saving ? "正在保存..." : editingId ? "保存公告修改" : "投递至网站收件箱"}
             </button>
           </div>
         </div>
-
-        <div>
-          <label className="block text-[11px] font-black text-slate-500 dark:text-slate-400 mb-1.5">
-            公告正文
-          </label>
-          <textarea
-            rows={4}
-            maxLength={2000}
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            placeholder="输入要展示给访客的维护说明、更新内容或通知详情..."
-            className="w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 px-4 py-3 text-sm text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500 resize-y"
-          />
-        </div>
-
-        <div className="flex justify-end">
-          <button
-            type="button"
-            disabled={saving}
-            onClick={handlePublish}
-            className="inline-flex items-center gap-2 rounded-2xl bg-indigo-500 hover:bg-indigo-600 disabled:opacity-50 px-5 py-2.5 text-xs font-black text-white shadow-lg shadow-indigo-500/30 transition-all cursor-pointer"
-          >
-            {saving ? <Save size={14} className="animate-spin" /> : <Plus size={14} />}
-            {saving ? '保存中...' : '发布到收件箱'}
-          </button>
-        </div>
       </div>
 
-      <div className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-3xl p-6 md:p-8 border border-white/50 dark:border-white/10 shadow-xl space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-black text-slate-700 dark:text-slate-200">
-            已发布公告列表（{items.length}）
+      {/* 历史公告列表 */}
+      <div className="rounded-3xl border border-white/50 bg-white/50 p-6 shadow-xl backdrop-blur-xl dark:border-slate-800/60 dark:bg-slate-900/50">
+        <div className="mb-4 flex items-center justify-between">
+          <h3 className="text-sm font-black text-slate-800 dark:text-white">
+            收件箱当前公告（{list.length}）
           </h3>
+          {loading && <span className="text-xs text-slate-400">正在同步本机数据...</span>}
         </div>
 
-        {loading ? (
-          <p className="text-xs text-slate-400 py-6 text-center">正在加载公告列表...</p>
-        ) : items.length === 0 ? (
-          <p className="text-xs text-slate-400 py-6 text-center">还没有公告，在上方写第一条维护公告吧。</p>
+        {list.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-slate-300/60 py-8 text-center text-xs text-slate-400 dark:border-white/10">
+            当前暂无任何公告，在上方撰写第一条维护公告吧。
+          </p>
         ) : (
           <div className="space-y-3">
-            {items.map((item) => (
+            {list.map((item) => (
               <div
                 key={item.id}
-                className="rounded-2xl border border-white/50 dark:border-white/10 bg-white/60 dark:bg-slate-900/50 p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-white/60 bg-white/60 p-4 transition hover:border-indigo-300/60 sm:flex-row sm:items-start dark:border-white/10 dark:bg-slate-800/60"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                  <div className="mb-1.5 flex flex-wrap items-center gap-2">
                     <span className="rounded-md bg-indigo-500/15 px-2 py-0.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-300">
-                      {item.tag}
+                      {item.tag || "维护"}
                     </span>
                     {item.pinned && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-500">
-                        <Pin size={10} /> 置顶
+                      <span className="inline-flex items-center gap-0.5 rounded-md bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold text-rose-500 dark:text-rose-300">
+                        <Pin size={10} />
+                        置顶
                       </span>
                     )}
-                    <span className="font-mono text-[10px] text-slate-400">{item.createdAt}</span>
+                    <span className="font-mono text-[11px] text-slate-400">{item.createdAt}</span>
                   </div>
                   <h4 className="text-sm font-bold text-slate-800 dark:text-white">{item.title}</h4>
                   <p className="mt-1 whitespace-pre-wrap text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -255,17 +312,26 @@ export default function AnnouncementSection({ showToast }: Props) {
                   <button
                     type="button"
                     disabled={saving}
-                    onClick={() => handleTogglePin(item.id)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-slate-800/70 px-3 py-1.5 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-indigo-400 transition"
+                    onClick={() => handleTogglePin(item)}
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white/70 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-indigo-300 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300"
                   >
                     <Pin size={12} />
-                    {item.pinned ? '取消置顶' : '置顶'}
+                    {item.pinned ? "取消置顶" : "置顶"}
                   </button>
                   <button
                     type="button"
                     disabled={saving}
-                    onClick={() => handleDelete(item.id)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-slate-800/70 px-3 py-1.5 text-[11px] font-bold text-rose-500 hover:border-rose-400 transition"
+                    onClick={() => handleEdit(item)}
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white/70 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-indigo-300 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300"
+                  >
+                    <Edit3 size={12} />
+                    编辑
+                  </button>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => handleDelete(item)}
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white/70 px-2.5 py-1.5 text-[11px] font-bold text-rose-500 transition hover:border-rose-400 dark:border-white/10 dark:bg-slate-900/60 dark:text-rose-400"
                   >
                     <Trash2 size={12} />
                     删除

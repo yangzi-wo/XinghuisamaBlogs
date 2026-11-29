@@ -1,28 +1,30 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCheck, Mail, Pin, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
-import announcementsDoc from '../data/announcements.json';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Mail, CheckCheck, Pin, Sparkles } from "lucide-react";
+import rawAnnouncements from "../data/announcements.json";
 
-export type AnnouncementTag = '维护' | '更新' | '通知';
-
-export type AnnouncementItem = {
+export interface AnnouncementItem {
   id: string;
   title: string;
   content: string;
-  tag: AnnouncementTag;
+  tag?: string;
   pinned?: boolean;
-  createdAt: string;
-};
+  createdAt?: string;
+}
 
-const READ_STORAGE_KEY = 'xh-announcements-read-v1';
+const STORAGE_KEY = "yz-read-announcements-v1";
 
-const TAG_STYLE: Record<AnnouncementTag, string> = {
-  维护: 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-400/30',
-  更新: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border-indigo-400/30',
-  通知: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-400/30',
-};
+function tagStyle(tag?: string) {
+  switch (tag) {
+    case "维护":
+      return "bg-amber-500/15 text-amber-600 border-amber-400/30 dark:text-amber-300";
+    case "通知":
+      return "bg-emerald-500/15 text-emerald-600 border-emerald-400/30 dark:text-emerald-300";
+    default:
+      return "bg-indigo-500/15 text-indigo-600 border-indigo-400/30 dark:text-indigo-300";
+  }
+}
 
 export default function AnnouncementInbox() {
   const [open, setOpen] = useState(false);
@@ -31,184 +33,163 @@ export default function AnnouncementInbox() {
   const boxRef = useRef<HTMLDivElement>(null);
 
   const items = useMemo<AnnouncementItem[]>(() => {
-    const raw = Array.isArray((announcementsDoc as { announcements?: unknown }).announcements)
-      ? ((announcementsDoc as { announcements: AnnouncementItem[] }).announcements)
-      : [];
-    return [...raw].sort((a, b) => {
-      if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
-      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
-    });
+    const list = Array.isArray(rawAnnouncements) ? (rawAnnouncements as AnnouncementItem[]) : [];
+    return [...list].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
   }, []);
 
   useEffect(() => {
     setMounted(true);
     try {
-      const saved = JSON.parse(localStorage.getItem(READ_STORAGE_KEY) || '[]');
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       if (Array.isArray(saved)) {
-        setReadIds(saved.filter((x): x is string => typeof x === 'string'));
+        setReadIds(saved.filter((x): x is string => typeof x === "string"));
       }
     } catch {
-      /* ignore storage errors */
+      // ignore storage errors
     }
   }, []);
 
   useEffect(() => {
     if (!open) return;
-    const onPointerDown = (event: MouseEvent) => {
-      if (boxRef.current && !boxRef.current.contains(event.target as Node)) {
+    const handlePointerDown = (e: MouseEvent) => {
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
     };
-    document.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [open]);
 
-  const persistRead = (nextIds: string[]) => {
-    setReadIds(nextIds);
+  const saveReadIds = (next: string[]) => {
+    setReadIds(next);
     try {
-      localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(nextIds));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
-      /* ignore storage errors */
+      // ignore
     }
   };
 
-  const unreadCount = mounted
-    ? items.filter((item) => !readIds.includes(item.id)).length
-    : 0;
-
-  const markRead = (id: string) => {
+  const markOneRead = (id: string) => {
     if (readIds.includes(id)) return;
-    persistRead([...readIds, id]);
+    saveReadIds([...readIds, id]);
   };
 
   const markAllRead = () => {
-    persistRead(items.map((item) => item.id));
+    const all = Array.from(new Set([...readIds, ...items.map((i) => i.id)]));
+    saveReadIds(all);
   };
 
+  const unreadCount = mounted ? items.filter((i) => !readIds.includes(i.id)).length : 0;
+
   return (
-    <div ref={boxRef} className="relative">
+    <div className="relative" ref={boxRef}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label={unreadCount > 0 ? `维护公告收件箱，${unreadCount} 条未读` : '维护公告收件箱'}
+        title="网站公告收件箱"
+        aria-label="网站公告收件箱"
         aria-expanded={open}
-        title="维护公告收件箱"
-        className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/40 bg-white/50 text-slate-600 shadow-sm backdrop-blur-md transition-all hover:border-indigo-400/60 hover:text-indigo-600 dark:border-white/10 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:text-indigo-300"
+        className="relative flex h-7 w-7 items-center justify-center rounded-full border border-white/40 bg-white/50 text-slate-600 shadow-sm backdrop-blur-md transition-all hover:border-indigo-400/60 hover:text-indigo-600 dark:border-white/10 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:text-indigo-400"
       >
-        <Mail size={14} />
+        <Mail size={13.5} strokeWidth={2.2} />
         {unreadCount > 0 && (
-          <span
-            aria-hidden="true"
-            className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5 items-center justify-center"
-          >
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900" />
+          <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-indigo-500 ring-1 ring-white dark:ring-slate-900" />
           </span>
         )}
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="absolute right-0 mt-2.5 w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-white/50 bg-white/85 shadow-2xl backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/90 z-[80]"
-          >
-            <div className="flex items-center justify-between border-b border-slate-200/60 px-4 py-3 dark:border-white/10">
-              <div className="flex items-center gap-2">
-                <Mail size={14} className="text-indigo-500 dark:text-indigo-400" />
-                <span className="text-xs font-black tracking-wide text-slate-800 dark:text-white">
-                  维护公告
+      {open && (
+        <div className="absolute right-0 z-50 mt-3 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/45 bg-white/85 p-4 text-left font-normal shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/90">
+          <div className="mb-3 flex items-center justify-between border-b border-slate-200/60 pb-2.5 dark:border-white/10">
+            <div className="flex items-center gap-1.5">
+              <Sparkles size={14} className="text-indigo-500 dark:text-indigo-400" />
+              <span className="text-xs font-black tracking-wider text-slate-800 dark:text-white">
+                维护公告收件箱
+              </span>
+              {unreadCount > 0 && (
+                <span className="rounded-full bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-300">
+                  {unreadCount} 未读
                 </span>
-                {unreadCount > 0 && (
-                  <span className="rounded-full bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-bold text-rose-500">
-                    {unreadCount} 未读
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-1.5">
-                {unreadCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={markAllRead}
-                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold text-indigo-600 transition hover:bg-indigo-500/10 dark:text-indigo-300"
-                  >
-                    <CheckCheck size={12} />
-                    全部已读
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label="关闭收件箱"
-                  className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-200/60 hover:text-slate-600 dark:hover:bg-white/10 dark:hover:text-slate-200"
-                >
-                  <X size={13} />
-                </button>
-              </div>
-            </div>
-
-            <div className="max-h-80 overflow-y-auto divide-y divide-slate-200/50 dark:divide-white/5">
-              {items.length === 0 ? (
-                <div className="px-4 py-8 text-center">
-                  <p className="text-xs font-medium text-slate-400">暂无维护公告</p>
-                </div>
-              ) : (
-                items.map((item) => {
-                  const isUnread = mounted && !readIds.includes(item.id);
-                  const tagCls = TAG_STYLE[item.tag] ?? TAG_STYLE['通知'];
-                  return (
-                    <div
-                      key={item.id}
-                      onClick={() => markRead(item.id)}
-                      className={`cursor-pointer px-4 py-3 transition-colors ${
-                        isUnread
-                          ? 'bg-indigo-500/[0.06] hover:bg-indigo-500/10'
-                          : 'hover:bg-slate-500/[0.04]'
-                      }`}
-                    >
-                      <div className="mb-1.5 flex items-center justify-between gap-2">
-                        <div className="flex min-w-0 items-center gap-1.5">
-                          {isUnread && (
-                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
-                          )}
-                          <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[9px] font-bold ${tagCls}`}>
-                            {item.tag || '通知'}
-                          </span>
-                          {item.pinned && (
-                            <span className="inline-flex shrink-0 items-center gap-0.5 text-[9px] font-bold text-indigo-500 dark:text-indigo-300">
-                              <Pin size={9} />
-                              置顶
-                            </span>
-                          )}
-                        </div>
-                        <span className="shrink-0 font-mono text-[10px] text-slate-400">
-                          {item.createdAt}
-                        </span>
-                      </div>
-                      <h4 className="text-xs font-bold leading-5 text-slate-800 dark:text-slate-100">
-                        {item.title}
-                      </h4>
-                      <p className="mt-1 whitespace-pre-wrap text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
-                        {item.content}
-                      </p>
-                    </div>
-                  );
-                })
               )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {unreadCount > 0 && (
+              <button
+                type="button"
+                onClick={markAllRead}
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 transition hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300"
+              >
+                <CheckCheck size={12} />
+                全部已读
+              </button>
+            )}
+          </div>
+
+          {items.length === 0 ? (
+            <div className="py-8 text-center text-xs text-slate-400 dark:text-slate-500">
+              收件箱空空如也，暂无维护公告
+            </div>
+          ) : (
+            <div className="max-h-80 space-y-2.5 overflow-y-auto pr-1">
+              {items.map((item) => {
+                const isUnread = mounted && !readIds.includes(item.id);
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => markOneRead(item.id)}
+                    className={`cursor-pointer rounded-xl border p-3 transition ${
+                      isUnread
+                        ? "border-indigo-400/40 bg-indigo-500/5 dark:border-indigo-400/30 dark:bg-indigo-500/10"
+                        : "border-white/50 bg-white/40 hover:bg-white/60 dark:border-white/5 dark:bg-slate-800/40 dark:hover:bg-slate-800/60"
+                    }`}
+                  >
+                    <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`rounded-md border px-1.5 py-0.5 text-[9px] font-bold ${tagStyle(
+                          item.tag
+                        )}`}
+                      >
+                        {item.tag || "维护"}
+                      </span>
+                      {item.pinned && (
+                        <span className="inline-flex items-center gap-0.5 rounded-md bg-rose-500/15 px-1.5 py-0.5 text-[9px] font-bold text-rose-500 dark:text-rose-300">
+                          <Pin size={9} />
+                          置顶
+                        </span>
+                      )}
+                      {item.createdAt && (
+                        <span className="ml-auto font-mono text-[9px] text-slate-400">
+                          {item.createdAt}
+                        </span>
+                      )}
+                      {isUnread && (
+                        <span
+                          title="未读"
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500"
+                        />
+                      )}
+                    </div>
+                    <h4 className="text-xs font-bold leading-snug text-slate-800 dark:text-slate-100">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1 whitespace-pre-wrap text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                      {item.content}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

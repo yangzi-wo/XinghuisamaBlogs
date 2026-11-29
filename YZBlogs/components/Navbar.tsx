@@ -121,7 +121,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* 📱 手机端：右上角固定在页面顶部的登录/签到入口 + 公告收件箱 + 可拖拽吸附的触发球 */}
+      {/* 📱 手机端：右上角固定在页面顶部的登录/签到入口 + 可拖拽吸附的触发球 */}
       <div className="md:hidden">
         <div className="absolute top-4 right-4 z-[60] flex items-center gap-2">
           <AnnouncementInbox />

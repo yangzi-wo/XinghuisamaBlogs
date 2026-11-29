@@ -15,6 +15,7 @@ SYNC_DIRS = ["posts", "chatters", "moments"]
 SYNC_FILES = [
     "app/about/about.md",
     "data/albums.ts",
+    "data/announcements.json",
     "data/friends.ts",
     "data/projects.ts",
     "siteConfig.ts"
