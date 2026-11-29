@@ -1,158 +1,157 @@
 {
   "edition": {
-    "date": "2026.11.29",
-    "weekday": "星期日",
+    "date": "2026.11.30",
+    "weekday": "星期一",
     "label": "每日选刊",
-    "notice": "今日聚焦大模型与开源前沿，探索AI代理、Xbox移植兼容层及全球多地热点动态。"
+    "notice": "今日聚焦AI大模型底层突破、开源汇编推理创新、ACGN经典IP新动画企划及全球时政热点动态。"
   },
   "items": [
     {
-      "id": "brief-20261129-1-93c1d1ed",
+      "id": "brief-20261130-1-2da241ef",
       "category": "focus",
-      "title": "Donald Knuth 因AI生成报告泛滥暂停错误悬赏",
-      "originalTitle": "Donald Knuth suspends error bounties due to an influx of AI-generated reports",
-      "source": "Hacker News",
-      "sourceOrg": "Hacker News",
-      "sourceDate": "2026.11.28",
-      "url": "https://cs.stanford.edu/~knuth/moratorium.html",
+      "title": "alesha-pro/llm.asm：纯汇编实现的极简大模型推理与操作系统",
+      "originalTitle": "alesha-pro/llm.asm",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.11.25",
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "tags": [
+        "github开源热门",
+        "AI大模型"
+      ],
+      "summary": "该开源项目完全使用 100% 纯 x86-64 NASM 汇编语言编写，实现了 Qwen3-0.6B 推理（仅 12 KB）、裸机可启动操作系统（22 KB）以及带实时盲文 TUI 的 Mini-GPT 从头训练器（32 KB）。项目零 C 语言、零 libc、零外部依赖，展示了极致底层的工程艺术。",
+      "highlights": [
+        "100% 纯汇编编写，无任何第三方依赖与标准库",
+        "实现极小体积的 Qwen3 推理与裸机引导系统"
+      ],
+      "readingNote": "将大模型与底层汇编结合到如此极致的地步，极具极客极速挑战精神。",
+      "verifiedAt": "2026.11.30",
+      "verificationUrls": [
+        "https://github.com/alesha-pro/llm.asm"
+      ],
+      "cover": "/images/briefing/2026-11-30-1.jpg"
+    },
+    {
+      "id": "brief-20261130-2-7ac04c26",
+      "category": "news",
+      "title": "经典视觉小说《寒蝉鸣泣之时》衍生作品《海猫鸣泣之时》宣布制作全新动画",
+      "originalTitle": "Umineko - When They Cry Visual Novel Gets New Anime",
+      "source": "www.animenewsnetwork.com",
+      "sourceOrg": "Anime News Network",
+      "sourceDate": "2026.11.29",
+      "url": "https://www.animenewsnetwork.com/news/2026-11-29/umineko-when-they-cry-visual-novel-gets-new-anime/.244297",
+      "tags": [
+        "ACGN"
+      ],
+      "summary": "在周日的官方系列活动中，备受瞩目的经典悬疑推理视觉小说《海猫鸣泣之时（Umineko - When They Cry）》正式宣布将推出全新动画企划，并公开了先导预告片，引发了广大粉丝的强烈期待与回忆。",
+      "highlights": [
+        "经典悬疑视觉小说再度迎来动画化企划",
+        "官方活动中释出首支概念预告片"
+      ],
+      "readingNote": "有生之年系列再度归来，期待黄金梦曲的全新荧幕演绎。",
+      "verifiedAt": "2026.11.30",
+      "verificationUrls": [
+        "https://www.animenewsnetwork.com/news/2026-11-29/umineko-when-they-cry-visual-novel-gets-new-anime/.244297"
+      ],
+      "cover": "/images/briefing/2026-11-30-2.jpg"
+    },
+    {
+      "id": "brief-20261130-3-35f7cdc8",
+      "category": "news",
+      "title": "LayoutRecall：实现多轮 3D 布局控制图像编辑中外观的高效保持",
+      "originalTitle": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
+      "source": "Hugging Face Papers",
+      "sourceOrg": "Hugging Face",
+      "sourceDate": "2026.11.30",
+      "url": "https://huggingface.co/papers/2611.33885",
+      "tags": [
+        "AI大模型"
+      ],
+      "summary": "3D 布局控制的图像编辑赋予了用户对物体摆放和相机视角的显式控制权。然而在连续多轮编辑过程中，最新生成的图像往往会因为物体被遮挡或移出视野而丢失原本的外观。该研究提出的 LayoutRecall 有效解决了这一痛点，能精准维持目标布局下的物体特征。",
+      "highlights": [
+        "解决多轮 3D 图像编辑中的物体外观丢失问题",
+        "提升复杂交互场景下的连续视觉一致性"
+      ],
+      "readingNote": "让AI图像编辑在多轮修改中保持连贯性的一项重要技术突破。",
+      "verifiedAt": "2026.11.30",
+      "verificationUrls": [
+        "https://huggingface.co/papers/2611.33885"
+      ],
+      "cover": "/images/briefing/2026-11-30-3.jpg"
+    },
+    {
+      "id": "brief-20261130-4-1f3f333f",
+      "category": "focus",
+      "title": "日本一周游戏销量榜：GTA6 强势首发登顶并售出逾 20 万份",
+      "originalTitle": "Japan's Video Game Rankings, November 16-22",
+      "source": "www.animenewsnetwork.com",
+      "sourceOrg": "Anime News Network",
+      "sourceDate": "2026.11.29",
+      "url": "https://www.animenewsnetwork.com/news/2026-11-29/japan-video-game-rankings-november-16-22/.244293",
+      "tags": [
+        "游戏"
+      ],
+      "summary": "根据最新公布的日本视频游戏销量排行榜（11月16日至22日），备受全球瞩目的《侠盗猎车手 6（Grand Theft Auto VI）》在日本市场首周亮相便空降榜首，狂卖 200,759 份，展现出无可匹敌的统治力。",
+      "highlights": [
+        "GTA6 日本首周热卖突破 20 万份",
+        "空降并轻松夺得销量排行榜冠军"
+      ],
+      "readingNote": "现象级大作的威力在各个市场都得到了充分验证。",
+      "verifiedAt": "2026.11.30",
+      "verificationUrls": [
+        "https://www.animenewsnetwork.com/news/2026-11-29/japan-video-game-rankings-november-16-22/.244293"
+      ],
+      "cover": "/images/briefing/2026-11-30-4.jpg"
+    },
+    {
+      "id": "brief-20261130-5-4b4b8a07",
+      "category": "reading",
+      "title": "瑞士投票决定放宽严格的武器出口管制规则",
+      "originalTitle": "Switzerland votes to ease strict arms export rules",
+      "source": "feeds.bbci.co.uk",
+      "sourceOrg": "BBC News",
+      "sourceDate": "2026.11.29",
+      "url": "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "时政",
+        "网络"
+      ],
+      "summary": "瑞士近期通过投票决定放宽其历史悠久的严格武器出口规则。新规将允许向 36 个西方国家出售武器，即使这些国家当前处于战争状态。不过此举也引发了反对者的强烈担忧，认为这严重威胁了该国长期以来的中立国地位。",
+      "highlights": [
+        "允许向处于战争状态的 36 个西方国家出口武器",
+        "引发国内对打破传统中立原则的激烈讨论"
+      ],
+      "readingNote": "传统中立国面临地缘政治压力下的重大政策转向。",
+      "verifiedAt": "2026.11.30",
+      "verificationUrls": [
+        "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo?at_medium=RSS&at_campaign=rss"
+      ],
+      "cover": "/images/briefing/2026-11-30-5.jpg"
+    },
+    {
+      "id": "brief-20261130-6-0f58503e",
+      "category": "reading",
+      "title": "利用 Codex 与 Astra 探索宇宙：业余天文学家发现遥远系外行星候选体",
+      "originalTitle": "Searching for distant planets with Astra",
+      "source": "openai.com",
+      "sourceOrg": "OpenAI",
+      "sourceDate": "2026.11.24",
+      "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
       "tags": [
         "AI大模型",
         "网络"
       ],
-      "summary": "著名计算机科学家唐纳德·高德（Donald Knuth）宣布暂停其标志性的错误悬赏（Error Bounties），原因是近期收到了大量由AI自动生成的垃圾报告，给学术核查带来了沉重负担。",
+      "summary": "本文展示了两位业余天文学家如何借助先进的 AI 工具 Codex 与 Astra，对美国宇航局（NASA）开普勒和苔丝（TESS）空间望远镜的公开公共数据进行深度挖掘与分析，成功找到了潜在的系外行星候选体，生动诠释了 AI 赋能平民科学的无限潜力。",
       "highlights": [
-        "高德宣布暂停长期的书籍错误悬赏项目",
-        "AI生成工具导致无效与垃圾报告激增"
+        "业余天文爱好者借助 AI 工具挖掘 NASA 空间望远镜数据",
+        "成功识别出具有潜力的系外行星候选体"
       ],
-      "readingNote": "计算机泰斗也被AI时代的垃圾信息淹没，值得全行业深思。看板娘提醒：使用AI需克制，切勿滥用刷榜。",
-      "verifiedAt": "2026.11.29",
+      "readingNote": "人工智能与天文探索的完美结合，让普通人也能仰望并探索星空。",
+      "verifiedAt": "2026.11.30",
       "verificationUrls": [
-        "https://cs.stanford.edu/~knuth/moratorium.html"
+        "https://openai.com/index/searching-for-distant-planets-with-astra"
       ],
-      "cover": "/images/briefing/2026-11-29-1.jpg"
-    },
-    {
-      "id": "brief-20261129-2-930f28af",
-      "category": "focus",
-      "title": "OpenAI 就涉嫌窃取商业机密反诉苹果公司",
-      "originalTitle": "OpenAI counter-sues Apple over alleged theft of trade secrets",
-      "source": "feeds.bbci.co.uk",
-      "sourceOrg": "BBC News",
-      "sourceDate": "2026.11.28",
-      "url": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo",
-      "tags": [
-        "AI大模型",
-        "时政"
-      ],
-      "summary": "ChatGPT的创造者OpenAI正式对苹果公司提起反诉，指控这家科技巨头通过一名离职员工非法窃取了与其核心业务相关的商业机密，科技巨头之间的法律战持续升级。",
-      "highlights": [
-        "OpenAI正式向苹果发起商业机密反诉",
-        "指控核心机密遭前员工泄露给科技巨头"
-      ],
-      "readingNote": "AI巨头与传统科技霸主的法律博弈正式白热化。",
-      "verifiedAt": "2026.11.29",
-      "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo"
-      ],
-      "cover": "/images/briefing/2026-11-29-2.jpg"
-    },
-    {
-      "id": "brief-20261129-3-82da1c3a",
-      "category": "news",
-      "title": "VIctory-NVIDIA：专为NVIDIA显卡优化的Xbox兼容层",
-      "originalTitle": "trustno1-coder/VIctory-NVIDIA (★6534)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.11.25",
-      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-      "tags": [
-        "github开源热门",
-        "游戏"
-      ],
-      "summary": "GitHub热门开源项目VIctory-NVIDIA发布，该项目针对NVIDIA RTX系列显卡深度调优了Xbox Series的兼容层，支持DLSS帧生成及2K分辨率流畅运行。",
-      "highlights": [
-        "针对NVIDIA显卡优化的Xbox兼容层",
-        "集成DLSS帧生成技术与独立设置菜单"
-      ],
-      "readingNote": "跨平台游戏运行技术的新突破，极具极客钻研价值。",
-      "verifiedAt": "2026.11.29",
-      "verificationUrls": [
-        "https://github.com/trustno1-coder/VIctory-NVIDIA"
-      ],
-      "cover": "/images/briefing/2026-11-29-3.jpg"
-    },
-    {
-      "id": "brief-20261129-4-20996885",
-      "category": "news",
-      "title": "《影之刃零》PC版发布1.0304629版本更新补丁",
-      "originalTitle": "《影之刃零》补丁更新说明（版本号：1.0304629）",
-      "source": "store.steampowered.com",
-      "sourceOrg": "Steam",
-      "sourceDate": "2026.11.28",
-      "url": "https://store.steampowered.com/news/app/4115450/view/698782503191709241",
-      "tags": [
-        "游戏",
-        "ACGN"
-      ],
-      "summary": "国产动作大作《影之刃零》发布了容量约7GB的全新PC补丁，官方提醒玩家在更新前移除第三方Mod并注意清理着色器缓存以防闪退。",
-      "highlights": [
-        "推送7GB大小的新版游戏补丁优化体验",
-        "官方建议清理第三方Mod及着色器缓存"
-      ],
-      "readingNote": "动作游戏爱好者的焦点，更新前记得备份或清理冲突MOD。",
-      "verifiedAt": "2026.11.29",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/app/4115450/view/698782503191709241"
-      ],
-      "cover": "/images/briefing/2026-11-29-4.jpg"
-    },
-    {
-      "id": "brief-20261129-5-7b3b6bed",
-      "category": "reading",
-      "title": "LLM作为上下文工程师：高效引导大模型的新范式",
-      "originalTitle": "Revisiting LLMs as Context Engineers",
-      "source": "Hugging Face Papers",
-      "sourceOrg": "Hugging Face",
-      "sourceDate": "2026.11.29",
-      "url": "https://huggingface.co/papers/2611.30494",
-      "tags": [
-        "AI大模型"
-      ],
-      "summary": "随着大模型在各类新任务中的普及，上下文工程成为无需高昂训练成本即可高效引导模型的核心方法。本文深入探讨了如何利用LLM自身来充当上下文工程师构建动态提示词。",
-      "highlights": [
-        "探讨无需密集训练的高效引导大模型方法",
-        "解析利用LLM构建结构化元数据与提示词的技术"
-      ],
-      "readingNote": "提示词工程走向自动化的必读前沿论文。",
-      "verifiedAt": "2026.11.29",
-      "verificationUrls": [
-        "https://huggingface.co/papers/2611.30494"
-      ],
-      "cover": "/images/briefing/2026-11-29-5.jpg"
-    },
-    {
-      "id": "brief-20261129-6-2ca23028",
-      "category": "reading",
-      "title": "德克萨斯州 Anime Frontier 将举办《Maiden Blood》动画世界首映",
-      "originalTitle": "Texas' Anime Frontier to Screen World Premiere of Maiden Blood Anime",
-      "source": "www.animenewsnetwork.com",
-      "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.11.28",
-      "url": "https://www.animenewsnetwork.com/news/2026-11-28/texas-anime-frontier-to-screen-world-premiere-of-maiden-blood-anime/.244258",
-      "tags": [
-        "ACGN"
-      ],
-      "summary": "美国德克萨斯州的 Anime Frontier 漫展宣布，将于12月5日举办全新动画《Maiden Blood》的世界首映礼，导演岸诚二与制作人北林俊也均将作为特邀嘉宾出席。",
-      "highlights": [
-        "《Maiden Blood》动画将在德州漫展世界首映",
-        "知名导演岸诚二及制作人将出席现场交流"
-      ],
-      "readingNote": "ACGN迷不容错过的业界新番动态与主创见面会活动。",
-      "verifiedAt": "2026.11.29",
-      "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-11-28/texas-anime-frontier-to-screen-world-premiere-of-maiden-blood-anime/.244258"
-      ],
-      "cover": "/images/briefing/2026-11-29-6.jpg"
+      "cover": "/images/briefing/2026-11-30-6.jpg"
     }
   ]
 }

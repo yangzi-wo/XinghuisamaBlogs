@@ -1,7 +1,165 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.11.29",
+  "asOfDate": "2026.11.30",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.11.29",
+        "weekday": "星期日",
+        "label": "每日选刊",
+        "notice": "今日聚焦大模型与开源前沿，探索AI代理、Xbox移植兼容层及全球多地热点动态。"
+      },
+      "items": [
+        {
+          "id": "brief-20261129-1-93c1d1ed",
+          "category": "focus",
+          "title": "Donald Knuth 因AI生成报告泛滥暂停错误悬赏",
+          "originalTitle": "Donald Knuth suspends error bounties due to an influx of AI-generated reports",
+          "source": "Hacker News",
+          "sourceOrg": "Hacker News",
+          "sourceDate": "2026.11.28",
+          "url": "https://cs.stanford.edu/~knuth/moratorium.html",
+          "tags": [
+            "AI大模型",
+            "网络"
+          ],
+          "summary": "著名计算机科学家唐纳德·高德（Donald Knuth）宣布暂停其标志性的错误悬赏（Error Bounties），原因是近期收到了大量由AI自动生成的垃圾报告，给学术核查带来了沉重负担。",
+          "highlights": [
+            "高德宣布暂停长期的书籍错误悬赏项目",
+            "AI生成工具导致无效与垃圾报告激增"
+          ],
+          "readingNote": "计算机泰斗也被AI时代的垃圾信息淹没，值得全行业深思。看板娘提醒：使用AI需克制，切勿滥用刷榜。",
+          "verifiedAt": "2026.11.29",
+          "verificationUrls": [
+            "https://cs.stanford.edu/~knuth/moratorium.html"
+          ],
+          "cover": "/images/briefing/2026-11-29-1.jpg"
+        },
+        {
+          "id": "brief-20261129-2-930f28af",
+          "category": "focus",
+          "title": "OpenAI 就涉嫌窃取商业机密反诉苹果公司",
+          "originalTitle": "OpenAI counter-sues Apple over alleged theft of trade secrets",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC News",
+          "sourceDate": "2026.11.28",
+          "url": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo",
+          "tags": [
+            "AI大模型",
+            "时政"
+          ],
+          "summary": "ChatGPT的创造者OpenAI正式对苹果公司提起反诉，指控这家科技巨头通过一名离职员工非法窃取了与其核心业务相关的商业机密，科技巨头之间的法律战持续升级。",
+          "highlights": [
+            "OpenAI正式向苹果发起商业机密反诉",
+            "指控核心机密遭前员工泄露给科技巨头"
+          ],
+          "readingNote": "AI巨头与传统科技霸主的法律博弈正式白热化。",
+          "verifiedAt": "2026.11.29",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo"
+          ],
+          "cover": "/images/briefing/2026-11-29-2.jpg"
+        },
+        {
+          "id": "brief-20261129-3-82da1c3a",
+          "category": "news",
+          "title": "VIctory-NVIDIA：专为NVIDIA显卡优化的Xbox兼容层",
+          "originalTitle": "trustno1-coder/VIctory-NVIDIA (★6534)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.11.25",
+          "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+          "tags": [
+            "github开源热门",
+            "游戏"
+          ],
+          "summary": "GitHub热门开源项目VIctory-NVIDIA发布，该项目针对NVIDIA RTX系列显卡深度调优了Xbox Series的兼容层，支持DLSS帧生成及2K分辨率流畅运行。",
+          "highlights": [
+            "针对NVIDIA显卡优化的Xbox兼容层",
+            "集成DLSS帧生成技术与独立设置菜单"
+          ],
+          "readingNote": "跨平台游戏运行技术的新突破，极具极客钻研价值。",
+          "verifiedAt": "2026.11.29",
+          "verificationUrls": [
+            "https://github.com/trustno1-coder/VIctory-NVIDIA"
+          ],
+          "cover": "/images/briefing/2026-11-29-3.jpg"
+        },
+        {
+          "id": "brief-20261129-4-20996885",
+          "category": "news",
+          "title": "《影之刃零》PC版发布1.0304629版本更新补丁",
+          "originalTitle": "《影之刃零》补丁更新说明（版本号：1.0304629）",
+          "source": "store.steampowered.com",
+          "sourceOrg": "Steam",
+          "sourceDate": "2026.11.28",
+          "url": "https://store.steampowered.com/news/app/4115450/view/698782503191709241",
+          "tags": [
+            "游戏",
+            "ACGN"
+          ],
+          "summary": "国产动作大作《影之刃零》发布了容量约7GB的全新PC补丁，官方提醒玩家在更新前移除第三方Mod并注意清理着色器缓存以防闪退。",
+          "highlights": [
+            "推送7GB大小的新版游戏补丁优化体验",
+            "官方建议清理第三方Mod及着色器缓存"
+          ],
+          "readingNote": "动作游戏爱好者的焦点，更新前记得备份或清理冲突MOD。",
+          "verifiedAt": "2026.11.29",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/4115450/view/698782503191709241"
+          ],
+          "cover": "/images/briefing/2026-11-29-4.jpg"
+        },
+        {
+          "id": "brief-20261129-5-7b3b6bed",
+          "category": "reading",
+          "title": "LLM作为上下文工程师：高效引导大模型的新范式",
+          "originalTitle": "Revisiting LLMs as Context Engineers",
+          "source": "Hugging Face Papers",
+          "sourceOrg": "Hugging Face",
+          "sourceDate": "2026.11.29",
+          "url": "https://huggingface.co/papers/2611.30494",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "随着大模型在各类新任务中的普及，上下文工程成为无需高昂训练成本即可高效引导模型的核心方法。本文深入探讨了如何利用LLM自身来充当上下文工程师构建动态提示词。",
+          "highlights": [
+            "探讨无需密集训练的高效引导大模型方法",
+            "解析利用LLM构建结构化元数据与提示词的技术"
+          ],
+          "readingNote": "提示词工程走向自动化的必读前沿论文。",
+          "verifiedAt": "2026.11.29",
+          "verificationUrls": [
+            "https://huggingface.co/papers/2611.30494"
+          ],
+          "cover": "/images/briefing/2026-11-29-5.jpg"
+        },
+        {
+          "id": "brief-20261129-6-2ca23028",
+          "category": "reading",
+          "title": "德克萨斯州 Anime Frontier 将举办《Maiden Blood》动画世界首映",
+          "originalTitle": "Texas' Anime Frontier to Screen World Premiere of Maiden Blood Anime",
+          "source": "www.animenewsnetwork.com",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.11.28",
+          "url": "https://www.animenewsnetwork.com/news/2026-11-28/texas-anime-frontier-to-screen-world-premiere-of-maiden-blood-anime/.244258",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "美国德克萨斯州的 Anime Frontier 漫展宣布，将于12月5日举办全新动画《Maiden Blood》的世界首映礼，导演岸诚二与制作人北林俊也均将作为特邀嘉宾出席。",
+          "highlights": [
+            "《Maiden Blood》动画将在德州漫展世界首映",
+            "知名导演岸诚二及制作人将出席现场交流"
+          ],
+          "readingNote": "ACGN迷不容错过的业界新番动态与主创见面会活动。",
+          "verifiedAt": "2026.11.29",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/news/2026-11-28/texas-anime-frontier-to-screen-world-premiere-of-maiden-blood-anime/.244258"
+          ],
+          "cover": "/images/briefing/2026-11-29-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.11.28",

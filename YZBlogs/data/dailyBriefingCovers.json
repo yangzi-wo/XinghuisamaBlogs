@@ -40,6 +40,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "8ec640450621ebfa34a5401f0045ee55c6c59fd8583a259829bcb49de3fae418",
       "sourceSha256": "8ec640450621ebfa34a5401f0045ee55c6c59fd8583a259829bcb49de3fae418"
+    },
+    "2026.11.30": {
+      "src": "/images/briefing/2026-11-30-1.jpg",
+      "alt": "2026.11.30 每日选刊封面",
+      "theme": "dark assembly lab, retro computer terminal, raw hex code scrolling on screen, binary streams, cyberpunk style",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "086a8e73a7cb23f54b369ce78cdc1bd604bc30ca40f5679317be92c0b5857fa0",
+      "sourceSha256": "086a8e73a7cb23f54b369ce78cdc1bd604bc30ca40f5679317be92c0b5857fa0"
     }
   }
 }
