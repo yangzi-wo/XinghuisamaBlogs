@@ -108,7 +108,7 @@ export default function AnnouncementInbox() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-3 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/45 bg-white/85 p-4 text-left font-normal shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/90">
+        <div className="fixed left-3 right-3 top-14 z-50 rounded-2xl border border-white/45 bg-white/85 p-4 text-left font-normal shadow-2xl backdrop-blur-xl sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-80 dark:border-white/10 dark:bg-slate-900/90">
           <div className="mb-3 flex items-center justify-between border-b border-slate-200/60 pb-2.5 dark:border-white/10">
             <div className="flex items-center gap-1.5">
               <Sparkles size={14} className="text-indigo-500 dark:text-indigo-400" />
@@ -138,7 +138,7 @@ export default function AnnouncementInbox() {
               收件箱空空如也，暂无维护公告
             </div>
           ) : (
-            <div className="max-h-80 space-y-2.5 overflow-y-auto pr-1">
+            <div className="max-h-[60dvh] space-y-2.5 overflow-y-auto pr-1 sm:max-h-80">
               {items.map((item) => {
                 const isUnread = mounted && !readIds.includes(item.id);
                 return (
