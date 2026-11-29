@@ -4,6 +4,7 @@ import matter from 'gray-matter';
 import Link from 'next/link';
 
 import Navbar from '../components/Navbar';
+import DailyPixivGallery from '../components/DailyPixivGallery';
 import PageTransition from '../components/PageTransition';
 import SearchBar from '../components/SearchBar';
 import { siteConfig } from '../siteConfig';
@@ -135,6 +136,9 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+
+              {/* 每日轮换美图（Pixiv 日榜 Top 10） */}
+              <DailyPixivGallery />
 
               {/* 底部数据面板 */}
               <div className="w-full mt-2"><SiteDashboard/></div>

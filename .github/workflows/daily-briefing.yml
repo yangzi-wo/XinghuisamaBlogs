@@ -29,13 +29,17 @@ jobs:
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
           IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
-        run: python scripts/generate_daily_briefing.py
+        run: |
+          python scripts/generate_daily_briefing.py
+          python scripts/generate_daily_pixiv.py
 
       - name: Commit and push updated briefing data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add YZBlogs/data/dailyBriefing.json YZBlogs/data/dailyBriefingArchive.json YZBlogs/data/dailyBriefingCovers.json
+          if [ -f YZBlogs/data/dailyPixiv.json ]; then git add YZBlogs/data/dailyPixiv.json; fi
+          if [ -f my-blog-manager/data/dailyPixiv.json ]; then git add my-blog-manager/data/dailyPixiv.json; fi
           if [ -d YZBlogs/public/images/briefing ]; then git add YZBlogs/public/images/briefing; fi
           if git diff --cached --quiet; then
             echo "No changes to commit."

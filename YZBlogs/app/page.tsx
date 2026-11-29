@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import Navbar from '../components/Navbar';
 import DailyBriefing from '../components/DailyBriefing';
+import DailyPixivGallery from '../components/DailyPixivGallery';
 import PageTransition from '../components/PageTransition';
 import SearchBar from '../components/SearchBar';
 import { siteConfig } from '../siteConfig';
@@ -151,6 +152,9 @@ export default function Home() {
 
               {/* 每日选刊：位于首页内容矩阵下方 */}
               <DailyBriefing />
+
+              {/* 每日轮换美图（Pixiv 日榜 Top 10） */}
+              <DailyPixivGallery />
 
               {/* 底部数据面板 */}
               <div className="w-full mt-4"><SiteDashboard/></div>
