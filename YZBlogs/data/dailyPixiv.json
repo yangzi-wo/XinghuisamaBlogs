@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026.11.30",
   "rankingDate": "2026.11.28",
-  "count": 20,
+  "count": 15,
   "items": [
     {
       "id": "152526309",
@@ -24,50 +24,8 @@
       "isSensitive": false
     },
     {
-      "id": "152530432",
-      "rank": 2,
-      "title": "あの場面",
-      "artist": "幸永",
-      "artistId": "743604",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/02/00/52/152530432_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/02/00/52/152530432_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152530432",
-      "tags": [
-        "幼児化",
-        "Fate/GrandOrder",
-        "高杉晋作(Fate)",
-        "藤丸立香",
-        "ぐだぐだぷにぷにウォーズ!"
-      ],
-      "width": 1200,
-      "height": 1616,
-      "date": "2026年11月27日 02:00",
-      "isSensitive": false
-    },
-    {
-      "id": "152553504",
-      "rank": 3,
-      "title": "グラタン",
-      "artist": "チャイ",
-      "artistId": "1096811",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/20/30/26/152553504_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/20/30/26/152553504_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152553504",
-      "tags": [
-        "オリジナル",
-        "グラニャン",
-        "グラタン",
-        "いきものごはん",
-        "あつあつ"
-      ],
-      "width": 1000,
-      "height": 1000,
-      "date": "2026年11月27日 20:30",
-      "isSensitive": false
-    },
-    {
       "id": "152563241",
-      "rank": 4,
+      "rank": 2,
       "title": "別の世界の一瞬",
       "artist": "torino",
       "artistId": "1960050",
@@ -88,7 +46,7 @@
     },
     {
       "id": "152526839",
-      "rank": 5,
+      "rank": 3,
       "title": "けいおん!の唯ちゃん",
       "artist": "CORE",
       "artistId": "11211325",
@@ -109,7 +67,7 @@
     },
     {
       "id": "152563229",
-      "rank": 6,
+      "rank": 4,
       "title": "気づいて",
       "artist": "Re°",
       "artistId": "1243903",
@@ -126,7 +84,7 @@
     },
     {
       "id": "152528969",
-      "rank": 7,
+      "rank": 5,
       "title": "涂山小玉",
       "artist": "Criin",
       "artistId": "4460847",
@@ -142,11 +100,11 @@
       "width": 1485,
       "height": 2100,
       "date": "2026年11月27日 01:02",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152526513",
-      "rank": 8,
+      "rank": 6,
       "title": "アリス（天使）＆ロス（悪魔）",
       "artist": "Rosuuri",
       "artistId": "2993192",
@@ -163,7 +121,7 @@
     },
     {
       "id": "152526499",
-      "rank": 9,
+      "rank": 7,
       "title": "【COMITIA158新刊】天使たちの白い箱庭",
       "artist": "れい亜",
       "artistId": "444732",
@@ -184,7 +142,7 @@
     },
     {
       "id": "152542215",
-      "rank": 10,
+      "rank": 8,
       "title": ":D",
       "artist": "SWKL:D",
       "artistId": "56627683",
@@ -203,7 +161,7 @@
     },
     {
       "id": "152547508",
-      "rank": 11,
+      "rank": 9,
       "title": "格爾黛",
       "artist": "儒宅 Ruzhai",
       "artistId": "12539859",
@@ -220,11 +178,11 @@
       "width": 900,
       "height": 1233,
       "date": "2026年11月27日 18:00",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152529569",
-      "rank": 12,
+      "rank": 10,
       "title": "Marian",
       "artist": "Ursica@お仕事募集中",
       "artistId": "28458531",
@@ -241,71 +199,11 @@
       "width": 2497,
       "height": 3279,
       "date": "2026年11月27日 01:23",
-      "isSensitive": true
-    },
-    {
-      "id": "152568183",
-      "rank": 13,
-      "title": "オナ中ヤンキーは風紀委員　その27（完）",
-      "artist": "ハミタ",
-      "artistId": "6667588",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/28/02/06/31/152568183_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/28/02/06/31/152568183_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152568183",
-      "tags": [
-        "漫画",
-        "オナ中ヤンキーは風紀委員"
-      ],
-      "width": 2150,
-      "height": 3035,
-      "date": "2026年11月28日 02:06",
-      "isSensitive": false
-    },
-    {
-      "id": "152572016",
-      "rank": 14,
-      "title": "個人メモ：背中の立体感",
-      "artist": "漫画素材工房",
-      "artistId": "16776564",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/28/06/00/25/152572016_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/28/06/00/25/152572016_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152572016",
-      "tags": [
-        "漫画素材工房",
-        "描き方",
-        "人体",
-        "身体",
-        "美術解剖学"
-      ],
-      "width": 920,
-      "height": 1506,
-      "date": "2026年11月28日 06:00",
-      "isSensitive": true
-    },
-    {
-      "id": "152565915",
-      "rank": 15,
-      "title": "最高の友達",
-      "artist": "Nun Nu",
-      "artistId": "23395092",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/28/00/54/21/152565915_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/28/00/54/21/152565915_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152565915",
-      "tags": [
-        "まどマギ",
-        "魔法少女まどかマギカ",
-        "魔法少女まどか☆マギカ",
-        "暁美ほむら",
-        "鹿目まどか"
-      ],
-      "width": 2769,
-      "height": 5232,
-      "date": "2026年11月28日 00:54",
       "isSensitive": false
     },
     {
       "id": "152562509",
-      "rank": 16,
+      "rank": 11,
       "title": "姉妹百合まとめ5┊あおまい",
       "artist": "紫藤唯@お仕事募集中",
       "artistId": "14789100",
@@ -326,7 +224,7 @@
     },
     {
       "id": "149209159",
-      "rank": 17,
+      "rank": 12,
       "title": "召し上がってください 請享用（鈴蘭）",
       "artist": "Moumaもうま",
       "artistId": "16386606",
@@ -347,7 +245,7 @@
     },
     {
       "id": "125191713",
-      "rank": 18,
+      "rank": 13,
       "title": "KT子充电中2",
       "artist": "KTcube",
       "artistId": "21199197",
@@ -368,7 +266,7 @@
     },
     {
       "id": "112241359",
-      "rank": 19,
+      "rank": 14,
       "title": "桂乃芬 Guinaifen R-18",
       "artist": "bright sky",
       "artistId": "35688828",
@@ -389,7 +287,7 @@
     },
     {
       "id": "104573741",
-      "rank": 20,
+      "rank": 15,
       "title": "Playtime (Part I)",
       "artist": "Agent_SS",
       "artistId": "34045771",
@@ -408,5 +306,6 @@
       "date": "2026.11.30",
       "isSensitive": true
     }
-  ]
+  ],
+  "curated": true
 }

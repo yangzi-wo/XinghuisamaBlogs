@@ -1,16 +1,13 @@
 {
   "enabled": true,
-  "totalLimit": 20,
-  "r18Count": 4,
-  "blockedArtists": [],
-  "blockedTags": [
-    "R-18G",
-    "グロ"
+  "totalLimit": 30,
+  "r18Count": 12,
+  "blockedArtists": [
+    "チャイ",
+    "漫画素材工房"
   ],
+  "blockedTags": [],
   "preferredTags": [
-    "東方Project",
-    "VOCALOID",
-    "初音ミク",
-    "白髪"
+    "東方Project"
   ]
 }
