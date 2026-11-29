@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-每日自动从 Pixiv 插画日榜 + R-18 精选抓取 Top 20 美图，
+每日自动从 Pixiv 插画日榜 + R-18 精选抓取美图，
+读取 data/pixivConfig.json 中的数量、R-18 配比、画师黑名单、标签黑名单与偏好标签规则，
 自动标记 R-18 / 敏感内容（isSensitive: true）以便前端显示防剧透模糊提醒，
 并将防盗链图床域名转换为 i.pixiv.re 镜像写入 YZBlogs 与 my-blog-manager。
 """
@@ -11,15 +12,17 @@ import datetime as dt
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 YZ_OUT = ROOT / "YZBlogs" / "data" / "dailyPixiv.json"
 MGR_OUT = ROOT / "my-blog-manager" / "data" / "dailyPixiv.json"
+YZ_CFG = ROOT / "YZBlogs" / "data" / "pixivConfig.json"
+MGR_CFG = ROOT / "my-blog-manager" / "data" / "pixivConfig.json"
 
 RANKING_URL = "https://www.pixiv.net/ranking.php?mode=daily&content=illust&format=json&p=1"
-R18_API_URL = "https://api.lolicon.app/setu/v2?r18=1&num=4&size=regular&size=small&size=original&proxy=i.pixiv.re"
 
 SENSITIVE_TAGS = {
     "r-18", "r-18g", "r18", "nsfw", "水着", "下着", "巨乳",
@@ -32,6 +35,25 @@ def beijing_today_dot() -> str:
     return dt.datetime.now(tz).strftime("%Y.%m.%d")
 
 
+def load_pixiv_config() -> dict:
+    for p in (MGR_CFG, YZ_CFG):
+        if p.is_file():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    return data
+            except Exception:
+                pass
+    return {
+        "enabled": True,
+        "totalLimit": 20,
+        "r18Count": 4,
+        "blockedArtists": [],
+        "blockedTags": ["R-18G", "グロ"],
+        "preferredTags": [],
+    }
+
+
 def to_proxy_urls(raw_url: str) -> tuple[str, str]:
     """将 i.pximg.net 缩略图 URL 转为 i.pixiv.re 的高清 master 图与缩略图。"""
     proxied = raw_url.replace("https://i.pximg.net/", "https://i.pixiv.re/")
@@ -39,12 +61,32 @@ def to_proxy_urls(raw_url: str) -> tuple[str, str]:
     return master, proxied
 
 
-def fetch_r18_supplements(seen_ids: set[int], max_count: int = 4) -> list[dict]:
-    """从公共 Pixiv 接口获取 R-18 插画补充进每日 20 张轮换列表（全部标记 isSensitive=True）。"""
+def is_blocked_item(artist: str, artist_id: str, tags: list[str], blocked_artists: set[str], blocked_tags: set[str]) -> bool:
+    if artist.lower() in blocked_artists or (artist_id and artist_id.lower() in blocked_artists):
+        return True
+    for t in tags:
+        tl = t.lower()
+        if any(bt in tl for bt in blocked_tags):
+            return True
+    return False
+
+
+def fetch_r18_supplements(
+    seen_ids: set[int],
+    max_count: int,
+    blocked_artists: set[str],
+    blocked_tags: set[str],
+    preferred_tags: list[str],
+) -> list[dict]:
+    """从公共 Pixiv 接口获取 R-18 插画补充进每日轮换列表（全部标记 isSensitive=True）。"""
+    if max_count <= 0:
+        return []
     items: list[dict] = []
     try:
+        fetch_num = min(20, max_count + 4)
+        url = f"https://api.lolicon.app/setu/v2?r18=1&num={fetch_num}&size=regular&size=small&size=original&proxy=i.pixiv.re"
         req = urllib.request.Request(
-            R18_API_URL,
+            url,
             headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0"},
         )
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -56,16 +98,21 @@ def fetch_r18_supplements(seen_ids: set[int], max_count: int = 4) -> list[dict]:
             thumb_url = urls.get("small") or img_url
             if not pid or not img_url or int(pid) in seen_ids:
                 continue
-            seen_ids.add(int(pid))
+            artist = str(entry.get("author") or "Pixiv Artist").strip()
+            artist_id = str(entry.get("uid") or "").strip()
             tags = [str(t).strip() for t in (entry.get("tags") or []) if str(t).strip()]
+            if is_blocked_item(artist, artist_id, tags, blocked_artists, blocked_tags):
+                continue
+
+            seen_ids.add(int(pid))
             if "R-18" not in tags:
                 tags.insert(0, "R-18")
             items.append({
                 "id": str(pid),
                 "rank": 0,
                 "title": str(entry.get("title") or "無題").strip(),
-                "artist": str(entry.get("author") or "Pixiv Artist").strip(),
-                "artistId": str(entry.get("uid") or ""),
+                "artist": artist,
+                "artistId": artist_id,
                 "imageUrl": img_url.replace("https://i.pximg.net/", "https://i.pixiv.re/"),
                 "thumbUrl": thumb_url.replace("https://i.pximg.net/", "https://i.pixiv.re/"),
                 "artworkUrl": f"https://www.pixiv.net/artworks/{pid}",
@@ -78,11 +125,18 @@ def fetch_r18_supplements(seen_ids: set[int], max_count: int = 4) -> list[dict]:
             if len(items) >= max_count:
                 break
     except Exception as exc:
-        print(f"[info] R-18 补充接口跳过 ({exc})，全部从日榜补齐 20 张", file=sys.stderr)
+        print(f"[info] R-18 补充接口跳过 ({exc})，全部从日榜补齐", file=sys.stderr)
     return items
 
 
-def fetch_daily_pixiv(limit: int = 20) -> dict:
+def fetch_daily_pixiv(cfg: dict | None = None) -> dict:
+    config = cfg or load_pixiv_config()
+    limit = max(1, min(30, int(config.get("totalLimit") or 20)))
+    r18_count = max(0, min(limit, int(config.get("r18Count") if config.get("r18Count") is not None else 4)))
+    blocked_artists = {str(x).strip().lower() for x in (config.get("blockedArtists") or []) if str(x).strip()}
+    blocked_tags = {str(x).strip().lower() for x in (config.get("blockedTags") or []) if str(x).strip()}
+    preferred_tags = [str(x).strip().lower() for x in (config.get("preferredTags") or []) if str(x).strip()]
+
     req = urllib.request.Request(
         RANKING_URL,
         headers={
@@ -106,10 +160,12 @@ def fetch_daily_pixiv(limit: int = 20) -> dict:
     )
 
     seen_ids: set[int] = set()
-    r18_items = fetch_r18_supplements(seen_ids, max_count=4)
-    daily_target = max(1, limit - len(r18_items))
+    r18_items = fetch_r18_supplements(seen_ids, r18_count, blocked_artists, blocked_tags, preferred_tags)
+    daily_target = max(0, limit - len(r18_items))
 
-    items: list[dict] = []
+    preferred_pool: list[dict] = []
+    normal_pool: list[dict] = []
+
     for entry in payload.get("contents") or []:
         if not isinstance(entry, dict):
             continue
@@ -118,22 +174,29 @@ def fetch_daily_pixiv(limit: int = 20) -> dict:
         if not illust_id or not raw_url or int(illust_id) in seen_ids:
             continue
 
+        artist = str(entry.get("user_name") or "Pixiv Artist").strip()
+        artist_id = str(entry.get("user_id") or "").strip()
         tags = [str(t).strip() for t in (entry.get("tags") or []) if str(t).strip()]
+        if is_blocked_item(artist, artist_id, tags, blocked_artists, blocked_tags):
+            continue
+
         ct = entry.get("illust_content_type") if isinstance(entry.get("illust_content_type"), dict) else {}
         is_sensitive = bool(
             ct.get("sexual", 0)
             or ct.get("grotesque", False)
             or any(t.lower() in SENSITIVE_TAGS for t in tags)
         )
+        if r18_count == 0 and any(t.lower() in {"r-18", "r18", "r-18g"} for t in tags):
+            continue
 
         seen_ids.add(int(illust_id))
         image_url, thumb_url = to_proxy_urls(raw_url)
-        items.append({
+        item_obj = {
             "id": str(illust_id),
-            "rank": int(entry.get("rank") or len(items) + 1),
+            "rank": int(entry.get("rank") or len(preferred_pool) + len(normal_pool) + 1),
             "title": str(entry.get("title") or "無題").strip(),
-            "artist": str(entry.get("user_name") or "Pixiv Artist").strip(),
-            "artistId": str(entry.get("user_id") or ""),
+            "artist": artist,
+            "artistId": artist_id,
             "imageUrl": image_url,
             "thumbUrl": thumb_url,
             "artworkUrl": f"https://www.pixiv.net/artworks/{illust_id}",
@@ -142,18 +205,20 @@ def fetch_daily_pixiv(limit: int = 20) -> dict:
             "height": int(entry.get("height") or 900),
             "date": str(entry.get("date") or ranking_date),
             "isSensitive": is_sensitive,
-        })
-        if len(items) >= daily_target:
-            break
+        }
+        if preferred_tags and any(any(pt in t.lower() for pt in preferred_tags) for t in tags):
+            preferred_pool.append(item_obj)
+        else:
+            normal_pool.append(item_obj)
 
-    # 将 R-18 条目合并入总列表并重新编号展示位次
-    combined = items + r18_items
+    selected_daily = (preferred_pool + normal_pool)[:daily_target]
+    combined = selected_daily + r18_items
     for idx, it in enumerate(combined, start=1):
         if not it.get("rank"):
             it["rank"] = idx
 
     if not combined:
-        raise RuntimeError("未从 Pixiv 日榜获取到有效插画条目")
+        raise RuntimeError("未从 Pixiv 日榜获取到符合过滤规则的插画条目")
 
     return {
         "updatedAt": beijing_today_dot(),
@@ -165,7 +230,7 @@ def fetch_daily_pixiv(limit: int = 20) -> dict:
 
 def main() -> int:
     try:
-        doc = fetch_daily_pixiv(limit=20)
+        doc = fetch_daily_pixiv()
     except Exception as exc:
         print(f"[warn] Pixiv 每日榜单抓取失败，保留现有数据: {exc}", file=sys.stderr)
         return 0

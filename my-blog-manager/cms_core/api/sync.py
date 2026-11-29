@@ -17,6 +17,7 @@ SYNC_FILES = [
     "data/albums.ts",
     "data/announcements.json",
     "data/dailyPixiv.json",
+    "data/pixivConfig.json",
     "data/friends.ts",
     "data/projects.ts",
     "siteConfig.ts"

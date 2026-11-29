@@ -1,6 +1,6 @@
+import pixivConfig from "../../data/pixivConfig.json";
+
 const RANKING_URL = "https://www.pixiv.net/ranking.php?mode=daily&content=illust&format=json&p=1";
-const R18_API_URL =
-  "https://api.lolicon.app/setu/v2?r18=1&num=4&size=regular&size=small&size=original&proxy=i.pixiv.re";
 const SENSITIVE_TAGS = new Set([
   "r-18",
   "r-18g",
@@ -22,8 +22,40 @@ function toProxyUrls(rawUrl: string) {
   return { imageUrl: master, thumbUrl: proxied };
 }
 
+function isBlocked(
+  artist: string,
+  artistId: string,
+  tags: string[],
+  blockedArtists: Set<string>,
+  blockedTags: string[]
+) {
+  if (blockedArtists.has(artist.toLowerCase()) || (artistId && blockedArtists.has(artistId.toLowerCase()))) {
+    return true;
+  }
+  for (const t of tags) {
+    const tl = t.toLowerCase();
+    if (blockedTags.some((bt) => tl.includes(bt))) return true;
+  }
+  return false;
+}
+
 export const onRequestGet = async () => {
   try {
+    const limit = Math.max(1, Math.min(30, Number(pixivConfig?.totalLimit || 20)));
+    const r18Count = Math.max(0, Math.min(limit, Number(pixivConfig?.r18Count ?? 4)));
+    const blockedArtists = new Set(
+      (pixivConfig?.blockedArtists || []).map((x: string) => String(x).trim().toLowerCase()).filter(Boolean)
+    );
+    const blockedTags = (pixivConfig?.blockedTags || [])
+      .map((x: string) => String(x).trim().toLowerCase())
+      .filter(Boolean);
+    const preferredTags = (pixivConfig?.preferredTags || [])
+      .map((x: string) => String(x).trim().toLowerCase())
+      .filter(Boolean);
+
+    const r18FetchNum = Math.min(20, r18Count + 4);
+    const r18Url = `https://api.lolicon.app/setu/v2?r18=1&num=${r18FetchNum}&size=regular&size=small&size=original&proxy=i.pixiv.re`;
+
     const [rankRes, r18Res] = await Promise.allSettled([
       fetch(RANKING_URL, {
         headers: {
@@ -34,11 +66,13 @@ export const onRequestGet = async () => {
           "Accept-Language": "zh-CN,zh;q=0.9,ja;q=0.8,en;q=0.7",
         },
       }),
-      fetch(R18_API_URL, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0",
-        },
-      }),
+      r18Count > 0
+        ? fetch(r18Url, {
+            headers: {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0",
+            },
+          })
+        : Promise.resolve(null),
     ]);
 
     if (rankRes.status !== "fulfilled" || !rankRes.value.ok) {
@@ -57,7 +91,7 @@ export const onRequestGet = async () => {
 
     const seen = new Set<string>();
     const r18Items: any[] = [];
-    if (r18Res.status === "fulfilled" && r18Res.value.ok) {
+    if (r18Count > 0 && r18Res.status === "fulfilled" && r18Res.value && r18Res.value.ok) {
       try {
         const r18Data: any = await r18Res.value.json();
         for (const entry of r18Data?.data || []) {
@@ -66,17 +100,21 @@ export const onRequestGet = async () => {
           const img = String(urls.regular || urls.original || urls.small || "").trim();
           const thumb = String(urls.small || img).trim();
           if (!id || !img || seen.has(id)) continue;
-          seen.add(id);
+          const artist = String(entry?.author || "Pixiv Artist").trim();
+          const artistId = String(entry?.uid || "").trim();
           const tags: string[] = Array.isArray(entry?.tags)
             ? entry.tags.map((t: any) => String(t).trim()).filter(Boolean)
             : [];
+          if (isBlocked(artist, artistId, tags, blockedArtists, blockedTags)) continue;
+
+          seen.add(id);
           if (!tags.includes("R-18")) tags.unshift("R-18");
           r18Items.push({
             id,
             rank: 0,
             title: String(entry?.title || "無題").trim(),
-            artist: String(entry?.author || "Pixiv Artist").trim(),
-            artistId: String(entry?.uid || ""),
+            artist,
+            artistId,
             imageUrl: img.replace("https://i.pximg.net/", "https://i.pixiv.re/"),
             thumbUrl: thumb.replace("https://i.pximg.net/", "https://i.pixiv.re/"),
             artworkUrl: `https://www.pixiv.net/artworks/${id}`,
@@ -86,24 +124,28 @@ export const onRequestGet = async () => {
             date: rankingDate,
             isSensitive: true,
           });
-          if (r18Items.length >= 4) break;
+          if (r18Items.length >= r18Count) break;
         }
       } catch {
         // ignore R18 supplement error
       }
     }
 
-    const limit = 20;
-    const dailyTarget = Math.max(1, limit - r18Items.length);
-    const items: any[] = [];
+    const dailyTarget = Math.max(0, limit - r18Items.length);
+    const preferredPool: any[] = [];
+    const normalPool: any[] = [];
 
     for (const entry of payload?.contents || []) {
       const id = String(entry?.illust_id || "");
       const rawUrl = String(entry?.url || "").trim();
       if (!id || !rawUrl || seen.has(id)) continue;
+      const artist = String(entry?.user_name || "Pixiv Artist").trim();
+      const artistId = String(entry?.user_id || "").trim();
       const tags: string[] = Array.isArray(entry?.tags)
         ? entry.tags.map((t: any) => String(t).trim()).filter(Boolean)
         : [];
+      if (isBlocked(artist, artistId, tags, blockedArtists, blockedTags)) continue;
+
       const ct = entry?.illust_content_type || {};
       const isSensitive = Boolean(
         ct?.sexual || ct?.grotesque || tags.some((t) => SENSITIVE_TAGS.has(t.toLowerCase()))
@@ -111,12 +153,12 @@ export const onRequestGet = async () => {
 
       seen.add(id);
       const { imageUrl, thumbUrl } = toProxyUrls(rawUrl);
-      items.push({
+      const itemObj = {
         id,
-        rank: Number(entry?.rank || items.length + 1),
+        rank: Number(entry?.rank || preferredPool.length + normalPool.length + 1),
         title: String(entry?.title || "無題").trim(),
-        artist: String(entry?.user_name || "Pixiv Artist").trim(),
-        artistId: String(entry?.user_id || ""),
+        artist,
+        artistId,
         imageUrl,
         thumbUrl,
         artworkUrl: `https://www.pixiv.net/artworks/${id}`,
@@ -125,11 +167,16 @@ export const onRequestGet = async () => {
         height: Number(entry?.height || 900),
         date: String(entry?.date || rankingDate),
         isSensitive,
-      });
-      if (items.length >= dailyTarget) break;
+      };
+      if (preferredTags.length > 0 && tags.some((t) => preferredTags.some((pt) => t.toLowerCase().includes(pt)))) {
+        preferredPool.push(itemObj);
+      } else {
+        normalPool.push(itemObj);
+      }
     }
 
-    const combined = [...items, ...r18Items].slice(0, limit).map((it, idx) => ({
+    const selectedDaily = [...preferredPool, ...normalPool].slice(0, dailyTarget);
+    const combined = [...selectedDaily, ...r18Items].slice(0, limit).map((it, idx) => ({
       ...it,
       rank: it.rank || idx + 1,
     }));
@@ -152,7 +199,7 @@ export const onRequestGet = async () => {
         status: 200,
         headers: {
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "public, max-age=3600, s-maxage=3600",
+          "Cache-Control": "public, max-age=1800, s-maxage=1800",
         },
       }
     );

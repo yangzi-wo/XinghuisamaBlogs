@@ -1,0 +1,195 @@
+import json
+import re
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+from typing import Any
+from fastapi import APIRouter, Request
+
+router = APIRouter()
+
+CURRENT_DIR = Path(__file__).resolve().parent
+MANAGER_ROOT = CURRENT_DIR.parent.parent
+REPO_ROOT = MANAGER_ROOT.parent
+SITE_ROOT = REPO_ROOT / "YZBlogs"
+
+MGR_CFG_FILE = MANAGER_ROOT / "data" / "pixivConfig.json"
+SITE_CFG_FILE = SITE_ROOT / "data" / "pixivConfig.json"
+
+MGR_DATA_FILE = MANAGER_ROOT / "data" / "dailyPixiv.json"
+SITE_DATA_FILE = SITE_ROOT / "data" / "dailyPixiv.json"
+
+SENSITIVE_TAGS = {
+    "r-18", "r-18g", "r18", "nsfw", "水着", "下着", "巨乳",
+    "魅惑の谷間", "おっぱい", "尻神様", "極上の乳", "裸足裏",
+}
+
+
+def _read_json(mgr_path: Path, site_path: Path, default: Any) -> Any:
+    for p in (mgr_path, site_path):
+        if p.is_file():
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+    return default
+
+
+def _write_json(mgr_path: Path, site_path: Path, data: Any) -> None:
+    text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    mgr_path.parent.mkdir(parents=True, exist_ok=True)
+    mgr_path.write_text(text, encoding="utf-8")
+    if SITE_ROOT.is_dir():
+        site_path.parent.mkdir(parents=True, exist_ok=True)
+        site_path.write_text(text, encoding="utf-8")
+
+
+@router.get("/state")
+def get_pixiv_state():
+    """读取当前 Pixiv 过滤配置与当期轮换插画列表"""
+    cfg = _read_json(
+        MGR_CFG_FILE,
+        SITE_CFG_FILE,
+        {
+            "enabled": True,
+            "totalLimit": 20,
+            "r18Count": 4,
+            "blockedArtists": [],
+            "blockedTags": ["R-18G", "グロ"],
+            "preferredTags": ["東方Project", "VOCALOID", "初音ミク", "白髪"],
+        },
+    )
+    gallery = _read_json(
+        MGR_DATA_FILE,
+        SITE_DATA_FILE,
+        {"updatedAt": "", "rankingDate": "", "count": 0, "items": []},
+    )
+    return {"success": True, "config": cfg, "gallery": gallery}
+
+
+@router.post("/save")
+async def save_pixiv_state(request: Request):
+    """保存 Pixiv 过滤规则与当期手动整理后的插画列表"""
+    try:
+        body = await request.json()
+        cfg = body.get("config")
+        gallery = body.get("gallery")
+
+        if isinstance(cfg, dict):
+            cleaned_cfg = {
+                "enabled": bool(cfg.get("enabled", True)),
+                "totalLimit": max(1, min(30, int(cfg.get("totalLimit") or 20))),
+                "r18Count": max(0, min(30, int(cfg.get("r18Count") if cfg.get("r18Count") is not None else 4))),
+                "blockedArtists": [str(x).strip() for x in (cfg.get("blockedArtists") or []) if str(x).strip()],
+                "blockedTags": [str(x).strip() for x in (cfg.get("blockedTags") or []) if str(x).strip()],
+                "preferredTags": [str(x).strip() for x in (cfg.get("preferredTags") or []) if str(x).strip()],
+            }
+            _write_json(MGR_CFG_FILE, SITE_CFG_FILE, cleaned_cfg)
+
+        if isinstance(gallery, dict) and isinstance(gallery.get("items"), list):
+            items = gallery["items"]
+            for idx, it in enumerate(items, start=1):
+                if isinstance(it, dict):
+                    it["rank"] = idx
+            gallery["count"] = len(items)
+            gallery["curated"] = True
+            _write_json(MGR_DATA_FILE, SITE_DATA_FILE, gallery)
+
+        return {
+            "success": True,
+            "message": "✅ 每日美图配置与列表已保存！点击右上角「同步网站」即可发布上线。",
+        }
+    except Exception as exc:
+        return {"success": False, "message": f"保存失败: {exc}"}
+
+
+@router.post("/fetch-pid")
+async def fetch_by_pid(request: Request):
+    """根据用户输入的 Pixiv 作品 ID (PID) 或链接解析作品信息并返回免防盗链条目"""
+    try:
+        body = await request.json()
+        raw = str(body.get("pid") or "").strip()
+        m = re.search(r"(\d{5,12})", raw)
+        if not m:
+            return {"success": False, "message": "请输入有效的 Pixiv 作品数字 ID 或作品链接"}
+        pid = m.group(1)
+
+        req = urllib.request.Request(
+            f"https://www.pixiv.net/ajax/illust/{pid}",
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                ),
+                "Referer": "https://www.pixiv.net/",
+                "Accept": "application/json",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+
+        info = payload.get("body") or {}
+        urls = info.get("urls") or {}
+        reg_url = str(urls.get("regular") or urls.get("original") or "").strip()
+        small_url = str(urls.get("small") or urls.get("thumb") or reg_url).strip()
+        if not reg_url:
+            return {"success": False, "message": f"未能获取到 PID {pid} 的图片地址"}
+
+        raw_tags = (info.get("tags") or {}).get("tags") or []
+        tags = [str(t.get("tag") or "").strip() for t in raw_tags if isinstance(t, dict) and t.get("tag")]
+        x_restrict = int(info.get("xRestrict") or 0)
+        is_sensitive = bool(
+            x_restrict > 0 or any(t.lower() in SENSITIVE_TAGS for t in tags)
+        )
+        if x_restrict > 0 and "R-18" not in tags:
+            tags.insert(0, "R-18")
+
+        item = {
+            "id": str(pid),
+            "rank": 1,
+            "title": str(info.get("illustTitle") or "無題").strip(),
+            "artist": str(info.get("userName") or "Pixiv Artist").strip(),
+            "artistId": str(info.get("userId") or "").strip(),
+            "imageUrl": reg_url.replace("https://i.pximg.net/", "https://i.pixiv.re/"),
+            "thumbUrl": small_url.replace("https://i.pximg.net/", "https://i.pixiv.re/"),
+            "artworkUrl": f"https://www.pixiv.net/artworks/{pid}",
+            "tags": tags[:5],
+            "width": int(info.get("width") or 1200),
+            "height": int(info.get("height") or 900),
+            "date": str(info.get("createDate") or "")[:10].replace("-", "."),
+            "isSensitive": is_sensitive,
+        }
+        return {"success": True, "item": item, "message": f"✅ 已成功解析《{item['title']}》"}
+    except Exception as exc:
+        return {"success": False, "message": f"解析 PID 失败: {exc}"}
+
+
+@router.post("/refresh")
+async def refresh_daily_pixiv():
+    """按当前保存的规则立即重新运行 scripts/generate_daily_pixiv.py 刷新当期列表"""
+    script = REPO_ROOT / "scripts" / "generate_daily_pixiv.py"
+    if not script.is_file():
+        return {"success": False, "message": "未找到 scripts/generate_daily_pixiv.py"}
+    try:
+        res = subprocess.run(
+            [sys.executable, str(script)],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=35,
+        )
+        if res.returncode != 0:
+            return {"success": False, "message": f"抓取脚本返回错误: {(res.stderr or res.stdout)[:120]}"}
+        gallery = _read_json(
+            MGR_DATA_FILE,
+            SITE_DATA_FILE,
+            {"updatedAt": "", "rankingDate": "", "count": 0, "items": []},
+        )
+        return {
+            "success": True,
+            "gallery": gallery,
+            "message": f"🎉 已按最新规则重新抓取 {gallery.get('count', 0)} 张今日美图！",
+        }
+    except Exception as exc:
+        return {"success": False, "message": f"重新抓取失败: {exc}"}

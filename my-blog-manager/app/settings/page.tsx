@@ -18,6 +18,7 @@ import DanmakuSection from '../../components/settings/DanmakuSection';
 import FooterSection from '../../components/settings/FooterSection';
 import StorageSection from '../../components/settings/StorageSection';
 import AnnouncementSection from '../../components/settings/AnnouncementSection';
+import PixivSection from '../../components/settings/PixivSection';
 
 function SettingsContent() {
   const { operations, addOperation } = useOperations();
@@ -28,7 +29,7 @@ function SettingsContent() {
   useEffect(() => {
     const readTab = () => {
       const tab = new URLSearchParams(window.location.search).get('tab');
-      if (tab && ['profile', 'display', 'background', 'music', 'footer', 'danmaku', 'repo', 'briefing', 'storage', 'announcements'].includes(tab)) {
+      if (tab && ['profile', 'display', 'background', 'music', 'footer', 'danmaku', 'repo', 'briefing', 'storage', 'announcements', 'pixiv'].includes(tab)) {
         setActiveTab(tab);
         if (tab === 'briefing') setBriefingVisited(true);
       }
@@ -221,6 +222,7 @@ function SettingsContent() {
   const menuItems = [
     { id: 'profile', name: '个人名片设置', icon: '👤' },
     { id: 'announcements', name: '网站维护公告', icon: '📢' },
+    { id: 'pixiv', name: '每日美图管理', icon: '🎨' },
     { id: 'briefing', name: '每日选刊', icon: '📖' },
     { id: 'display', name: '视窗画面设置', icon: '🪟' },
     { id: 'background', name: '视觉背景配置', icon: '🌌' },
@@ -267,6 +269,7 @@ function SettingsContent() {
             <AnimatePresence mode="wait">
               {activeTab === 'profile' && <ProfileSection key="profile" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} />}
               {activeTab === 'announcements' && <AnnouncementSection key="announcements" showToast={showToast} />}
+              {activeTab === 'pixiv' && <PixivSection key="pixiv" showToast={showToast} />}
               {activeTab === 'display' && <DisplaySection key="display" showToast={showToast} />}
               {activeTab === 'background' && <BackgroundSection key="background" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} />}
               {activeTab === 'music' && <MusicSection key="music" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} showToast={showToast} />}

@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "totalLimit": 20,
+  "r18Count": 4,
+  "blockedArtists": [],
+  "blockedTags": [
+    "R-18G",
+    "グロ"
+  ],
+  "preferredTags": [
+    "東方Project",
+    "VOCALOID",
+    "初音ミク",
+    "白髪"
+  ]
+}
