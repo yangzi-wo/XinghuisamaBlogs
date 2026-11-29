@@ -71,6 +71,20 @@ def is_blocked_item(artist: str, artist_id: str, tags: list[str], blocked_artist
     return False
 
 
+def is_image_alive(url: str) -> bool:
+    """快速检测 i.pixiv.re 图片是否仍然有效（过滤已被画师从 Pixiv 删除的 404 旧图）。"""
+    try:
+        req = urllib.request.Request(
+            url,
+            method="HEAD",
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0"},
+        )
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            return 200 <= resp.status < 400
+    except Exception:
+        return False
+
+
 def fetch_r18_supplements(
     seen_ids: set[int],
     max_count: int,
@@ -78,12 +92,12 @@ def fetch_r18_supplements(
     blocked_tags: set[str],
     preferred_tags: list[str],
 ) -> list[dict]:
-    """从公共 Pixiv 接口获取 R-18 插画补充进每日轮换列表（全部标记 isSensitive=True）。"""
+    """从公共 Pixiv 接口获取 R-18 插画补充进每日轮换列表（全部标记 isSensitive=True，并校验非 404）。"""
     if max_count <= 0:
         return []
     items: list[dict] = []
     try:
-        fetch_num = min(20, max_count + 4)
+        fetch_num = min(20, max_count * 2 + 4)
         url = f"https://api.lolicon.app/setu/v2?r18=1&num={fetch_num}&size=regular&size=small&size=original&proxy=i.pixiv.re"
         req = urllib.request.Request(
             url,
@@ -94,14 +108,21 @@ def fetch_r18_supplements(
         for entry in payload.get("data") or []:
             pid = entry.get("pid")
             urls = entry.get("urls") or {}
-            img_url = urls.get("regular") or urls.get("original") or urls.get("small") or ""
-            thumb_url = urls.get("small") or img_url
+            img_url = (urls.get("regular") or urls.get("original") or urls.get("small") or "").replace(
+                "https://i.pximg.net/", "https://i.pixiv.re/"
+            )
+            thumb_url = (urls.get("small") or img_url).replace(
+                "https://i.pximg.net/", "https://i.pixiv.re/"
+            )
             if not pid or not img_url or int(pid) in seen_ids:
                 continue
             artist = str(entry.get("author") or "Pixiv Artist").strip()
             artist_id = str(entry.get("uid") or "").strip()
             tags = [str(t).strip() for t in (entry.get("tags") or []) if str(t).strip()]
             if is_blocked_item(artist, artist_id, tags, blocked_artists, blocked_tags):
+                continue
+            if not is_image_alive(img_url):
+                print(f"[skip] R-18 作品 PID {pid} 已失效 (404)，自动跳过", file=sys.stderr)
                 continue
 
             seen_ids.add(int(pid))
@@ -113,8 +134,8 @@ def fetch_r18_supplements(
                 "title": str(entry.get("title") or "無題").strip(),
                 "artist": artist,
                 "artistId": artist_id,
-                "imageUrl": img_url.replace("https://i.pximg.net/", "https://i.pixiv.re/"),
-                "thumbUrl": thumb_url.replace("https://i.pximg.net/", "https://i.pixiv.re/"),
+                "imageUrl": img_url,
+                "thumbUrl": thumb_url,
                 "artworkUrl": f"https://www.pixiv.net/artworks/{pid}",
                 "tags": tags[:5],
                 "width": int(entry.get("width") or 1200),

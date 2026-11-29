@@ -67,6 +67,7 @@ export default function PixivSection({
   const [newBlockedTag, setNewBlockedTag] = useState("");
   const [newPreferredTag, setNewPreferredTag] = useState("");
   const [previewUnblurIds, setPreviewUnblurIds] = useState<string[]>([]);
+  const [brokenIds, setBrokenIds] = useState<string[]>([]);
 
   const getApiPort = async (): Promise<number> => {
     const res = await fetch(`/backend_config.json?t=${Date.now()}`);
@@ -542,15 +543,25 @@ export default function PixivSection({
               >
                 <div>
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
-                    <img
-                      src={item.thumbUrl}
-                      alt={item.title}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className={`h-full w-full object-cover object-top transition-all duration-500 ${
-                        isBlurred ? "scale-110 blur-xl brightness-50" : ""
-                      }`}
-                    />
+                    {brokenIds.includes(item.id) ? (
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-slate-900/90 p-3 text-center text-xs text-rose-300">
+                        <span>⚠️ 原图已被画师删除 (404)</span>
+                        <span className="text-[10px] text-slate-400">可点击下方「移除此图」清理</span>
+                      </div>
+                    ) : (
+                      <img
+                        src={item.thumbUrl}
+                        alt={item.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setBrokenIds((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]))
+                        }
+                        className={`h-full w-full object-cover object-top transition-all duration-500 ${
+                          isBlurred ? "scale-110 blur-xl brightness-50" : ""
+                        }`}
+                      />
+                    )}
                     <span className="absolute left-2 top-2 rounded-full border border-white/25 bg-slate-950/65 px-2 py-0.5 font-mono text-[10px] font-bold text-white backdrop-blur-md">
                       #{pad(idx + 1)}
                     </span>

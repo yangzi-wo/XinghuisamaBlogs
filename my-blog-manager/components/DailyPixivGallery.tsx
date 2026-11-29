@@ -23,7 +23,7 @@ export interface PixivIllustItem {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function DailyPixivGallery() {
-  const [items] = useState<PixivIllustItem[]>(
+  const [items, setItems] = useState<PixivIllustItem[]>(
     Array.isArray(fallbackData?.items) ? (fallbackData.items as PixivIllustItem[]) : []
   );
   const [rankingDate] = useState<string>(fallbackData?.rankingDate || "今日精选");
@@ -62,6 +62,10 @@ export default function DailyPixivGallery() {
 
   const toggleReveal = (id: string) => {
     setRevealedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const handleImageError = (failedId: string) => {
+    setItems((prev) => (prev.length > 1 ? prev.filter((x) => x.id !== failedId) : prev));
   };
 
   const stepSlide = (delta: 1 | -1) => {
@@ -313,6 +317,7 @@ export default function DailyPixivGallery() {
                         alt={item.title}
                         loading="lazy"
                         referrerPolicy="no-referrer"
+                        onError={() => handleImageError(item.id)}
                         className={`h-full w-full object-cover object-top transition-all duration-500 ${
                           blocked
                             ? "scale-110 blur-xl brightness-50"

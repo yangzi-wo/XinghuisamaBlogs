@@ -86,6 +86,10 @@ export default function DailyPixivGallery() {
     setRevealedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
+  const handleImageError = (failedId: string) => {
+    setItems((prev) => (prev.length > 1 ? prev.filter((x) => x.id !== failedId) : prev));
+  };
+
   const stepSlide = (delta: 1 | -1) => {
     setActiveIndex((prev) => (prev + delta + items.length) % items.length);
   };
@@ -340,6 +344,7 @@ export default function DailyPixivGallery() {
                         alt={item.title}
                         loading="lazy"
                         referrerPolicy="no-referrer"
+                        onError={() => handleImageError(item.id)}
                         className={`h-full w-full object-cover object-top transition-all duration-500 ${
                           blocked
                             ? "scale-110 blur-xl brightness-50"
