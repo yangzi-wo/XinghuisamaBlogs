@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-每日自动从 Pixiv 插画日榜 + R-18 精选抓取美图，
-读取 data/pixivConfig.json 中的数量、R-18 配比、画师黑名单、标签黑名单与偏好标签规则，
-自动标记 R-18 / 敏感内容（isSensitive: true）以便前端显示防剧透模糊提醒，
-并将防盗链图床域名转换为 i.pixiv.re 镜像写入 YZBlogs 与 my-blog-manager。
+每日自动从 Pixiv 插画日榜 (p=1, p=2) + R-18 精选抓取美图：
+1. 读取 data/pixivConfig.json 中的 preferredTime（每日自动轮换时间）、数量、R-18 配比、黑白名单与偏好标签；
+2. 维护跨日历史去重池 historyIds（记录过往已展示过的 PID，自动跳过霸榜旧图，确保每天的图片绝不重复）；
+3. 自动标记 R-18 / 敏感内容（isSensitive: true）并转换 i.pixiv.re 镜像写入 YZBlogs 与 my-blog-manager。
 """
 
 from __future__ import annotations
@@ -14,7 +14,6 @@ import json
 import os
 import re
 import sys
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -24,17 +23,26 @@ MGR_OUT = ROOT / "my-blog-manager" / "data" / "dailyPixiv.json"
 YZ_CFG = ROOT / "YZBlogs" / "data" / "pixivConfig.json"
 MGR_CFG = ROOT / "my-blog-manager" / "data" / "pixivConfig.json"
 
-RANKING_URL = "https://www.pixiv.net/ranking.php?mode=daily&content=illust&format=json&p=1"
+RANKING_URLS = [
+    "https://www.pixiv.net/ranking.php?mode=daily&content=illust&format=json&p=1",
+    "https://www.pixiv.net/ranking.php?mode=daily&content=illust&format=json&p=2",
+]
 
 SENSITIVE_TAGS = {
     "r-18", "r-18g", "r18", "nsfw", "水着", "下着", "巨乳",
     "魅惑の谷間", "おっぱい", "尻神様", "極上の乳", "裸足裏",
 }
 
+MAX_HISTORY_IDS = 500
+
+
+def beijing_now() -> dt.datetime:
+    tz = dt.timezone(dt.timedelta(hours=8))
+    return dt.datetime.now(tz)
+
 
 def beijing_today_dot() -> str:
-    tz = dt.timezone(dt.timedelta(hours=8))
-    return dt.datetime.now(tz).strftime("%Y.%m.%d")
+    return beijing_now().strftime("%Y.%m.%d")
 
 
 def load_pixiv_config() -> dict:
@@ -50,10 +58,53 @@ def load_pixiv_config() -> dict:
         "enabled": True,
         "totalLimit": 20,
         "r18Count": 4,
+        "preferredTime": "00:00",
+        "intervalSeconds": 6,
         "blockedArtists": [],
         "blockedTags": ["R-18G", "グロ"],
         "preferredTags": [],
     }
+
+
+def load_existing_doc() -> dict:
+    for p in (MGR_OUT, YZ_OUT):
+        if p.is_file():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    return data
+            except Exception:
+                pass
+    return {}
+
+
+def load_past_history_ids(today_dot: str) -> list[str]:
+    """
+    读取过往日期已展示过的作品 PID 列表（跨日去重池）。
+    若已有文档是昨天或更早的，把当时的 items 也并入历史去重池；
+    若已有文档就是今天（例如今天手动点“重新抓取”），则保留昨天之前积累的 historyIds。
+    """
+    doc = load_existing_doc()
+    raw_history = [str(x).strip() for x in (doc.get("historyIds") or []) if str(x).strip()]
+    prev_updated = str(doc.get("updatedAt") or "").strip()
+    prev_items = [str(it.get("id") or "").strip() for it in (doc.get("items") or []) if isinstance(it, dict) and it.get("id")]
+
+    combined: list[str] = []
+    seen: set[str] = set()
+
+    if prev_updated and prev_updated != today_dot:
+        for pid in prev_items + raw_history:
+            if pid and pid not in seen:
+                seen.add(pid)
+                combined.append(pid)
+    else:
+        today_set = set(prev_items)
+        for pid in raw_history:
+            if pid and pid not in seen and pid not in today_set:
+                seen.add(pid)
+                combined.append(pid)
+
+    return combined[:MAX_HISTORY_IDS]
 
 
 def to_proxy_urls(raw_url: str) -> tuple[str, str]:
@@ -94,12 +145,12 @@ def fetch_r18_supplements(
     blocked_tags: set[str],
     preferred_tags: list[str],
 ) -> list[dict]:
-    """从公共 Pixiv 接口获取 R-18 插画补充进每日轮换列表（并发校验非 404，避免串行超时）。"""
+    """从公共 Pixiv 接口获取 R-18 插画补充进每日轮换列表（并发校验非 404，且排除历史已展示 PID）。"""
     if max_count <= 0:
         return []
     items: list[dict] = []
     try:
-        fetch_num = min(20, max_count + 6)
+        fetch_num = min(20, max_count + 8)
         url = f"https://api.lolicon.app/setu/v2?r18=1&num={fetch_num}&size=regular&size=small&size=original&proxy=i.pixiv.re"
         req = urllib.request.Request(
             url,
@@ -171,42 +222,51 @@ def fetch_r18_supplements(
 
 def fetch_daily_pixiv(cfg: dict | None = None) -> dict:
     config = cfg or load_pixiv_config()
+    today_dot = beijing_today_dot()
     limit = max(1, min(30, int(config.get("totalLimit") or 20)))
     r18_count = max(0, min(limit, int(config.get("r18Count") if config.get("r18Count") is not None else 4)))
     blocked_artists = {str(x).strip().lower() for x in (config.get("blockedArtists") or []) if str(x).strip()}
     blocked_tags = {str(x).strip().lower() for x in (config.get("blockedTags") or []) if str(x).strip()}
     preferred_tags = [str(x).strip().lower() for x in (config.get("preferredTags") or []) if str(x).strip()]
 
-    req = urllib.request.Request(
-        RANKING_URL,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-            ),
-            "Referer": "https://www.pixiv.net/",
-            "Accept": "application/json, text/plain, */*",
-            "Accept-Language": "zh-CN,zh;q=0.9,ja;q=0.8,en;q=0.7",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+    past_history_ids = load_past_history_ids(today_dot)
+    seen_ids: set[int] = {int(x) for x in past_history_ids if x.isdigit()}
 
-    raw_date = str(payload.get("date") or "")
-    ranking_date = (
-        f"{raw_date[:4]}.{raw_date[4:6]}.{raw_date[6:8]}"
-        if len(raw_date) == 8 and raw_date.isdigit()
-        else beijing_today_dot()
-    )
+    all_contents: list[dict] = []
+    ranking_date = today_dot
+    for page_idx, rank_url in enumerate(RANKING_URLS):
+        try:
+            req = urllib.request.Request(
+                rank_url,
+                headers={
+                    "User-Agent": (
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                    ),
+                    "Referer": "https://www.pixiv.net/",
+                    "Accept": "application/json, text/plain, */*",
+                    "Accept-Language": "zh-CN,zh;q=0.9,ja;q=0.8,en;q=0.7",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=18) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            if page_idx == 0:
+                raw_date = str(payload.get("date") or "")
+                if len(raw_date) == 8 and raw_date.isdigit():
+                    ranking_date = f"{raw_date[:4]}.{raw_date[4:6]}.{raw_date[6:8]}"
+            all_contents.extend(payload.get("contents") or [])
+        except Exception as exc:
+            if page_idx == 0:
+                raise
+            print(f"[info] 日榜第 {page_idx + 1} 页跳过: {exc}", file=sys.stderr)
 
-    seen_ids: set[int] = set()
     r18_items = fetch_r18_supplements(seen_ids, r18_count, blocked_artists, blocked_tags, preferred_tags)
     daily_target = max(0, limit - len(r18_items))
 
     preferred_pool: list[dict] = []
     normal_pool: list[dict] = []
 
-    for entry in payload.get("contents") or []:
+    for entry in all_contents:
         if not isinstance(entry, dict):
             continue
         illust_id = entry.get("illust_id")
@@ -252,36 +312,62 @@ def fetch_daily_pixiv(cfg: dict | None = None) -> dict:
             normal_pool.append(item_obj)
 
     selected_daily = (preferred_pool + normal_pool)[:daily_target]
-    combined = selected_daily + r18_items
+    combined = (selected_daily + r18_items)[:limit]
     for idx, it in enumerate(combined, start=1):
         if not it.get("rank"):
             it["rank"] = idx
 
     if not combined:
-        raise RuntimeError("未从 Pixiv 日榜获取到符合过滤规则的插画条目")
+        raise RuntimeError("未从 Pixiv 日榜获取到符合过滤与去重规则的插画条目")
+
+    today_ids = [str(it["id"]) for it in combined]
+    updated_history: list[str] = []
+    seen_hist: set[str] = set()
+    for pid in today_ids + past_history_ids:
+        if pid and pid not in seen_hist:
+            seen_hist.add(pid)
+            updated_history.append(pid)
 
     return {
-        "updatedAt": beijing_today_dot(),
+        "updatedAt": today_dot,
         "rankingDate": ranking_date,
         "count": len(combined),
-        "items": combined[:limit],
+        "historyIds": updated_history[:MAX_HISTORY_IDS],
+        "items": combined,
     }
 
 
-def main() -> int:
+def should_run_on_schedule(config: dict, now: dt.datetime) -> tuple[bool, str]:
     force = "--force" in sys.argv[1:] or os.environ.get("GITHUB_EVENT_NAME", "") != "schedule"
-    today_dot = beijing_today_dot()
-    if not force and YZ_OUT.is_file():
-        try:
-            existing = json.loads(YZ_OUT.read_text(encoding="utf-8"))
-            if existing.get("updatedAt") == today_dot and existing.get("items"):
-                print(f"今日 ({today_dot}) Pixiv 美图已自动更新，跳过重复定时调度。")
-                return 0
-        except Exception:
-            pass
+    if force:
+        return True, "手动或强制模式，立即执行 Pixiv 每日美图抓取"
+    if not config.get("enabled", True):
+        return False, "每日美图轮换已关闭，跳过本次调度"
+    preferred = str(config.get("preferredTime") or "00:00").strip()
+    try:
+        pref_hour = int(preferred.split(":", 1)[0])
+    except ValueError:
+        pref_hour = 0
+
+    today_dot = now.strftime("%Y.%m.%d")
+    existing = load_existing_doc()
+    if existing.get("updatedAt") == today_dot and existing.get("items"):
+        return False, f"今日 ({today_dot}) Pixiv 美图已更新，跳过重复定时调度"
+    if now.hour < pref_hour:
+        return False, f"当前北京时间 {now.strftime('%H:%M')} 未到设定轮换时间 {preferred}，跳过"
+    return True, f"已到设定轮换时间 {preferred}，开始抓取今日不重复 Pixiv 美图"
+
+
+def main() -> int:
+    config = load_pixiv_config()
+    now = beijing_now()
+    can_run, reason = should_run_on_schedule(config, now)
+    print(reason)
+    if not can_run:
+        return 0
 
     try:
-        doc = fetch_daily_pixiv()
+        doc = fetch_daily_pixiv(config)
     except Exception as exc:
         print(f"[warn] Pixiv 每日榜单抓取失败，保留现有数据: {exc}", file=sys.stderr)
         return 0
@@ -291,7 +377,10 @@ def main() -> int:
     for path in (YZ_OUT, MGR_OUT):
         if path.parent.is_dir():
             path.write_text(text, encoding="utf-8")
-            print(f"[ok] 已写入 {path} ({doc['count']} 张插画，含 {sens_cnt} 张防剧透/R18 保护，榜单日期 {doc['rankingDate']})")
+            print(
+                f"[ok] 已写入 {path} ({doc['count']} 张插画，含 {sens_cnt} 张防剧透保护，"
+                f"历史去重池 {len(doc.get('historyIds', []))} 张，榜单日期 {doc['rankingDate']})"
+            )
     return 0
 
 

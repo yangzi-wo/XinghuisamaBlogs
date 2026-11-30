@@ -24,12 +24,15 @@ interface PixivConfig {
   enabled: boolean;
   totalLimit: number;
   r18Count: number;
+  preferredTime?: string;
+  intervalSeconds?: number;
   blockedArtists: string[];
   blockedTags: string[];
   preferredTags: string[];
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const TIME_PRESETS = ["00:00", "06:00", "08:00", "12:00", "18:00", "21:00"];
 
 export default function PixivSection({
   showToast,
@@ -40,6 +43,8 @@ export default function PixivSection({
     enabled: fallbackConfig?.enabled ?? true,
     totalLimit: fallbackConfig?.totalLimit ?? 20,
     r18Count: fallbackConfig?.r18Count ?? 4,
+    preferredTime: (fallbackConfig as any)?.preferredTime || "00:00",
+    intervalSeconds: (fallbackConfig as any)?.intervalSeconds ?? 6,
     blockedArtists: Array.isArray(fallbackConfig?.blockedArtists) ? fallbackConfig.blockedArtists : [],
     blockedTags: Array.isArray(fallbackConfig?.blockedTags) ? fallbackConfig.blockedTags : [],
     preferredTags: Array.isArray(fallbackConfig?.preferredTags) ? fallbackConfig.preferredTags : [],
@@ -49,11 +54,13 @@ export default function PixivSection({
     updatedAt: string;
     rankingDate: string;
     count: number;
+    historyIds?: string[];
     items: PixivIllustItem[];
   }>({
     updatedAt: fallbackGallery?.updatedAt || "",
     rankingDate: fallbackGallery?.rankingDate || "",
     count: Array.isArray(fallbackGallery?.items) ? fallbackGallery.items.length : 0,
+    historyIds: Array.isArray((fallbackGallery as any)?.historyIds) ? (fallbackGallery as any).historyIds : [],
     items: Array.isArray(fallbackGallery?.items) ? (fallbackGallery.items as PixivIllustItem[]) : [],
   });
 
@@ -97,7 +104,8 @@ export default function PixivSection({
   const persist = async (
     nextCfg: PixivConfig,
     nextItems: PixivIllustItem[],
-    toastMsg?: string
+    toastMsg?: string,
+    overrideHistoryIds?: string[]
   ) => {
     setSaving(true);
     const ranked = nextItems.map((it, idx) => ({ ...it, rank: idx + 1 }));
@@ -105,6 +113,7 @@ export default function PixivSection({
       ...gallery,
       count: ranked.length,
       items: ranked,
+      ...(overrideHistoryIds !== undefined ? { historyIds: overrideHistoryIds } : {}),
     };
     setConfig(nextCfg);
     setGallery(nextGallery);
@@ -332,6 +341,108 @@ export default function PixivSection({
               <span>{Math.min(12, config.totalLimit)} 张</span>
             </div>
           </div>
+
+          {/* 每日云端自动换图时间（北京时间） */}
+          <div className="rounded-2xl border border-white/50 bg-white/60 p-4 dark:border-white/10 dark:bg-slate-800/60">
+            <div className="mb-2 flex items-center justify-between">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                ⏰ 每日自动换图时间（北京时间）
+              </label>
+              <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 font-mono text-xs font-black text-amber-700 dark:text-amber-300">
+                每天 {config.preferredTime || "00:00"}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {TIME_PRESETS.map((t) => {
+                const active = (config.preferredTime || "00:00") === t;
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setConfig({ ...config, preferredTime: t })}
+                    className={`rounded-xl px-2.5 py-1 font-mono text-[11px] font-bold transition ${
+                      active
+                        ? "bg-indigo-500 text-white shadow-sm shadow-indigo-500/30"
+                        : "border border-slate-200/70 bg-white/70 text-slate-600 hover:border-indigo-300 hover:text-indigo-600 dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300"
+                    }`}
+                  >
+                    {t}
+                  </button>
+                );
+              })}
+              <input
+                type="time"
+                value={config.preferredTime || "00:00"}
+                onChange={(e) =>
+                  setConfig({
+                    ...config,
+                    preferredTime: e.target.value || "00:00",
+                  })
+                }
+                className="ml-auto rounded-xl border border-slate-200/80 bg-white/80 px-2.5 py-1 font-mono text-xs font-bold text-slate-700 outline-none focus:border-indigo-400 dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-200"
+              />
+            </div>
+            <p className="mt-1.5 text-[10px] text-slate-400">
+              GitHub Actions 定时任务与边缘 API 将在此时间点后自动切换新一期插画
+            </p>
+          </div>
+
+          {/* 首页画廊单张停留轮播秒数 */}
+          <div className="rounded-2xl border border-white/50 bg-white/60 p-4 dark:border-white/10 dark:bg-slate-800/60">
+            <div className="mb-2 flex items-center justify-between">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                ⏱️ 首页画廊自动轮播间隔
+              </label>
+              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-xs font-black text-emerald-700 dark:text-emerald-300">
+                {config.intervalSeconds ?? 6} 秒 / 张
+              </span>
+            </div>
+            <input
+              type="range"
+              min={3}
+              max={20}
+              value={config.intervalSeconds ?? 6}
+              onChange={(e) =>
+                setConfig({
+                  ...config,
+                  intervalSeconds: Number(e.target.value),
+                })
+              }
+              className="w-full accent-emerald-500"
+            />
+            <div className="mt-1 flex justify-between text-[10px] text-slate-400">
+              <span>3 秒（快节奏）</span>
+              <span>默认 6 秒</span>
+              <span>20 秒（慢欣赏）</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 跨日不重复历史去重池状态栏 */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-indigo-500/20 bg-indigo-500/5 px-4 py-3 dark:border-indigo-400/20 dark:bg-indigo-500/10">
+          <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            <span>
+              <strong>跨日防重复保护已启用：</strong>
+              已累计记录{" "}
+              <span className="font-mono font-black text-indigo-600 dark:text-indigo-300">
+                {Array.isArray(gallery.historyIds) ? gallery.historyIds.length : gallery.items.length}
+              </span>{" "}
+              张历史展示过的作品 PID（最多保留最近 500 张），确保每天自动轮换绝不出现前几天看过的重复旧图。
+            </span>
+          </div>
+          {Array.isArray(gallery.historyIds) && gallery.historyIds.length > 0 && (
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => {
+                persist(config, gallery.items, "✅ 已清空历史去重池记录！", []);
+              }}
+              className="rounded-xl border border-slate-300/70 bg-white/80 px-3 py-1 text-[11px] font-bold text-slate-600 transition hover:border-rose-300 hover:text-rose-600 dark:border-white/10 dark:bg-slate-800/80 dark:text-slate-300"
+            >
+              重置历史去重记录
+            </button>
+          )}
         </div>
 
         {/* 三个标签池：偏好标签、屏蔽画师、屏蔽标签 */}

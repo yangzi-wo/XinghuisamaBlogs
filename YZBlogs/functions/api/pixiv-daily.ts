@@ -1,6 +1,8 @@
 import pixivConfig from "../../data/pixivConfig.json";
+import dailyPixiv from "../../data/dailyPixiv.json";
 
-const RANKING_URL = "https://www.pixiv.net/ranking.php?mode=daily&content=illust&format=json&p=1";
+const RANKING_URL_P1 = "https://www.pixiv.net/ranking.php?mode=daily&content=illust&format=json&p=1";
+const RANKING_URL_P2 = "https://www.pixiv.net/ranking.php?mode=daily&content=illust&format=json&p=2";
 const SENSITIVE_TAGS = new Set([
   "r-18",
   "r-18g",
@@ -53,19 +55,20 @@ export const onRequestGet = async () => {
       .map((x: string) => String(x).trim().toLowerCase())
       .filter(Boolean);
 
-    const r18FetchNum = Math.min(20, r18Count + 4);
+    const r18FetchNum = Math.min(20, r18Count + 6);
     const r18Url = `https://api.lolicon.app/setu/v2?r18=1&num=${r18FetchNum}&size=regular&size=small&size=original&proxy=i.pixiv.re`;
 
-    const [rankRes, r18Res] = await Promise.allSettled([
-      fetch(RANKING_URL, {
-        headers: {
-          "User-Agent":
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          Referer: "https://www.pixiv.net/",
-          Accept: "application/json, text/plain, */*",
-          "Accept-Language": "zh-CN,zh;q=0.9,ja;q=0.8,en;q=0.7",
-        },
-      }),
+    const pixivHeaders = {
+      "User-Agent":
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      Referer: "https://www.pixiv.net/",
+      Accept: "application/json, text/plain, */*",
+      "Accept-Language": "zh-CN,zh;q=0.9,ja;q=0.8,en;q=0.7",
+    };
+
+    const [rankRes, rankP2Res, r18Res] = await Promise.allSettled([
+      fetch(RANKING_URL_P1, { headers: pixivHeaders }),
+      fetch(RANKING_URL_P2, { headers: pixivHeaders }),
       r18Count > 0
         ? fetch(r18Url, {
             headers: {
@@ -83,13 +86,21 @@ export const onRequestGet = async () => {
     }
 
     const payload: any = await rankRes.value.json();
+    const p2Payload: any =
+      rankP2Res.status === "fulfilled" && rankP2Res.value.ok ? await rankP2Res.value.json().catch(() => null) : null;
+    const allContents = [...(payload?.contents || []), ...(p2Payload?.contents || [])];
     const rawDate = String(payload?.date || "");
     const rankingDate =
       rawDate.length === 8 && /^\d{8}$/.test(rawDate)
         ? `${rawDate.slice(0, 4)}.${rawDate.slice(4, 6)}.${rawDate.slice(6, 8)}`
         : new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, ".");
 
-    const seen = new Set<string>();
+    const seen = new Set<string>(
+      [
+        ...(Array.isArray((dailyPixiv as any)?.historyIds) ? (dailyPixiv as any).historyIds : []),
+        ...(Array.isArray((dailyPixiv as any)?.items) ? (dailyPixiv as any).items.map((x: any) => String(x?.id || "")) : []),
+      ].filter(Boolean)
+    );
     const r18Items: any[] = [];
     if (r18Count > 0 && r18Res.status === "fulfilled" && r18Res.value && r18Res.value.ok) {
       try {
@@ -135,7 +146,7 @@ export const onRequestGet = async () => {
     const preferredPool: any[] = [];
     const normalPool: any[] = [];
 
-    for (const entry of payload?.contents || []) {
+    for (const entry of allContents) {
       const id = String(entry?.illust_id || "");
       const rawUrl = String(entry?.url || "").trim();
       if (!id || !rawUrl || seen.has(id)) continue;

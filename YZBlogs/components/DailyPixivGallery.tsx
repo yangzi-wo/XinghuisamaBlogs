@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, Minus, Plus, ShieldAlert, Sparkles, X } from "lucide-react";
 import fallbackData from "../data/dailyPixiv.json";
+import pixivConfig from "../data/pixivConfig.json";
 
 export interface PixivIllustItem {
   id: string;
@@ -36,11 +37,15 @@ export default function DailyPixivGallery() {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
 
-  // 若静态 JSON 在当日已被本地管理器手动编排（curated），当日优先保留手动编排结果；跨日或未手动编排时自动从云端拉取最新榜单
+  // 若静态 JSON 已是今日最新（或尚未到达用户设定的每日换图时间），直接展示静态数据；跨日且到达设定时间后从云端拉取新一期榜单
   useEffect(() => {
-    const todayDot = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, ".");
+    const bjNow = new Date(Date.now() + 8 * 3600 * 1000);
+    const todayDot = bjNow.toISOString().slice(0, 10).replace(/-/g, ".");
     const meta = fallbackData as { curated?: boolean; updatedAt?: string };
-    if (meta?.curated && meta?.updatedAt === todayDot) return;
+    if (meta?.updatedAt === todayDot) return;
+    const prefTime = String((pixivConfig as any)?.preferredTime || "00:00");
+    const targetHour = Number(prefTime.split(":")[0]) || 0;
+    if (bjNow.getUTCHours() < targetHour) return;
     let active = true;
     fetch("/api/pixiv-daily")
       .then((r) => (r.ok ? r.json() : null))
@@ -59,13 +64,14 @@ export default function DailyPixivGallery() {
   }, []);
 
   // 自动轮播（悬停、展开画廊或打开灯箱时暂停）
+  const intervalMs = Math.max(3, Math.min(30, Number((pixivConfig as any)?.intervalSeconds || 6))) * 1000;
   useEffect(() => {
     if (items.length < 2 || hovered || expanded || lightboxItem) return;
     const timer = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
-    }, 6500);
+    }, intervalMs);
     return () => clearTimeout(timer);
-  }, [items.length, hovered, expanded, lightboxItem, activeIndex]);
+  }, [items.length, hovered, expanded, lightboxItem, activeIndex, intervalMs]);
 
   // 灯箱键盘快捷键（Esc 关闭，左右方向键切图）
   useEffect(() => {

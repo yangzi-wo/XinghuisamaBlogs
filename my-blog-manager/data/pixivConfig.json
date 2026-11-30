@@ -1,25 +1,18 @@
 {
   "enabled": true,
-  "totalLimit": 30,
-  "r18Count": 12,
-  "blockedArtists": [
-    "チャイ",
-    "漫画素材工房",
-    "ハミタ",
-    "れい亜",
-    "lack",
-    "幸永",
-    "防人",
-    "まころん夏コミC48土お52日",
-    "Neg",
-    "Eri"
-  ],
+  "totalLimit": 20,
+  "r18Count": 4,
+  "preferredTime": "00:00",
+  "intervalSeconds": 6,
+  "blockedArtists": [],
   "blockedTags": [
-    "漫画",
-    "futa",
-    "BL"
+    "R-18G",
+    "グロ"
   ],
   "preferredTags": [
-    "東方Project"
+    "東方Project",
+    "VOCALOID",
+    "初音ミク",
+    "白髪"
   ]
 }

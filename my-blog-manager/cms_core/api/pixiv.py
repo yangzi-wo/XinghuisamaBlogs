@@ -55,6 +55,8 @@ def get_pixiv_state():
             "enabled": True,
             "totalLimit": 20,
             "r18Count": 4,
+            "preferredTime": "00:00",
+            "intervalSeconds": 6,
             "blockedArtists": [],
             "blockedTags": ["R-18G", "グロ"],
             "preferredTags": ["東方Project", "VOCALOID", "初音ミク", "白髪"],
@@ -63,7 +65,7 @@ def get_pixiv_state():
     gallery = _read_json(
         MGR_DATA_FILE,
         SITE_DATA_FILE,
-        {"updatedAt": "", "rankingDate": "", "count": 0, "items": []},
+        {"updatedAt": "", "rankingDate": "", "count": 0, "historyIds": [], "items": []},
     )
     return {"success": True, "config": cfg, "gallery": gallery}
 
@@ -77,10 +79,15 @@ async def save_pixiv_state(request: Request):
         gallery = body.get("gallery")
 
         if isinstance(cfg, dict):
+            raw_time = str(cfg.get("preferredTime") or "00:00").strip()
+            if not re.match(r"^\d{2}:\d{2}$", raw_time):
+                raw_time = "00:00"
             cleaned_cfg = {
                 "enabled": bool(cfg.get("enabled", True)),
                 "totalLimit": max(1, min(30, int(cfg.get("totalLimit") or 20))),
                 "r18Count": max(0, min(30, int(cfg.get("r18Count") if cfg.get("r18Count") is not None else 4))),
+                "preferredTime": raw_time,
+                "intervalSeconds": max(3, min(30, int(cfg.get("intervalSeconds") or 6))),
                 "blockedArtists": [str(x).strip() for x in (cfg.get("blockedArtists") or []) if str(x).strip()],
                 "blockedTags": [str(x).strip() for x in (cfg.get("blockedTags") or []) if str(x).strip()],
                 "preferredTags": [str(x).strip() for x in (cfg.get("preferredTags") or []) if str(x).strip()],
@@ -94,6 +101,9 @@ async def save_pixiv_state(request: Request):
                     it["rank"] = idx
             gallery["count"] = len(items)
             gallery["curated"] = True
+            if "historyIds" not in gallery:
+                existing = _read_json(MGR_DATA_FILE, SITE_DATA_FILE, {})
+                gallery["historyIds"] = existing.get("historyIds") or []
             _write_json(MGR_DATA_FILE, SITE_DATA_FILE, gallery)
 
         return {

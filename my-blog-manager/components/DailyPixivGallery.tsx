@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, Minus, Plus, ShieldAlert, Sparkles, X } from "lucide-react";
 import fallbackData from "../data/dailyPixiv.json";
+import pixivConfig from "../data/pixivConfig.json";
 
 export interface PixivIllustItem {
   id: string;
@@ -36,13 +37,14 @@ export default function DailyPixivGallery() {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
 
+  const intervalMs = Math.max(3, Math.min(30, Number((pixivConfig as any)?.intervalSeconds || 6))) * 1000;
   useEffect(() => {
     if (items.length < 2 || hovered || expanded || lightboxItem) return;
     const timer = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
-    }, 6500);
+    }, intervalMs);
     return () => clearTimeout(timer);
-  }, [items.length, hovered, expanded, lightboxItem, activeIndex]);
+  }, [items.length, hovered, expanded, lightboxItem, activeIndex, intervalMs]);
 
   useEffect(() => {
     if (!lightboxItem) return;
