@@ -71,13 +71,53 @@ def wait_for_port(port, timeout=90):
     return False
 
 class WindowAPI:
+    def __init__(self):
+        self._is_maximized = False
+
     def resize_window(self, width, height):
         save_window_size(width, height)
         webview.windows[0].resize(int(width), int(height))
         return True
-    def minimize_window(self): webview.windows[0].minimize()
-    def maximize_window(self): webview.windows[0].toggle_fullscreen()
-    def close_window(self): webview.windows[0].destroy()
+
+    def minimize_window(self):
+        threading.Thread(target=webview.windows[0].minimize, daemon=True).start()
+        return True
+
+    def maximize_window(self):
+        win = webview.windows[0]
+        if getattr(self, "_is_maximized", False):
+            self._is_maximized = False
+            threading.Thread(target=win.restore, daemon=True).start()
+        else:
+            self._is_maximized = True
+            threading.Thread(target=win.maximize, daemon=True).start()
+        return True
+
+    def close_window(self):
+        def _fast_close():
+            try:
+                stop_frontend()
+                webview.windows[0].destroy()
+            finally:
+                os._exit(0)
+        threading.Thread(target=_fast_close, daemon=True).start()
+        return True
+
+def stop_frontend():
+    if frontend_process is None or frontend_process.poll() is not None:
+        return
+    try:
+        if os.name == 'nt':
+            subprocess.Popen(
+                ["taskkill", "/F", "/T", "/PID", str(frontend_process.pid)],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        else:
+            frontend_process.terminate()
+    except Exception:
+        pass
+
 
 def run_api(port):
     # 🌟 强制后端在 EXE 所在的真实目录工作，确保能读取到旁边的 data/ 等数据
@@ -88,15 +128,6 @@ def run_api(port):
     except Exception as e:
         print("❌ [后端] 崩溃报错：")
         traceback.print_exc()
-
-def stop_frontend():
-    if frontend_process is None or frontend_process.poll() is not None:
-        return
-    if os.name == 'nt':
-        subprocess.run(["taskkill", "/F", "/T", "/PID", str(frontend_process.pid)],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
-    if frontend_process.poll() is None:
-        frontend_process.terminate()
 
 def on_shown():
     win_size = load_window_size()

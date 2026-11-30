@@ -21,6 +21,39 @@ app.add_middleware(
 def get_status():
     return {"status": "online", "message": "中枢神经已连接"}
 
+
+@app.post("/api/window/{action}")
+def control_window(action: str):
+    """通过 HTTP 直连秒控 PyWebView 桌面窗口（绕过缓慢的 JS Bridge 与最大化全屏阻塞）"""
+    try:
+        import os
+        import threading
+        import webview
+
+        if not webview.windows:
+            return {"success": False, "message": "未找到活动窗口"}
+        win = webview.windows[0]
+        if action == "minimize":
+            threading.Thread(target=win.minimize, daemon=True).start()
+        elif action == "maximize":
+            is_max = getattr(win, "_is_maximized", False)
+            if is_max:
+                win._is_maximized = False
+                threading.Thread(target=win.restore, daemon=True).start()
+            else:
+                win._is_maximized = True
+                threading.Thread(target=win.maximize, daemon=True).start()
+        elif action == "close":
+            def _fast_exit():
+                try:
+                    win.destroy()
+                finally:
+                    os._exit(0)
+            threading.Thread(target=_fast_exit, daemon=True).start()
+        return {"success": True}
+    except Exception as exc:
+        return {"success": False, "message": str(exc)}
+
 # 注册所有路由
 app.include_router(music.router, prefix="/api/music", tags=["Music"])
 app.include_router(config.router, prefix="/api/config", tags=["Config"])

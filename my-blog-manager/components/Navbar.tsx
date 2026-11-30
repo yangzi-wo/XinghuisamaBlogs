@@ -17,17 +17,19 @@ export default function Navbar({ previewOnly = false, compact = false }: { previ
 
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [targetBlogPath, setTargetBlogPath] = useState("");
+  const [apiPort, setApiPort] = useState<number | null>(null);
 
   const pathname = usePathname();
   const { operations, removeOperation, clearOperations } = useOperations();
   const { showToast } = useToast();
 
   useEffect(() => {
-    if (previewOnly) return;
     const fetchPath = async () => {
       try {
         const configRes = await fetch(`/backend_config.json?t=${Date.now()}`);
         const config = await configRes.json();
+        if (config?.api_port) setApiPort(Number(config.api_port));
+        if (previewOnly) return;
         const res = await fetch(`http://127.0.0.1:${config.api_port}/api/deploy/config`);
         if (res.ok) {
           const data = await res.json();
@@ -71,21 +73,20 @@ export default function Navbar({ previewOnly = false, compact = false }: { previ
     { name: '⚙️ 设置', href: '/settings' },
   ];
 
-  const handleMinimize = () => {
-    if (typeof window !== 'undefined' && (window as any).pywebview?.api) {
-      (window as any).pywebview.api.minimize_window();
+  const callWindowControl = (action: "minimize" | "maximize" | "close", fallbackMethod: string) => {
+    // 优先走本地 FastAPI HTTP 直连（<2ms 极速响应，绕过 PyWebView WebView2 COM JS Bridge 序列化阻塞）
+    if (apiPort) {
+      fetch(`http://127.0.0.1:${apiPort}/api/window/${action}`, { method: "POST" }).catch(() => {});
+      return;
+    }
+    if (typeof window !== 'undefined' && (window as any).pywebview?.api?.[fallbackMethod]) {
+      (window as any).pywebview.api[fallbackMethod]();
     }
   };
-  const handleMaximize = () => {
-    if (typeof window !== 'undefined' && (window as any).pywebview?.api) {
-      (window as any).pywebview.api.maximize_window();
-    }
-  };
-  const handleClose = () => {
-    if (typeof window !== 'undefined' && (window as any).pywebview?.api) {
-      (window as any).pywebview.api.close_window();
-    }
-  };
+
+  const handleMinimize = () => callWindowControl("minimize", "minimize_window");
+  const handleMaximize = () => callWindowControl("maximize", "maximize_window");
+  const handleClose = () => callWindowControl("close", "close_window");
 
   // 🌟 监控增强版更新逻辑
   const handleUpdateLocal = async () => {
@@ -268,15 +269,36 @@ export default function Navbar({ previewOnly = false, compact = false }: { previ
               </AnimatePresence>
             </div>
 
-            <div className="flex items-center gap-2 ml-2 pl-6 border-l border-slate-300/50 dark:border-slate-600/50">
-              <button onClick={handleMinimize} className="w-3.5 h-3.5 rounded-full bg-yellow-400 hover:bg-yellow-500 flex items-center justify-center group transition-colors shadow-sm cursor-pointer z-[101]">
-                <span className="opacity-0 group-hover:opacity-100 text-[8px] text-yellow-900 font-black">-</span>
+            <div
+              className="flex items-center gap-2 ml-2 pl-6 border-l border-slate-300/50 dark:border-slate-600/50 pywebview-no-drag"
+              onMouseDown={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                title="最小化"
+                onMouseDown={(e) => e.stopPropagation()}
+                onClick={handleMinimize}
+                className="w-4 h-4 rounded-full bg-yellow-400 hover:bg-yellow-500 active:scale-90 flex items-center justify-center group transition-transform shadow-sm cursor-pointer z-[101]"
+              >
+                <span className="opacity-0 group-hover:opacity-100 text-[9px] text-yellow-900 font-black leading-none">-</span>
               </button>
-              <button onClick={handleMaximize} className="w-3.5 h-3.5 rounded-full bg-green-400 hover:bg-green-500 flex items-center justify-center group transition-colors shadow-sm cursor-pointer z-[101]">
-                <span className="opacity-0 group-hover:opacity-100 text-[8px] text-green-900 font-black">+</span>
+              <button
+                type="button"
+                title="最大化 / 还原"
+                onMouseDown={(e) => e.stopPropagation()}
+                onClick={handleMaximize}
+                className="w-4 h-4 rounded-full bg-green-400 hover:bg-green-500 active:scale-90 flex items-center justify-center group transition-transform shadow-sm cursor-pointer z-[101]"
+              >
+                <span className="opacity-0 group-hover:opacity-100 text-[9px] text-green-900 font-black leading-none">+</span>
               </button>
-              <button onClick={handleClose} className="w-3.5 h-3.5 rounded-full bg-red-400 hover:bg-red-500 flex items-center justify-center group transition-colors shadow-sm cursor-pointer z-[101]">
-                <span className="opacity-0 group-hover:opacity-100 text-[8px] text-red-900 font-black">×</span>
+              <button
+                type="button"
+                title="退出管理器"
+                onMouseDown={(e) => e.stopPropagation()}
+                onClick={handleClose}
+                className="w-4 h-4 rounded-full bg-red-400 hover:bg-red-500 active:scale-90 flex items-center justify-center group transition-transform shadow-sm cursor-pointer z-[101]"
+              >
+                <span className="opacity-0 group-hover:opacity-100 text-[9px] text-red-900 font-black leading-none">×</span>
               </button>
             </div>
 
