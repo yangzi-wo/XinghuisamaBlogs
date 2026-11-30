@@ -2,6 +2,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -116,7 +117,7 @@ async def save_pixiv_state(request: Request):
 
 @router.post("/fetch-pid")
 async def fetch_by_pid(request: Request):
-    """根据用户输入的 Pixiv 作品 ID (PID) 或链接解析作品信息并返回免防盗链条目"""
+    """根据用户输入的 Pixiv 作品 ID (PID) 或链接解析作品信息并返回免防盗链条目（兼容普通作品与 R-18 作品）"""
     try:
         body = await request.json()
         raw = str(body.get("pid") or "").strip()
@@ -125,16 +126,70 @@ async def fetch_by_pid(request: Request):
             return {"success": False, "message": "请输入有效的 Pixiv 作品数字 ID 或作品链接"}
         pid = m.group(1)
 
+        headers = {
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ),
+            "Referer": "https://www.pixiv.net/",
+            "Accept": "application/json",
+        }
+
+        # 优先使用移动端 touch/ajax/illust/details 接口：无需登录 Cookie 即可完整返回普通及 R-18 作品的图片 URL
+        touch_req = urllib.request.Request(
+            f"https://www.pixiv.net/touch/ajax/illust/details?illust_id={pid}",
+            headers=headers,
+        )
+        with urllib.request.urlopen(touch_req, timeout=15) as resp:
+            touch_payload = json.loads(resp.read().decode("utf-8"))
+
+        details = (touch_payload.get("body") or {}).get("illust_details") or {}
+        reg_url = str(details.get("url") or details.get("url_big") or "").strip()
+        small_url = str(details.get("url_s") or reg_url).strip()
+
+        if reg_url:
+            author_info = details.get("author_details") if isinstance(details.get("author_details"), dict) else {}
+            raw_tags = details.get("tags") or []
+            tags = [
+                str(t.get("tag") if isinstance(t, dict) else t).strip()
+                for t in raw_tags
+                if str(t.get("tag") if isinstance(t, dict) else t).strip()
+            ]
+            x_restrict = int(details.get("x_restrict") or 0)
+            is_sensitive = bool(
+                x_restrict > 0 or any(t.lower() in SENSITIVE_TAGS for t in tags)
+            )
+            if x_restrict > 0 and "R-18" not in tags:
+                tags.insert(0, "R-18")
+
+            ts = details.get("upload_timestamp")
+            date_str = (
+                time.strftime("%Y.%m.%d", time.localtime(int(ts)))
+                if str(ts or "").isdigit()
+                else time.strftime("%Y.%m.%d")
+            )
+
+            item = {
+                "id": str(pid),
+                "rank": 1,
+                "title": str(details.get("title") or "無題").strip(),
+                "artist": str(author_info.get("user_name") or details.get("user_name") or "Pixiv Artist").strip(),
+                "artistId": str(author_info.get("user_id") or details.get("user_id") or "").strip(),
+                "imageUrl": reg_url.replace("https://i.pximg.net/", "https://i.pixiv.re/"),
+                "thumbUrl": small_url.replace("https://i.pximg.net/", "https://i.pixiv.re/"),
+                "artworkUrl": f"https://www.pixiv.net/artworks/{pid}",
+                "tags": tags[:5],
+                "width": int(details.get("width") or 1200),
+                "height": int(details.get("height") or 900),
+                "date": date_str,
+                "isSensitive": is_sensitive,
+            }
+            return {"success": True, "item": item, "message": f"✅ 已成功解析《{item['title']}》"}
+
+        # 兜底：桌面端 ajax/illust/{pid} 接口
         req = urllib.request.Request(
             f"https://www.pixiv.net/ajax/illust/{pid}",
-            headers={
-                "User-Agent": (
-                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-                ),
-                "Referer": "https://www.pixiv.net/",
-                "Accept": "application/json",
-            },
+            headers=headers,
         )
         with urllib.request.urlopen(req, timeout=15) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
@@ -144,7 +199,7 @@ async def fetch_by_pid(request: Request):
         reg_url = str(urls.get("regular") or urls.get("original") or "").strip()
         small_url = str(urls.get("small") or urls.get("thumb") or reg_url).strip()
         if not reg_url:
-            return {"success": False, "message": f"未能获取到 PID {pid} 的图片地址"}
+            return {"success": False, "message": f"未能获取到 PID {pid} 的图片地址（该作品可能已被删除或设为私密）"}
 
         raw_tags = (info.get("tags") or {}).get("tags") or []
         tags = [str(t.get("tag") or "").strip() for t in raw_tags if isinstance(t, dict) and t.get("tag")]

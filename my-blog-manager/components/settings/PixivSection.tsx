@@ -127,20 +127,33 @@ export default function PixivSection({
     setGallery(nextGallery);
 
     try {
-      const port = await getApiPort();
-      const res = await fetch(`http://127.0.0.1:${port}/api/pixiv/save`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ config: nextCfg, gallery: nextGallery }),
-      });
-      const data = await res.json();
+      let data: any = null;
+      try {
+        const localRes = await fetch("/api/pixiv-local", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "save", config: nextCfg, gallery: nextGallery }),
+        });
+        if (localRes.ok) data = await localRes.json();
+      } catch {
+        // fallback to python backend
+      }
+      if (!data || !data.success) {
+        const port = await getApiPort();
+        const res = await fetch(`http://127.0.0.1:${port}/api/pixiv/save`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ config: nextCfg, gallery: nextGallery }),
+        });
+        data = await res.json();
+      }
       if (data.success) {
         showToast(toastMsg || data.message || "✅ 已保存每日美图配置与列表！", "success");
       } else {
         showToast(data.message || "保存失败", "error");
       }
     } catch {
-      showToast("无法连接到本地 Python 后端，请确认管理器后台已运行", "error");
+      showToast("无法连接到本地后端，请确认管理器后台已运行", "error");
     } finally {
       setSaving(false);
     }
@@ -149,13 +162,6 @@ export default function PixivSection({
   const handleRefreshFromPixiv = async () => {
     setRefreshing(true);
     try {
-      const port = await getApiPort();
-      // 先保存当前规则，再触发抓取脚本
-      await fetch(`http://127.0.0.1:${port}/api/pixiv/save`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ config }),
-      });
       const validKeptIds = gallery.items.map((x) => x.id).filter((id) => keptIds.includes(id));
       showToast(
         validKeptIds.length > 0
@@ -163,12 +169,39 @@ export default function PixivSection({
           : "🚀 正在按当前过滤规则从 Pixiv 重新抓取今日美图...",
         "info"
       );
-      const res = await fetch(`http://127.0.0.1:${port}/api/pixiv/refresh`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ keepIds: validKeptIds }),
-      });
-      const data = await res.json();
+
+      let data: any = null;
+      try {
+        await fetch("/api/pixiv-local", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "save", config }),
+        });
+        const localRes = await fetch("/api/pixiv-local", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "refresh", keepIds: validKeptIds }),
+        });
+        if (localRes.ok) data = await localRes.json();
+      } catch {
+        // fallback to python backend
+      }
+
+      if (!data || !data.success) {
+        const port = await getApiPort();
+        await fetch(`http://127.0.0.1:${port}/api/pixiv/save`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ config }),
+        });
+        const res = await fetch(`http://127.0.0.1:${port}/api/pixiv/refresh`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ keepIds: validKeptIds }),
+        });
+        data = await res.json();
+      }
+
       if (data.success && data.gallery) {
         setGallery(data.gallery);
         setBrokenIds([]);
@@ -177,7 +210,7 @@ export default function PixivSection({
         showToast(data.message || "抓取失败", "error");
       }
     } catch {
-      showToast("无法连接到本地 Python 后端执行抓取", "error");
+      showToast("无法连接到本地后端执行抓取", "error");
     } finally {
       setRefreshing(false);
     }
@@ -190,13 +223,29 @@ export default function PixivSection({
     }
     setAddingPid(true);
     try {
-      const port = await getApiPort();
-      const res = await fetch(`http://127.0.0.1:${port}/api/pixiv/fetch-pid`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pid: pidInput.trim() }),
-      });
-      const data = await res.json();
+      // 优先走 Next.js 热更新路由 /api/pixiv-local（无需重启本地管理器即可解析包括 R-18 在内的任意作品），若不可用再回退 Python 端口
+      let data: any = null;
+      try {
+        const localRes = await fetch("/api/pixiv-local", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pid: pidInput.trim() }),
+        });
+        if (localRes.ok) {
+          data = await localRes.json();
+        }
+      } catch {
+        // fallback to python backend below
+      }
+      if (!data || !data.success) {
+        const port = await getApiPort();
+        const res = await fetch(`http://127.0.0.1:${port}/api/pixiv/fetch-pid`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pid: pidInput.trim() }),
+        });
+        data = await res.json();
+      }
       if (data.success && data.item) {
         const newItem: PixivIllustItem = data.item;
         const filtered = gallery.items.filter((x) => x.id !== newItem.id);
