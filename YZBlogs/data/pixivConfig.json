@@ -1,18 +1,20 @@
 {
   "enabled": true,
-  "totalLimit": 20,
-  "r18Count": 4,
+  "totalLimit": 30,
+  "r18Count": 12,
   "preferredTime": "00:00",
-  "intervalSeconds": 6,
-  "blockedArtists": [],
+  "intervalSeconds": 3,
+  "blockedArtists": [
+    "lack",
+    "幸永",
+    "チャイ"
+  ],
   "blockedTags": [
-    "R-18G",
-    "グロ"
+    "futa",
+    "BL"
   ],
   "preferredTags": [
     "東方Project",
-    "VOCALOID",
-    "初音ミク",
-    "白髪"
+    "VOCALOID"
   ]
 }

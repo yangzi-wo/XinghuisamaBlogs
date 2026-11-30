@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026.11.30",
   "rankingDate": "2026.11.28",
-  "count": 20,
+  "count": 17,
   "historyIds": [
     "152587659",
     "152550065",
@@ -26,8 +26,29 @@
   ],
   "items": [
     {
+      "id": "145705195",
+      "rank": 1,
+      "title": "Feixiao",
+      "artist": "HuuOliv",
+      "artistId": "9645567",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/06/07/09/00/04/145705195_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2026/06/07/09/00/04/145705195_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/145705195",
+      "tags": [
+        "R-18",
+        "崩坏星穹铁道",
+        "Honkai: Star Rail",
+        "崩壊:スターレイル",
+        "飛霄"
+      ],
+      "width": 1536,
+      "height": 2048,
+      "date": "2026.11.30",
+      "isSensitive": true
+    },
+    {
       "id": "152587659",
-      "rank": 37,
+      "rank": 2,
       "title": "博麗霊夢",
       "artist": "雨音🌧️",
       "artistId": "90975824",
@@ -47,7 +68,7 @@
     },
     {
       "id": "152550065",
-      "rank": 57,
+      "rank": 3,
       "title": "‥あれ？髪の毛切った？",
       "artist": "ぽん",
       "artistId": "94603925",
@@ -68,7 +89,7 @@
     },
     {
       "id": "152535154",
-      "rank": 60,
+      "rank": 4,
       "title": "赤と灰色の残像",
       "artist": "omo",
       "artistId": "127989567",
@@ -89,7 +110,7 @@
     },
     {
       "id": "152548925",
-      "rank": 69,
+      "rank": 5,
       "title": "🍨",
       "artist": "リチャード",
       "artistId": "24643674",
@@ -110,7 +131,7 @@
     },
     {
       "id": "152554296",
-      "rank": 71,
+      "rank": 6,
       "title": "「いい湯だったわね♪」",
       "artist": "犬野ラクガキ",
       "artistId": "1562420",
@@ -131,7 +152,7 @@
     },
     {
       "id": "152550409",
-      "rank": 73,
+      "rank": 7,
       "title": "🍨",
       "artist": "リチャード",
       "artistId": "24643674",
@@ -151,7 +172,7 @@
     },
     {
       "id": "152546886",
-      "rank": 80,
+      "rank": 8,
       "title": "レーシングミク風スタイル",
       "artist": "omo",
       "artistId": "127989567",
@@ -172,7 +193,7 @@
     },
     {
       "id": "152572624",
-      "rank": 100,
+      "rank": 9,
       "title": "赤いツインテールとギター",
       "artist": "omo",
       "artistId": "127989567",
@@ -192,70 +213,8 @@
       "isSensitive": false
     },
     {
-      "id": "152526309",
-      "rank": 1,
-      "title": "一文字則宗",
-      "artist": "lack",
-      "artistId": "83739",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/00/00/27/152526309_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/00/00/27/152526309_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152526309",
-      "tags": [
-        "刀剣乱舞",
-        "一文字則宗",
-        "本家",
-        "刀剣乱舞1000users入り"
-      ],
-      "width": 1061,
-      "height": 1500,
-      "date": "2026年11月27日 00:00",
-      "isSensitive": false
-    },
-    {
-      "id": "152530432",
-      "rank": 2,
-      "title": "あの場面",
-      "artist": "幸永",
-      "artistId": "743604",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/02/00/52/152530432_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/02/00/52/152530432_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152530432",
-      "tags": [
-        "幼児化",
-        "Fate/GrandOrder",
-        "高杉晋作(Fate)",
-        "藤丸立香",
-        "ぐだぐだぷにぷにウォーズ!"
-      ],
-      "width": 1200,
-      "height": 1616,
-      "date": "2026年11月27日 02:00",
-      "isSensitive": false
-    },
-    {
-      "id": "152553504",
-      "rank": 3,
-      "title": "グラタン",
-      "artist": "チャイ",
-      "artistId": "1096811",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/27/20/30/26/152553504_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/27/20/30/26/152553504_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152553504",
-      "tags": [
-        "オリジナル",
-        "グラニャン",
-        "グラタン",
-        "いきものごはん",
-        "あつあつ"
-      ],
-      "width": 1000,
-      "height": 1000,
-      "date": "2026年11月27日 20:30",
-      "isSensitive": false
-    },
-    {
       "id": "152563241",
-      "rank": 4,
+      "rank": 10,
       "title": "別の世界の一瞬",
       "artist": "torino",
       "artistId": "1960050",
@@ -276,7 +235,7 @@
     },
     {
       "id": "152526839",
-      "rank": 5,
+      "rank": 11,
       "title": "けいおん!の唯ちゃん",
       "artist": "CORE",
       "artistId": "11211325",
@@ -297,7 +256,7 @@
     },
     {
       "id": "152563229",
-      "rank": 6,
+      "rank": 12,
       "title": "気づいて",
       "artist": "Re°",
       "artistId": "1243903",
@@ -314,7 +273,7 @@
     },
     {
       "id": "152528969",
-      "rank": 7,
+      "rank": 13,
       "title": "涂山小玉",
       "artist": "Criin",
       "artistId": "4460847",
@@ -330,11 +289,11 @@
       "width": 1485,
       "height": 2100,
       "date": "2026年11月27日 01:02",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152526513",
-      "rank": 8,
+      "rank": 14,
       "title": "アリス（天使）＆ロス（悪魔）",
       "artist": "Rosuuri",
       "artistId": "2993192",
@@ -351,7 +310,7 @@
     },
     {
       "id": "109509526",
-      "rank": 17,
+      "rank": 15,
       "title": "八重神子続き",
       "artist": "十文字",
       "artistId": "91931481",
@@ -371,29 +330,8 @@
       "isSensitive": true
     },
     {
-      "id": "145705195",
-      "rank": 18,
-      "title": "Feixiao",
-      "artist": "HuuOliv",
-      "artistId": "9645567",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/06/07/09/00/04/145705195_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2026/06/07/09/00/04/145705195_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/145705195",
-      "tags": [
-        "R-18",
-        "崩坏星穹铁道",
-        "Honkai: Star Rail",
-        "崩壊:スターレイル",
-        "飛霄"
-      ],
-      "width": 1536,
-      "height": 2048,
-      "date": "2026.11.30",
-      "isSensitive": true
-    },
-    {
       "id": "97897645",
-      "rank": 19,
+      "rank": 16,
       "title": "裏垢自撮りにハマってる女の子",
       "artist": "Thalia",
       "artistId": "68118979",
@@ -414,7 +352,7 @@
     },
     {
       "id": "92129728",
-      "rank": 20,
+      "rank": 17,
       "title": "リサさん",
       "artist": "Nao",
       "artistId": "10510769",
@@ -433,5 +371,6 @@
       "date": "2026.11.30",
       "isSensitive": true
     }
-  ]
+  ],
+  "curated": true
 }
