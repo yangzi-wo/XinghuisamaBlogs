@@ -38,8 +38,7 @@ const GAMES: GameMeta[] = [
   {
     id: "sts2",
     title: "杀戮尖塔 2 · 网页版 (Slay the Spire 2)",
-    subtitle:
-      "完整单人卡牌肉鸽冒险：五大角色、Spine 骨骼动画与 FMOD 音效，存档通过同站 IndexedDB 自动保存在你的浏览器本地",
+    subtitle: "完整单人卡牌肉鸽冒险，存档保存在你的浏览器本地",
     badge: "旗舰大作 · 本地存档",
     accent: "from-amber-500/25 via-rose-500/20 to-purple-500/25",
     icon: <Swords size={22} className="text-amber-500" />,
