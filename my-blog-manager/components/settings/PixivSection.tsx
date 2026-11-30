@@ -5,15 +5,18 @@ import { motion } from "framer-motion";
 import {
   ArrowUp,
   Ban,
+  Check,
   ExternalLink,
   Eye,
   EyeOff,
+  Lock,
   Plus,
   RefreshCw,
   Save,
   ShieldAlert,
   Sparkles,
   Trash2,
+  Unlock,
   X,
 } from "lucide-react";
 import fallbackGallery from "../../data/dailyPixiv.json";
@@ -75,6 +78,11 @@ export default function PixivSection({
   const [newPreferredTag, setNewPreferredTag] = useState("");
   const [previewUnblurIds, setPreviewUnblurIds] = useState<string[]>([]);
   const [brokenIds, setBrokenIds] = useState<string[]>([]);
+  const [keptIds, setKeptIds] = useState<string[]>([]);
+
+  const toggleKeepItem = (id: string) => {
+    setKeptIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
 
   const getApiPort = async (): Promise<number> => {
     const res = await fetch(`/backend_config.json?t=${Date.now()}`);
@@ -148,13 +156,22 @@ export default function PixivSection({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ config }),
       });
-      showToast("🚀 正在按当前过滤规则从 Pixiv 重新抓取今日美图...", "info");
+      const validKeptIds = gallery.items.map((x) => x.id).filter((id) => keptIds.includes(id));
+      showToast(
+        validKeptIds.length > 0
+          ? `🚀 正在保留已锁定的 ${validKeptIds.length} 张美图，并从 Pixiv 重抓替换其余不满意作品...`
+          : "🚀 正在按当前过滤规则从 Pixiv 重新抓取今日美图...",
+        "info"
+      );
       const res = await fetch(`http://127.0.0.1:${port}/api/pixiv/refresh`, {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ keepIds: validKeptIds }),
       });
       const data = await res.json();
       if (data.success && data.gallery) {
         setGallery(data.gallery);
+        setBrokenIds([]);
         showToast(data.message || "🎉 重新抓取成功！", "success");
       } else {
         showToast(data.message || "抓取失败", "error");
@@ -273,7 +290,11 @@ export default function PixivSection({
               className="inline-flex items-center gap-1.5 rounded-2xl border border-indigo-400/50 bg-indigo-500/15 px-4 py-2 text-xs font-black text-indigo-600 transition hover:bg-indigo-500/25 disabled:opacity-50 dark:text-indigo-300"
             >
               <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} />
-              {refreshing ? "正在抓取..." : "按规则立即重抓今日美图"}
+              {refreshing
+                ? "正在抓取..."
+                : keptIds.filter((id) => gallery.items.some((x) => x.id === id)).length > 0
+                ? `保留已选 (${keptIds.filter((id) => gallery.items.some((x) => x.id === id)).length}) 并重抓其余`
+                : "按规则立即重抓今日美图"}
             </button>
             <button
               type="button"
@@ -631,26 +652,78 @@ export default function PixivSection({
 
       {/* 3. 当期轮换插画可视化管理列表 */}
       <div className="rounded-3xl border border-white/50 bg-white/50 p-6 shadow-xl backdrop-blur-xl dark:border-slate-800/60 dark:bg-slate-900/50">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-black text-slate-800 dark:text-white">
               🖼️ 当期轮换美图列表（共 {gallery.items.length} 张，含{" "}
               {gallery.items.filter((x) => x.isSensitive).length} 张防剧透保护）
             </h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              榜单日期：{gallery.rankingDate || "最新"} · 可直接设为首图、切换防剧透模糊、拉黑画师或剔除单张。
+              榜单日期：{gallery.rankingDate || "最新"} · 点击卡片上的{" "}
+              <strong className="text-emerald-600 dark:text-emerald-400">「保留此图」</strong>{" "}
+              可在重新抓取时锁住满意作品，只把其余未保留的图片替换掉。
             </p>
           </div>
-          {loading && <span className="text-xs text-slate-400">正在读取本机列表...</span>}
+          <div className="flex flex-wrap items-center gap-2">
+            {loading && <span className="text-xs text-slate-400">正在读取本机列表...</span>}
+            <button
+              type="button"
+              onClick={() => setKeptIds(gallery.items.map((x) => x.id))}
+              className="rounded-xl border border-slate-200/80 bg-white/80 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-slate-800/80 dark:text-slate-300"
+            >
+              全选保留
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setKeptIds((prev) =>
+                  gallery.items.map((x) => x.id).filter((id) => !prev.includes(id))
+                )
+              }
+              className="rounded-xl border border-slate-200/80 bg-white/80 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-indigo-400 hover:text-indigo-600 dark:border-white/10 dark:bg-slate-800/80 dark:text-slate-300"
+            >
+              反选保留
+            </button>
+            {keptIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setKeptIds([])}
+                className="rounded-xl border border-slate-200/80 bg-white/80 px-2.5 py-1.5 text-[11px] font-bold text-rose-500 transition hover:border-rose-400 dark:border-white/10 dark:bg-slate-800/80 dark:text-rose-400"
+              >
+                取消全部保留 ({keptIds.filter((id) => gallery.items.some((x) => x.id === id)).length})
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={saving || refreshing}
+              onClick={handleRefreshFromPixiv}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-1.5 text-xs font-black text-white shadow-md shadow-emerald-500/25 transition hover:bg-emerald-600 disabled:opacity-50"
+            >
+              <RefreshCw size={12} className={refreshing ? "animate-spin" : ""} />
+              {refreshing
+                ? "正在重抓未保留图..."
+                : keptIds.filter((id) => gallery.items.some((x) => x.id === id)).length > 0
+                ? `保留 ${keptIds.filter((id) => gallery.items.some((x) => x.id === id)).length} 张 · 重抓剩余 ${Math.max(
+                    0,
+                    config.totalLimit - keptIds.filter((id) => gallery.items.some((x) => x.id === id)).length
+                  )} 张`
+                : "全部重新抓取"}
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {gallery.items.map((item, idx) => {
             const isBlurred = Boolean(item.isSensitive && !previewUnblurIds.includes(item.id));
+            const isKept = keptIds.includes(item.id);
             return (
               <div
                 key={item.id}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/60 bg-white/60 shadow-sm transition hover:border-indigo-300/60 dark:border-white/10 dark:bg-slate-800/60"
+                className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-white/60 shadow-sm transition dark:bg-slate-800/60 ${
+                  isKept
+                    ? "border-emerald-400 ring-2 ring-emerald-400/40 dark:border-emerald-400"
+                    : "border-white/60 hover:border-indigo-300/60 dark:border-white/10"
+                }`}
               >
                 <div>
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
@@ -673,9 +746,24 @@ export default function PixivSection({
                         }`}
                       />
                     )}
-                    <span className="absolute left-2 top-2 rounded-full border border-white/25 bg-slate-950/65 px-2 py-0.5 font-mono text-[10px] font-bold text-white backdrop-blur-md">
-                      #{pad(idx + 1)}
-                    </span>
+                    <div className="absolute left-2 top-2 flex items-center gap-1.5">
+                      <span className="rounded-full border border-white/25 bg-slate-950/65 px-2 py-0.5 font-mono text-[10px] font-bold text-white backdrop-blur-md">
+                        #{pad(idx + 1)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => toggleKeepItem(item.id)}
+                        title={isKept ? "已锁定保留，重抓时不会替换" : "点击锁定保留此图，重抓时只换掉未保留的图"}
+                        className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-black backdrop-blur-md transition ${
+                          isKept
+                            ? "border-emerald-300 bg-emerald-500/90 text-white shadow-sm"
+                            : "border-white/25 bg-slate-950/60 text-white/85 hover:bg-emerald-500/75 hover:text-white"
+                        }`}
+                      >
+                        {isKept ? <Check size={10} /> : <Lock size={10} />}
+                        {isKept ? "已保留" : "保留此图"}
+                      </button>
+                    </div>
                     {item.isSensitive && (
                       <button
                         type="button"

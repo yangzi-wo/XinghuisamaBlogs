@@ -176,14 +176,26 @@ async def fetch_by_pid(request: Request):
 
 
 @router.post("/refresh")
-async def refresh_daily_pixiv():
-    """按当前保存的规则立即重新运行 scripts/generate_daily_pixiv.py 刷新当期列表"""
+async def refresh_daily_pixiv(request: Request):
+    """按当前保存的规则立即重新运行 scripts/generate_daily_pixiv.py 刷新当期列表（支持保留指定 keepIds）"""
     script = REPO_ROOT / "scripts" / "generate_daily_pixiv.py"
     if not script.is_file():
         return {"success": False, "message": "未找到 scripts/generate_daily_pixiv.py"}
     try:
+        keep_ids: list[str] | None = None
+        try:
+            body = await request.json()
+            if isinstance(body, dict) and isinstance(body.get("keepIds"), list):
+                keep_ids = [str(x).strip() for x in body["keepIds"] if str(x).strip()]
+        except Exception:
+            pass
+
+        cmd = [sys.executable, str(script), "--force"]
+        if keep_ids is not None:
+            cmd.append(f"--keep-ids={','.join(keep_ids)}")
+
         res = subprocess.run(
-            [sys.executable, str(script), "--force"],
+            cmd,
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
@@ -196,12 +208,19 @@ async def refresh_daily_pixiv():
         gallery = _read_json(
             MGR_DATA_FILE,
             SITE_DATA_FILE,
-            {"updatedAt": "", "rankingDate": "", "count": 0, "items": []},
+            {"updatedAt": "", "rankingDate": "", "count": 0, "historyIds": [], "items": []},
+        )
+        kept_cnt = len(keep_ids) if keep_ids else 0
+        total_cnt = gallery.get("count", 0)
+        msg = (
+            f"🎉 已保留你勾选的 {kept_cnt} 张插画，并重新抓取补齐其余 {max(0, total_cnt - kept_cnt)} 张新美图！"
+            if kept_cnt > 0
+            else f"🎉 已按最新规则重新抓取 {total_cnt} 张今日美图（旧图已自动进池去重）！"
         )
         return {
             "success": True,
             "gallery": gallery,
-            "message": f"🎉 已按最新规则重新抓取 {gallery.get('count', 0)} 张今日美图！",
+            "message": msg,
         }
     except Exception as exc:
         return {"success": False, "message": f"重新抓取失败: {exc}"}

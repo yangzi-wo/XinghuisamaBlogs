@@ -220,7 +220,7 @@ def fetch_r18_supplements(
     return items
 
 
-def fetch_daily_pixiv(cfg: dict | None = None) -> dict:
+def fetch_daily_pixiv(cfg: dict | None = None, keep_ids: set[str] | None = None) -> dict:
     config = cfg or load_pixiv_config()
     today_dot = beijing_today_dot()
     limit = max(1, min(30, int(config.get("totalLimit") or 20)))
@@ -229,8 +229,29 @@ def fetch_daily_pixiv(cfg: dict | None = None) -> dict:
     blocked_tags = {str(x).strip().lower() for x in (config.get("blockedTags") or []) if str(x).strip()}
     preferred_tags = [str(x).strip().lower() for x in (config.get("preferredTags") or []) if str(x).strip()]
 
+    existing_doc = load_existing_doc()
+    existing_items = [it for it in (existing_doc.get("items") or []) if isinstance(it, dict) and it.get("id")]
+
+    kept_items: list[dict] = []
+    discarded_ids: list[str] = []
+    if keep_ids is not None:
+        for it in existing_items:
+            pid_str = str(it.get("id")).strip()
+            if pid_str in keep_ids:
+                kept_items.append(dict(it))
+            elif pid_str:
+                discarded_ids.append(pid_str)
+
     past_history_ids = load_past_history_ids(today_dot)
+    for dpid in discarded_ids:
+        if dpid not in past_history_ids:
+            past_history_ids.insert(0, dpid)
+
     seen_ids: set[int] = {int(x) for x in past_history_ids if x.isdigit()}
+    for it in kept_items:
+        pid_str = str(it.get("id") or "")
+        if pid_str.isdigit():
+            seen_ids.add(int(pid_str))
 
     all_contents: list[dict] = []
     ranking_date = today_dot
@@ -260,8 +281,12 @@ def fetch_daily_pixiv(cfg: dict | None = None) -> dict:
                 raise
             print(f"[info] 日榜第 {page_idx + 1} 页跳过: {exc}", file=sys.stderr)
 
-    r18_items = fetch_r18_supplements(seen_ids, r18_count, blocked_artists, blocked_tags, preferred_tags)
-    daily_target = max(0, limit - len(r18_items))
+    needed_total = max(0, limit - len(kept_items))
+    kept_r18_cnt = sum(1 for it in kept_items if it.get("isSensitive"))
+    needed_r18 = min(needed_total, max(0, r18_count - kept_r18_cnt))
+
+    r18_items = fetch_r18_supplements(seen_ids, needed_r18, blocked_artists, blocked_tags, preferred_tags) if needed_r18 > 0 else []
+    daily_target = max(0, needed_total - len(r18_items))
 
     preferred_pool: list[dict] = []
     normal_pool: list[dict] = []
@@ -312,10 +337,9 @@ def fetch_daily_pixiv(cfg: dict | None = None) -> dict:
             normal_pool.append(item_obj)
 
     selected_daily = (preferred_pool + normal_pool)[:daily_target]
-    combined = (selected_daily + r18_items)[:limit]
+    combined = (kept_items + selected_daily + r18_items)[:limit]
     for idx, it in enumerate(combined, start=1):
-        if not it.get("rank"):
-            it["rank"] = idx
+        it["rank"] = idx
 
     if not combined:
         raise RuntimeError("未从 Pixiv 日榜获取到符合过滤与去重规则的插画条目")
@@ -332,6 +356,7 @@ def fetch_daily_pixiv(cfg: dict | None = None) -> dict:
         "updatedAt": today_dot,
         "rankingDate": ranking_date,
         "count": len(combined),
+        **({"curated": True} if kept_items else {}),
         "historyIds": updated_history[:MAX_HISTORY_IDS],
         "items": combined,
     }
@@ -358,6 +383,14 @@ def should_run_on_schedule(config: dict, now: dt.datetime) -> tuple[bool, str]:
     return True, f"已到设定轮换时间 {preferred}，开始抓取今日不重复 Pixiv 美图"
 
 
+def parse_keep_ids() -> set[str] | None:
+    for arg in sys.argv[1:]:
+        if arg.startswith("--keep-ids="):
+            raw = arg.split("=", 1)[1].strip()
+            return {x.strip() for x in raw.split(",") if x.strip()}
+    return None
+
+
 def main() -> int:
     config = load_pixiv_config()
     now = beijing_now()
@@ -366,8 +399,9 @@ def main() -> int:
     if not can_run:
         return 0
 
+    keep_ids = parse_keep_ids()
     try:
-        doc = fetch_daily_pixiv(config)
+        doc = fetch_daily_pixiv(config, keep_ids=keep_ids)
     except Exception as exc:
         print(f"[warn] Pixiv 每日榜单抓取失败，保留现有数据: {exc}", file=sys.stderr)
         return 0
