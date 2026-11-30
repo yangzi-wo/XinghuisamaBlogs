@@ -122,9 +122,9 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* 📱 手机端：右上角固定在页面顶部的登录/签到入口 + 可拖拽吸附的触发球 */}
+      {/* 📱 手机端：右上角固定在视口顶部的登录/签到与公告收件箱入口 + 可拖拽吸附的触发球 */}
       <div className="md:hidden">
-        <div className="absolute top-4 right-4 z-[60] flex items-center gap-2">
+        <div className="fixed top-4 right-4 z-[60] flex items-center gap-2">
           <AnnouncementInbox />
           <AuthWidget />
         </div>
@@ -194,9 +194,9 @@ export default function Navbar() {
                     return (
                       <div
                         key={link.href}
-                        className="absolute top-1/2 left-1/2 w-14 h-14 -ml-7 -mt-7 flex items-center justify-center"
+                        className="absolute top-1/2 left-1/2 w-12 h-12 -ml-6 -mt-6 flex items-center justify-center"
                         style={{
-                          transform: `rotate(${angle}deg) translateY(-115px) rotate(${-angle}deg)`
+                          transform: `rotate(${angle}deg) translateY(-118px) rotate(${-angle}deg)`
                         }}
                       >
                         <motion.div style={{ rotate: inverseRotation }} className="w-full h-full will-change-transform">

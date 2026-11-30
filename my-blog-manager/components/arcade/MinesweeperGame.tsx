@@ -65,7 +65,8 @@ export default function MinesweeperGame() {
     hard: null,
   });
 
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const secondsRef = useRef(0);
 
   useEffect(() => {
     try {
@@ -80,6 +81,7 @@ export default function MinesweeperGame() {
       setBoard(createEmptyBoard(nextCfg.rows, nextCfg.cols));
       setStatus("idle");
       setSeconds(0);
+      secondsRef.current = 0;
     },
     [difficulty]
   );
@@ -91,7 +93,11 @@ export default function MinesweeperGame() {
   useEffect(() => {
     if (status === "playing") {
       timerRef.current = setInterval(() => {
-        setSeconds((s) => Math.min(999, s + 1));
+        setSeconds((s) => {
+          const next = Math.min(999, s + 1);
+          secondsRef.current = next;
+          return next;
+        });
       }, 1000);
     } else if (timerRef.current) {
       clearInterval(timerRef.current);
@@ -202,9 +208,10 @@ export default function MinesweeperGame() {
 
     if (checkWin(next)) {
       setStatus("won");
+      const finalSec = secondsRef.current;
       const currentBest = bestTimes[difficulty];
-      if (currentBest === null || seconds < currentBest) {
-        const updated = { ...bestTimes, [difficulty]: seconds };
+      if (currentBest === null || finalSec < currentBest) {
+        const updated = { ...bestTimes, [difficulty]: finalSec };
         setBestTimes(updated);
         try {
           localStorage.setItem("yz_arcade_minesweeper_best", JSON.stringify(updated));

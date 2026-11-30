@@ -52,7 +52,7 @@ export default function SlidingPuzzleGame() {
             id: "default",
             title: "星轨幻想",
             artist: "StarRail",
-            imageUrl: "/images/covers/cover1.jpg",
+            imageUrl: "/avatar.jpg",
           },
         ];
   }, []);

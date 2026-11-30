@@ -89,7 +89,7 @@ export default function AnnouncementInbox() {
   const unreadCount = mounted ? items.filter((i) => !readIds.includes(i.id)).length : 0;
 
   return (
-    <div className="sm:relative" ref={boxRef}>
+    <div className="relative" ref={boxRef}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -108,7 +108,7 @@ export default function AnnouncementInbox() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-3 w-[calc(100vw-2rem)] max-w-80 rounded-2xl border border-white/45 bg-white/85 p-4 text-left font-normal shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/90">
+        <div className="fixed right-4 top-14 z-[130] w-[calc(100vw-2rem)] max-w-80 rounded-2xl border border-white/45 bg-white/90 p-4 text-left font-normal shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95 sm:absolute sm:right-0 sm:top-full sm:mt-3">
           <div className="mb-3 flex items-center justify-between border-b border-slate-200/60 pb-2.5 dark:border-white/10">
             <div className="flex items-center gap-1.5">
               <Sparkles size={14} className="text-indigo-500 dark:text-indigo-400" />

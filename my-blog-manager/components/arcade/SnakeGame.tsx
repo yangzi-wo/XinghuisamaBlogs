@@ -33,6 +33,7 @@ export default function SnakeGame() {
   const [bestScore, setBestScore] = useState(0);
 
   const dirRef = useRef<Dir>("RIGHT");
+  const lastTickDirRef = useRef<Dir>("RIGHT");
 
   useEffect(() => {
     try {
@@ -46,13 +47,14 @@ export default function SnakeGame() {
     setFood(randomFood(INITIAL_SNAKE));
     setDir("RIGHT");
     dirRef.current = "RIGHT";
+    lastTickDirRef.current = "RIGHT";
     setScore(0);
     setGameOver(false);
     setRunning(true);
   }, []);
 
   const changeDir = useCallback((next: Dir) => {
-    const cur = dirRef.current;
+    const cur = lastTickDirRef.current;
     if (
       (cur === "UP" && next === "DOWN") ||
       (cur === "DOWN" && next === "UP") ||
@@ -96,6 +98,7 @@ export default function SnakeGame() {
       setSnake((prev) => {
         const head = prev[0];
         const d = dirRef.current;
+        lastTickDirRef.current = d;
         const nextHead: Point = {
           x: d === "LEFT" ? head.x - 1 : d === "RIGHT" ? head.x + 1 : head.x,
           y: d === "UP" ? head.y - 1 : d === "DOWN" ? head.y + 1 : head.y,
