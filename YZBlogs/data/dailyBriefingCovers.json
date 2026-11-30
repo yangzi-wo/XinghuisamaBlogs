@@ -48,6 +48,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "086a8e73a7cb23f54b369ce78cdc1bd604bc30ca40f5679317be92c0b5857fa0",
       "sourceSha256": "086a8e73a7cb23f54b369ce78cdc1bd604bc30ca40f5679317be92c0b5857fa0"
+    },
+    "2026.12.01": {
+      "src": "/images/briefing/2026-12-01-1.jpg",
+      "alt": "2026.12.01 每日选刊封面",
+      "theme": "sitting at modern tech office desk, analyzing safety guidelines on glowing monitor, holding a futuristic tablet, sleek g",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "85fa1a6db70ceff1664e2ee4709c2c26d38ac76c1d75a08f5bb987fa7b65b772",
+      "sourceSha256": "85fa1a6db70ceff1664e2ee4709c2c26d38ac76c1d75a08f5bb987fa7b65b772"
     }
   }
 }

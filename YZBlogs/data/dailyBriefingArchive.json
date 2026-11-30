@@ -1,7 +1,164 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.11.30",
+  "asOfDate": "2026.12.01",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.11.30",
+        "weekday": "星期一",
+        "label": "每日选刊",
+        "notice": "今日聚焦AI大模型底层突破、开源汇编推理创新、ACGN经典IP新动画企划及全球时政热点动态。"
+      },
+      "items": [
+        {
+          "id": "brief-20261130-1-2da241ef",
+          "category": "focus",
+          "title": "alesha-pro/llm.asm：纯汇编实现的极简大模型推理与操作系统",
+          "originalTitle": "alesha-pro/llm.asm",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.11.25",
+          "url": "https://github.com/alesha-pro/llm.asm",
+          "tags": [
+            "github开源热门",
+            "AI大模型"
+          ],
+          "summary": "该开源项目完全使用 100% 纯 x86-64 NASM 汇编语言编写，实现了 Qwen3-0.6B 推理（仅 12 KB）、裸机可启动操作系统（22 KB）以及带实时盲文 TUI 的 Mini-GPT 从头训练器（32 KB）。项目零 C 语言、零 libc、零外部依赖，展示了极致底层的工程艺术。",
+          "highlights": [
+            "100% 纯汇编编写，无任何第三方依赖与标准库",
+            "实现极小体积的 Qwen3 推理与裸机引导系统"
+          ],
+          "readingNote": "将大模型与底层汇编结合到如此极致的地步，极具极客极速挑战精神。",
+          "verifiedAt": "2026.11.30",
+          "verificationUrls": [
+            "https://github.com/alesha-pro/llm.asm"
+          ],
+          "cover": "/images/briefing/2026-11-30-1.jpg"
+        },
+        {
+          "id": "brief-20261130-2-7ac04c26",
+          "category": "news",
+          "title": "经典视觉小说《寒蝉鸣泣之时》衍生作品《海猫鸣泣之时》宣布制作全新动画",
+          "originalTitle": "Umineko - When They Cry Visual Novel Gets New Anime",
+          "source": "www.animenewsnetwork.com",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.11.29",
+          "url": "https://www.animenewsnetwork.com/news/2026-11-29/umineko-when-they-cry-visual-novel-gets-new-anime/.244297",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "在周日的官方系列活动中，备受瞩目的经典悬疑推理视觉小说《海猫鸣泣之时（Umineko - When They Cry）》正式宣布将推出全新动画企划，并公开了先导预告片，引发了广大粉丝的强烈期待与回忆。",
+          "highlights": [
+            "经典悬疑视觉小说再度迎来动画化企划",
+            "官方活动中释出首支概念预告片"
+          ],
+          "readingNote": "有生之年系列再度归来，期待黄金梦曲的全新荧幕演绎。",
+          "verifiedAt": "2026.11.30",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/news/2026-11-29/umineko-when-they-cry-visual-novel-gets-new-anime/.244297"
+          ],
+          "cover": "/images/briefing/2026-11-30-2.jpg"
+        },
+        {
+          "id": "brief-20261130-3-35f7cdc8",
+          "category": "news",
+          "title": "LayoutRecall：实现多轮 3D 布局控制图像编辑中外观的高效保持",
+          "originalTitle": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
+          "source": "Hugging Face Papers",
+          "sourceOrg": "Hugging Face",
+          "sourceDate": "2026.11.30",
+          "url": "https://huggingface.co/papers/2611.33885",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "3D 布局控制的图像编辑赋予了用户对物体摆放和相机视角的显式控制权。然而在连续多轮编辑过程中，最新生成的图像往往会因为物体被遮挡或移出视野而丢失原本的外观。该研究提出的 LayoutRecall 有效解决了这一痛点，能精准维持目标布局下的物体特征。",
+          "highlights": [
+            "解决多轮 3D 图像编辑中的物体外观丢失问题",
+            "提升复杂交互场景下的连续视觉一致性"
+          ],
+          "readingNote": "让AI图像编辑在多轮修改中保持连贯性的一项重要技术突破。",
+          "verifiedAt": "2026.11.30",
+          "verificationUrls": [
+            "https://huggingface.co/papers/2611.33885"
+          ],
+          "cover": "/images/briefing/2026-11-30-3.jpg"
+        },
+        {
+          "id": "brief-20261130-4-1f3f333f",
+          "category": "focus",
+          "title": "日本一周游戏销量榜：GTA6 强势首发登顶并售出逾 20 万份",
+          "originalTitle": "Japan's Video Game Rankings, November 16-22",
+          "source": "www.animenewsnetwork.com",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.11.29",
+          "url": "https://www.animenewsnetwork.com/news/2026-11-29/japan-video-game-rankings-november-16-22/.244293",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "根据最新公布的日本视频游戏销量排行榜（11月16日至22日），备受全球瞩目的《侠盗猎车手 6（Grand Theft Auto VI）》在日本市场首周亮相便空降榜首，狂卖 200,759 份，展现出无可匹敌的统治力。",
+          "highlights": [
+            "GTA6 日本首周热卖突破 20 万份",
+            "空降并轻松夺得销量排行榜冠军"
+          ],
+          "readingNote": "现象级大作的威力在各个市场都得到了充分验证。",
+          "verifiedAt": "2026.11.30",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/news/2026-11-29/japan-video-game-rankings-november-16-22/.244293"
+          ],
+          "cover": "/images/briefing/2026-11-30-4.jpg"
+        },
+        {
+          "id": "brief-20261130-5-4b4b8a07",
+          "category": "reading",
+          "title": "瑞士投票决定放宽严格的武器出口管制规则",
+          "originalTitle": "Switzerland votes to ease strict arms export rules",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC News",
+          "sourceDate": "2026.11.29",
+          "url": "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政",
+            "网络"
+          ],
+          "summary": "瑞士近期通过投票决定放宽其历史悠久的严格武器出口规则。新规将允许向 36 个西方国家出售武器，即使这些国家当前处于战争状态。不过此举也引发了反对者的强烈担忧，认为这严重威胁了该国长期以来的中立国地位。",
+          "highlights": [
+            "允许向处于战争状态的 36 个西方国家出口武器",
+            "引发国内对打破传统中立原则的激烈讨论"
+          ],
+          "readingNote": "传统中立国面临地缘政治压力下的重大政策转向。",
+          "verifiedAt": "2026.11.30",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cm93r0zgwnreo?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-11-30-5.jpg"
+        },
+        {
+          "id": "brief-20261130-6-0f58503e",
+          "category": "reading",
+          "title": "利用 Codex 与 Astra 探索宇宙：业余天文学家发现遥远系外行星候选体",
+          "originalTitle": "Searching for distant planets with Astra",
+          "source": "openai.com",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.11.24",
+          "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+          "tags": [
+            "AI大模型",
+            "网络"
+          ],
+          "summary": "本文展示了两位业余天文学家如何借助先进的 AI 工具 Codex 与 Astra，对美国宇航局（NASA）开普勒和苔丝（TESS）空间望远镜的公开公共数据进行深度挖掘与分析，成功找到了潜在的系外行星候选体，生动诠释了 AI 赋能平民科学的无限潜力。",
+          "highlights": [
+            "业余天文爱好者借助 AI 工具挖掘 NASA 空间望远镜数据",
+            "成功识别出具有潜力的系外行星候选体"
+          ],
+          "readingNote": "人工智能与天文探索的完美结合，让普通人也能仰望并探索星空。",
+          "verifiedAt": "2026.11.30",
+          "verificationUrls": [
+            "https://openai.com/index/searching-for-distant-planets-with-astra"
+          ],
+          "cover": "/images/briefing/2026-11-30-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.11.29",
