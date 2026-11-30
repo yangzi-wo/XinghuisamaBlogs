@@ -16,7 +16,7 @@ export default function SplashScreen() {
       setShow(true);
       const timer = setTimeout(() => {
         exitSplash();
-      }, 2200);
+      }, 650);
       return () => clearTimeout(timer);
     } else {
       // 容错处理：确保直接访问时类名存在
@@ -31,7 +31,7 @@ export default function SplashScreen() {
     // 【核心解封】：动画快结束时，给 html 加上类名，CSS 会自动把内容显示出来
     setTimeout(() => {
       document.documentElement.classList.add('splash-seen');
-    }, 500);
+    }, 150);
   };
 
   if (!isMounted) return null;
@@ -67,7 +67,7 @@ export default function SplashScreen() {
               <motion.div
                 initial={{ width: "0%" }}
                 animate={{ width: "100%" }}
-                transition={{ duration: 1.8, ease: "easeInOut" }}
+                transition={{ duration: 0.55, ease: "easeInOut" }}
                 className="absolute top-0 left-0 h-full bg-indigo-500 shadow-[0_0_12px_rgba(99,102,241,0.8)]"
               />
             </div>

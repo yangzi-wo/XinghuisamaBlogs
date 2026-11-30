@@ -51,7 +51,7 @@ export default function Home() {
           ...data,
           title: data.title || '',
           description: data.description || '',
-          content: content || '',
+          content: (content || '').slice(0, 300),
           date: rawDate,
           formattedDate: formatUpdateTime(rawDate)
         };

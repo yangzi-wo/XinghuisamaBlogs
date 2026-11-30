@@ -64,10 +64,10 @@ def wait_for_port(port, timeout=90):
         if frontend_process and frontend_process.poll() is not None:
             raise RuntimeError(f"Frontend exited with code {frontend_process.returncode}.")
         try:
-            with socket.create_connection(('127.0.0.1', port), timeout=1):
+            with socket.create_connection(('127.0.0.1', port), timeout=0.3):
                 return True
         except (ConnectionRefusedError, socket.timeout, OSError):
-            time.sleep(1)
+            time.sleep(0.15)
     return False
 
 class WindowAPI:
@@ -141,8 +141,6 @@ def main():
         raise RuntimeError("The local Python backend did not start. Check the errors above.")
     if not wait_for_port(frontend_port):
         raise RuntimeError("The local Next.js frontend did not start. Check the errors above.")
-
-    time.sleep(1.5)
 
     api = WindowAPI()
     window = webview.create_window(

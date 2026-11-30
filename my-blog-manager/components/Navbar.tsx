@@ -210,7 +210,7 @@ export default function Navbar({ previewOnly = false, compact = false }: { previ
           <div className="flex items-center gap-4" style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}>
             <nav className="hidden lg:flex gap-5 text-sm font-bold">
               {(compact ? navLinks.filter(link => ['/', '/settings'].includes(link.href)) : navLinks).map((link) => (
-                <Link key={link.href} href={link.href} className={`relative whitespace-nowrap py-1 transition-colors ${pathname === link.href ? 'text-indigo-600' : 'text-slate-700 dark:text-slate-200'}`}>
+                <Link key={link.href} href={link.href} prefetch={false} className={`relative whitespace-nowrap py-1 transition-colors ${pathname === link.href ? 'text-indigo-600' : 'text-slate-700 dark:text-slate-200'}`}>
                   {link.name}
                 </Link>
               ))}
