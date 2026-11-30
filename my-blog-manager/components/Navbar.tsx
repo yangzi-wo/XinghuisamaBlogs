@@ -59,6 +59,7 @@ export default function Navbar({ previewOnly = false, compact = false }: { previ
   const navLinks = [
     { name: '首页', href: '/' },
     { name: '项目', href: '/projects' },
+    { name: '游戏厅', href: '/arcade' },
     { name: '归档', href: '/timeline' },
     { name: '照片墙', href: '/photowall' },
     { name: '音乐', href: '/music' },
