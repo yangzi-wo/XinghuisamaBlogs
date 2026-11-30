@@ -11,6 +11,7 @@ from __future__ import annotations
 import concurrent.futures
 import datetime as dt
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -268,6 +269,17 @@ def fetch_daily_pixiv(cfg: dict | None = None) -> dict:
 
 
 def main() -> int:
+    force = "--force" in sys.argv[1:] or os.environ.get("GITHUB_EVENT_NAME", "") != "schedule"
+    today_dot = beijing_today_dot()
+    if not force and YZ_OUT.is_file():
+        try:
+            existing = json.loads(YZ_OUT.read_text(encoding="utf-8"))
+            if existing.get("updatedAt") == today_dot and existing.get("items"):
+                print(f"今日 ({today_dot}) Pixiv 美图已自动更新，跳过重复定时调度。")
+                return 0
+        except Exception:
+            pass
+
     try:
         doc = fetch_daily_pixiv()
     except Exception as exc:

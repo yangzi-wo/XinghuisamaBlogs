@@ -173,7 +173,7 @@ async def refresh_daily_pixiv():
         return {"success": False, "message": "未找到 scripts/generate_daily_pixiv.py"}
     try:
         res = subprocess.run(
-            [sys.executable, str(script)],
+            [sys.executable, str(script), "--force"],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,

@@ -36,9 +36,11 @@ export default function DailyPixivGallery() {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
 
-  // 若静态 JSON 已被本地管理器手动编排（curated），优先保留手动编排结果；否则尝试从云端 Pages Function 拉取当日最新榜单
+  // 若静态 JSON 在当日已被本地管理器手动编排（curated），当日优先保留手动编排结果；跨日或未手动编排时自动从云端拉取最新榜单
   useEffect(() => {
-    if ((fallbackData as { curated?: boolean })?.curated) return;
+    const todayDot = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, ".");
+    const meta = fallbackData as { curated?: boolean; updatedAt?: string };
+    if (meta?.curated && meta?.updatedAt === todayDot) return;
     let active = true;
     fetch("/api/pixiv-daily")
       .then((r) => (r.ok ? r.json() : null))
