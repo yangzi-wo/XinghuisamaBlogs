@@ -1,7 +1,8 @@
 {
   "updatedAt": "2026.12.01",
-  "rankingDate": "2026.11.29",
+  "rankingDate": "2026.11.30",
   "count": 30,
+  "curated": true,
   "historyIds": [
     "152563257",
     "152634304",
@@ -9,19 +10,14 @@
     "152594777",
     "152629484",
     "152592871",
-    "152642531",
     "152581717",
     "152575584",
     "152563370",
     "152583592",
     "152626103",
     "152605634",
-    "152589250",
-    "152597211",
     "152603014",
-    "152601592",
     "152591117",
-    "104833527",
     "109132237",
     "124847497",
     "136744688",
@@ -31,8 +27,19 @@
     "110113086",
     "104121480",
     "132526402",
-    "106128668",
     "135187807",
+    "152652242",
+    "152605615",
+    "152631937",
+    "152629009",
+    "64184579",
+    "79919948",
+    "152642531",
+    "152589250",
+    "152597211",
+    "152601592",
+    "104833527",
+    "106128668",
     "152565915",
     "145705195",
     "152562509",
@@ -192,32 +199,11 @@
       "width": 1800,
       "height": 2560,
       "date": "2026年11月28日 19:36",
-      "isSensitive": true
-    },
-    {
-      "id": "152642531",
-      "rank": 7,
-      "title": "あべこべミラーのび太まとめ",
-      "artist": "よりよし",
-      "artistId": "30302743",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/29/21/10/08/152642531_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/29/21/10/08/152642531_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152642531",
-      "tags": [
-        "ドラえもん",
-        "野比のび太",
-        "のび太",
-        "あべこべ",
-        "なにこれめっちゃ好み"
-      ],
-      "width": 1796,
-      "height": 1536,
-      "date": "2026年11月29日 21:10",
       "isSensitive": false
     },
     {
       "id": "152581717",
-      "rank": 8,
+      "rank": 7,
       "title": "黒い太陽の庭",
       "artist": "ねぎまぷりん",
       "artistId": "3685728",
@@ -238,7 +224,7 @@
     },
     {
       "id": "152575584",
-      "rank": 9,
+      "rank": 8,
       "title": "hsr",
       "artist": "Lix",
       "artistId": "25484095",
@@ -259,7 +245,7 @@
     },
     {
       "id": "152563370",
-      "rank": 10,
+      "rank": 9,
       "title": "🍓×🥛",
       "artist": "九十三ビス",
       "artistId": "16672939",
@@ -280,7 +266,7 @@
     },
     {
       "id": "152583592",
-      "rank": 11,
+      "rank": 10,
       "title": "ミラクル・サンタ マモニル",
       "artist": "FymriE",
       "artistId": "73117898",
@@ -297,11 +283,11 @@
       "width": 1200,
       "height": 2033,
       "date": "2026年11月28日 14:28",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152626103",
-      "rank": 12,
+      "rank": 11,
       "title": "Pearl 🤍",
       "artist": "ABP_ART",
       "artistId": "73211891",
@@ -318,11 +304,11 @@
       "width": 1500,
       "height": 2500,
       "date": "2026年11月29日 14:10",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152605634",
-      "rank": 13,
+      "rank": 12,
       "title": "ほしぼし",
       "artist": "碧風羽",
       "artistId": "635526",
@@ -341,50 +327,8 @@
       "isSensitive": false
     },
     {
-      "id": "152589250",
-      "rank": 14,
-      "title": "RPGの職業✖️ポケモン（プラスル＆マイナン・ロトム）",
-      "artist": "SukeP（すけぴー）",
-      "artistId": "36428089",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/28/20/13/10/152589250_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/28/20/13/10/152589250_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152589250",
-      "tags": [
-        "プラスル",
-        "マイナン",
-        "ロトム",
-        "ポケットモンスター",
-        "ポケモン"
-      ],
-      "width": 6443,
-      "height": 3431,
-      "date": "2026年11月28日 18:02",
-      "isSensitive": false
-    },
-    {
-      "id": "152597211",
-      "rank": 15,
-      "title": "見上げれば流星",
-      "artist": "まころん夏コミC48土お52日",
-      "artistId": "54390221",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/28/21/03/57/152597211_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/28/21/03/57/152597211_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152597211",
-      "tags": [
-        "オリジナル",
-        "風景",
-        "空",
-        "背景",
-        "女の子"
-      ],
-      "width": 1451,
-      "height": 2048,
-      "date": "2026年11月28日 21:03",
-      "isSensitive": false
-    },
-    {
       "id": "152603014",
-      "rank": 16,
+      "rank": 13,
       "title": "무제",
       "artist": "SP³:p",
       "artistId": "45862765",
@@ -402,29 +346,8 @@
       "isSensitive": false
     },
     {
-      "id": "152601592",
-      "rank": 17,
-      "title": "FGOらくがきまとめ",
-      "artist": "ロイスト　週1更新",
-      "artistId": "2319374",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/28/22/31/14/152601592_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/28/22/31/14/152601592_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152601592",
-      "tags": [
-        "Fate/GrandOrder",
-        "FGO",
-        "巌窟王",
-        "ジョン・ラックランド(Fate)",
-        "ヤン・ジシュカ(Fate)"
-      ],
-      "width": 900,
-      "height": 1050,
-      "date": "2026年11月28日 22:31",
-      "isSensitive": true
-    },
-    {
       "id": "152591117",
-      "rank": 18,
+      "rank": 14,
       "title": "宝宝香香软软的，让我戳戳！",
       "artist": "柠檬静静静静",
       "artistId": "66477791",
@@ -444,29 +367,8 @@
       "isSensitive": false
     },
     {
-      "id": "104833527",
-      "rank": 19,
-      "title": "イキ我慢",
-      "artist": "巻貝",
-      "artistId": "56685804",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2023/01/26/22/49/46/104833527_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2023/01/26/22/49/46/104833527_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/104833527",
-      "tags": [
-        "R-18",
-        "ロリ",
-        "萝莉",
-        "オリジナル",
-        "原创"
-      ],
-      "width": 1201,
-      "height": 1256,
-      "date": "2026.12.01",
-      "isSensitive": true
-    },
-    {
       "id": "109132237",
-      "rank": 20,
+      "rank": 15,
       "title": "触手play付费委托",
       "artist": "麻酥油卷",
       "artistId": "53481090",
@@ -487,7 +389,7 @@
     },
     {
       "id": "124847497",
-      "rank": 21,
+      "rank": 16,
       "title": "チャイナぐだ子搾精",
       "artist": "MだSたろう",
       "artistId": "3316400",
@@ -508,7 +410,7 @@
     },
     {
       "id": "136744688",
-      "rank": 22,
+      "rank": 17,
       "title": "102725",
       "artist": "rororo",
       "artistId": "64101854",
@@ -529,7 +431,7 @@
     },
     {
       "id": "126722829",
-      "rank": 23,
+      "rank": 18,
       "title": "〖お仕事〗まくらぶ様 「夢咲あまね」ちゃん",
       "artist": "しおの",
       "artistId": "32918932",
@@ -550,7 +452,7 @@
     },
     {
       "id": "100878029",
-      "rank": 24,
+      "rank": 19,
       "title": "坊ちゃんをからかう黒髪メイドさん",
       "artist": "ひだか",
       "artistId": "2934674",
@@ -571,7 +473,7 @@
     },
     {
       "id": "136384672",
-      "rank": 25,
+      "rank": 20,
       "title": "无题",
       "artist": "nyalia",
       "artistId": "8786609",
@@ -592,7 +494,7 @@
     },
     {
       "id": "110113086",
-      "rank": 26,
+      "rank": 21,
       "title": "オナニーの日",
       "artist": "またぬき",
       "artistId": "52280646",
@@ -613,7 +515,7 @@
     },
     {
       "id": "104121480",
-      "rank": 27,
+      "rank": 22,
       "title": "FANBOX 01",
       "artist": "ドパミン70",
       "artistId": "3234868",
@@ -634,7 +536,7 @@
     },
     {
       "id": "132526402",
-      "rank": 28,
+      "rank": 23,
       "title": "星极生贺2025（里）",
       "artist": "绫纱岚",
       "artistId": "8893081",
@@ -654,29 +556,8 @@
       "isSensitive": true
     },
     {
-      "id": "106128668",
-      "rank": 29,
-      "title": "Yaei",
-      "artist": "Unfairr",
-      "artistId": "44922986",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2023/03/12/00/30/12/106128668_p1_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2023/03/12/00/30/12/106128668_p1_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/106128668",
-      "tags": [
-        "R-18",
-        "八重神子",
-        "Guuji Yae",
-        "雷電将軍",
-        "Raiden Shogun"
-      ],
-      "width": 687,
-      "height": 1100,
-      "date": "2026.12.01",
-      "isSensitive": true
-    },
-    {
       "id": "135187807",
-      "rank": 30,
+      "rank": 24,
       "title": "💔🩵💦",
       "artist": "WHYD",
       "artistId": "59572961",
@@ -692,6 +573,126 @@
       ],
       "width": 2675,
       "height": 3916,
+      "date": "2026.12.01",
+      "isSensitive": true
+    },
+    {
+      "id": "152652242",
+      "rank": 25,
+      "title": "フランドール",
+      "artist": "久蒼穹",
+      "artistId": "66038798",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/30/00/15/37/152652242_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/30/00/15/37/152652242_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152652242",
+      "tags": [
+        "東方",
+        "東方Project",
+        "フランドール・スカーレット",
+        "溢れ出るカリスマ",
+        "金髪赤眼"
+      ],
+      "width": 1447,
+      "height": 2047,
+      "date": "2026年11月30日 00:15",
+      "isSensitive": false
+    },
+    {
+      "id": "152605615",
+      "rank": 26,
+      "title": "ウエディングドレスフランちゃん",
+      "artist": "白山ゆーき",
+      "artistId": "5771665",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/29/00/00/40/152605615_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/29/00/00/40/152605615_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152605615",
+      "tags": [
+        "東方",
+        "東方Project",
+        "フランドール・スカーレット",
+        "東方ウエディング"
+      ],
+      "width": 724,
+      "height": 1024,
+      "date": "2026年11月29日 00:00",
+      "isSensitive": false
+    },
+    {
+      "id": "152631937",
+      "rank": 27,
+      "title": "ぱぁぁぁ♪🌈🤗✨️✨️✨️✨️",
+      "artist": "ゐ透",
+      "artistId": "40745221",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/29/17/21/09/152631937_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/29/17/21/09/152631937_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152631937",
+      "tags": [
+        "初音ミク",
+        "VOCALOID",
+        "🌈"
+      ],
+      "width": 3712,
+      "height": 5064,
+      "date": "2026年11月29日 17:21",
+      "isSensitive": false
+    },
+    {
+      "id": "152629009",
+      "rank": 28,
+      "title": "无题",
+      "artist": "半节",
+      "artistId": "6179964",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/29/15/52/53/152629009_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/29/15/52/53/152629009_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152629009",
+      "tags": [
+        "東方project",
+        "洩矢諏訪子"
+      ],
+      "width": 900,
+      "height": 1800,
+      "date": "2026年11月29日 15:52",
+      "isSensitive": false
+    },
+    {
+      "id": "64184579",
+      "rank": 29,
+      "title": "SECRET BEACH",
+      "artist": "魔太郎",
+      "artistId": "1864423",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2017/08/02/18/10/16/64184579_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2017/08/02/18/10/16/64184579_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/64184579",
+      "tags": [
+        "R-18",
+        "Fate/GrandOrder",
+        "命运－冠位指定",
+        "ジャンヌ・ダルク",
+        "贞德"
+      ],
+      "width": 600,
+      "height": 843,
+      "date": "2026.12.01",
+      "isSensitive": true
+    },
+    {
+      "id": "79919948",
+      "rank": 30,
+      "title": "bachelorette",
+      "artist": "そらす蛇",
+      "artistId": "6644147",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2020/03/06/00/16/39/79919948_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2020/03/06/00/16/39/79919948_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/79919948",
+      "tags": [
+        "R-18",
+        "グランブルーファンタジー",
+        "碧蓝幻想",
+        "グラブル",
+        "コルワ"
+      ],
+      "width": 1254,
+      "height": 1771,
       "date": "2026.12.01",
       "isSensitive": true
     }
