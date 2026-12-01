@@ -570,8 +570,8 @@ export default function CloudDrive() {
           </div>
         </div>
 
-        {/* 空间占用可视化进度条（防超 10 GB 免费额度） */}
-        {r2Configured && quota && (
+        {/* 空间占用可视化进度条（仅站长登录可见，防超 10 GB 免费额度） */}
+        {isAdmin && r2Configured && quota && (
           <div className="p-3 sm:p-3.5 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/60 dark:border-white/10 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
               <span className="text-slate-700 dark:text-slate-200 flex items-center gap-1.5">

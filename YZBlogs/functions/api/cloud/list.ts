@@ -51,8 +51,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   let cursor: string | undefined;
   let guard = 0;
 
-  // 并行统计全桶容量 + 拉取当前目录列表
-  const quotaPromise = calculateBucketQuota(env.CLOUD_BUCKET);
+  // 仅站长登录后统计全桶容量，访客端不返回任何空间占用信息（同时节省 R2 list 次数）
+  const quotaPromise = isAdmin ? calculateBucketQuota(env.CLOUD_BUCKET) : Promise.resolve(null);
 
   do {
     const listed = await env.CLOUD_BUCKET.list({
