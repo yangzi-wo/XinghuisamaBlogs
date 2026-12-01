@@ -155,14 +155,14 @@ export default function Comments({ targetPath }: { targetPath?: string } = {}) {
             ) : (
               <div className="mb-8 rounded-2xl bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-white/40 dark:border-white/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p className="text-sm text-slate-600 dark:text-slate-300">
-                  使用邮箱验证码（免翻墙）或 GitHub 登录后即可发表评论，并可每日签到升级徽章。
+                  使用邮箱验证码、Discord 或 GitHub 登录后即可发表评论，并可每日签到升级徽章。
                 </p>
                 <button
                   type="button"
                   onClick={() => openAuthModal()}
                   className="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-600 text-white shadow-md shadow-indigo-500/25 transition-all whitespace-nowrap"
                 >
-                  立即登录（邮箱 / GitHub）
+                  立即登录（邮箱 / Discord / GitHub）
                 </button>
               </div>
             )}

@@ -2,12 +2,14 @@ import { Env, calculateLevel, getLevelTitle, getNextLevelExp, getSessionUser, ge
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const oauthConfigured = Boolean(env.GITHUB_CLIENT_ID);
+  const discordConfigured = Boolean(env.DISCORD_CLIENT_ID && env.DISCORD_CLIENT_SECRET);
   const emailConfigured = Boolean(env.RESEND_API_KEY);
   const user = await getSessionUser(env, request);
   if (!user) {
     return jsonResponse({
       authenticated: false,
       oauth_configured: oauthConfigured,
+      discord_configured: discordConfigured,
       email_configured: emailConfigured,
       user: null,
     });
@@ -18,6 +20,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   return jsonResponse({
     authenticated: true,
     oauth_configured: oauthConfigured,
+    discord_configured: discordConfigured,
     email_configured: emailConfigured,
     user: {
       id: user.id,
