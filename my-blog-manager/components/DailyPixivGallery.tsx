@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, Minus, Plus, ShieldAlert, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, Minus, Plus, RefreshCw, ShieldAlert, Sparkles, X } from "lucide-react";
 import fallbackData from "../data/dailyPixiv.json";
 import pixivConfig from "../data/pixivConfig.json";
 
@@ -27,7 +27,8 @@ export default function DailyPixivGallery() {
   const [items, setItems] = useState<PixivIllustItem[]>(
     Array.isArray(fallbackData?.items) ? (fallbackData.items as PixivIllustItem[]) : []
   );
-  const [rankingDate] = useState<string>(fallbackData?.rankingDate || "今日精选");
+  const [rankingDate, setRankingDate] = useState<string>(fallbackData?.rankingDate || "今日精选");
+  const [syncing, setSyncing] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -36,6 +37,45 @@ export default function DailyPixivGallery() {
 
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
+
+  // 打开本地管理器首页时，实时读取磁盘最新 dailyPixiv.json（避免静态打包旧缓存）
+  useEffect(() => {
+    let active = true;
+    fetch("/api/pixiv-local", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data?.success && Array.isArray(data.gallery?.items) && data.gallery.items.length > 0) {
+          setItems(data.gallery.items);
+          if (data.gallery.rankingDate) setRankingDate(data.gallery.rankingDate);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleSyncRemote = async () => {
+    if (syncing) return;
+    setSyncing(true);
+    try {
+      const res = await fetch("/api/pixiv-local", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "sync-remote" }),
+      });
+      const data = await res.json();
+      if (data?.success && Array.isArray(data.gallery?.items) && data.gallery.items.length > 0) {
+        setItems(data.gallery.items);
+        if (data.gallery.rankingDate) setRankingDate(data.gallery.rankingDate);
+        setActiveIndex(0);
+      }
+    } catch {
+      // ignore
+    } finally {
+      setSyncing(false);
+    }
+  };
 
   const intervalMs = Math.max(3, Math.min(30, Number((pixivConfig as any)?.intervalSeconds || 6))) * 1000;
   useEffect(() => {
@@ -247,6 +287,16 @@ export default function DailyPixivGallery() {
                 onClick={(e) => e.stopPropagation()}
                 className="flex shrink-0 items-center gap-2 text-white/90"
               >
+                <button
+                  type="button"
+                  disabled={syncing}
+                  onClick={handleSyncRemote}
+                  title="从云端同步今日最新自动轮换的美图列表"
+                  className="inline-flex items-center gap-1 rounded-full border border-emerald-300/40 bg-emerald-500/20 px-3 py-1.5 text-[10px] font-bold tracking-wide text-emerald-100 backdrop-blur-sm transition hover:border-emerald-300/80 hover:bg-emerald-500/35 disabled:opacity-50"
+                >
+                  <RefreshCw size={12} className={syncing ? "animate-spin" : ""} />
+                  {syncing ? "同步中..." : "刷新今日美图"}
+                </button>
                 <button
                   type="button"
                   onClick={() => setLightboxItem(current)}

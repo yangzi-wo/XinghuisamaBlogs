@@ -6,6 +6,7 @@ import {
   ArrowUp,
   Ban,
   Check,
+  CloudDownload,
   ExternalLink,
   Eye,
   EyeOff,
@@ -70,6 +71,7 @@ export default function PixivSection({
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [syncingRemote, setSyncingRemote] = useState(false);
   const [addingPid, setAddingPid] = useState(false);
 
   const [pidInput, setPidInput] = useState("");
@@ -90,24 +92,71 @@ export default function PixivSection({
     return Number(data.api_port);
   };
 
-  useEffect(() => {
-    const loadState = async () => {
+  const loadState = async () => {
+    try {
+      let data: any = null;
       try {
+        const localRes = await fetch("/api/pixiv-local", { cache: "no-store" });
+        if (localRes.ok) data = await localRes.json();
+      } catch {
+        // fallback to python backend
+      }
+      if (!data || !data.success) {
         const port = await getApiPort();
         const res = await fetch(`http://127.0.0.1:${port}/api/pixiv/state`, { cache: "no-store" });
-        const data = await res.json();
-        if (data.success) {
-          if (data.config) setConfig(data.config);
-          if (data.gallery && Array.isArray(data.gallery.items)) setGallery(data.gallery);
-        }
-      } catch {
-        // use static fallback
-      } finally {
-        setLoading(false);
+        data = await res.json();
       }
-    };
+      if (data.success) {
+        if (data.config) setConfig(data.config);
+        if (data.gallery && Array.isArray(data.gallery.items)) setGallery(data.gallery);
+      }
+    } catch {
+      // use static fallback
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
     loadState();
   }, []);
+
+  const handleSyncFromRemote = async () => {
+    setSyncingRemote(true);
+    try {
+      showToast("☁️ 正在从云端同步今日最新自动轮换的美图列表...", "info");
+      let data: any = null;
+      try {
+        const localRes = await fetch("/api/pixiv-local", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "sync-remote" }),
+        });
+        if (localRes.ok) data = await localRes.json();
+      } catch {
+        // fallback to python backend
+      }
+      if (!data || !data.success) {
+        const port = await getApiPort();
+        const res = await fetch(`http://127.0.0.1:${port}/api/pixiv/sync-remote`, {
+          method: "POST",
+        });
+        data = await res.json();
+      }
+      if (data.success && data.gallery) {
+        setGallery(data.gallery);
+        setBrokenIds([]);
+        setKeptIds([]);
+        showToast(data.message || "✅ 已同步云端今日最新美图！", "success");
+      } else {
+        showToast(data.message || "拉取云端美图失败", "error");
+      }
+    } catch {
+      showToast("无法连接到本地后端同步云端数据", "error");
+    } finally {
+      setSyncingRemote(false);
+    }
+  };
 
   const persist = async (
     nextCfg: PixivConfig,
@@ -334,7 +383,17 @@ export default function PixivSection({
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              disabled={saving || refreshing}
+              disabled={saving || refreshing || syncingRemote}
+              onClick={handleSyncFromRemote}
+              title="从 GitHub 同步今日云端定时任务已自动轮换好的最新一期美图，避免覆盖线上列表"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-emerald-400/50 bg-emerald-500/15 px-4 py-2 text-xs font-black text-emerald-700 transition hover:bg-emerald-500/25 disabled:opacity-50 dark:text-emerald-300"
+            >
+              <CloudDownload size={14} className={syncingRemote ? "animate-bounce" : ""} />
+              {syncingRemote ? "同步云端中..." : "刷新/拉取云端今日美图"}
+            </button>
+            <button
+              type="button"
+              disabled={saving || refreshing || syncingRemote}
               onClick={handleRefreshFromPixiv}
               className="inline-flex items-center gap-1.5 rounded-2xl border border-indigo-400/50 bg-indigo-500/15 px-4 py-2 text-xs font-black text-indigo-600 transition hover:bg-indigo-500/25 disabled:opacity-50 dark:text-indigo-300"
             >

@@ -230,6 +230,49 @@ async def fetch_by_pid(request: Request):
         return {"success": False, "message": f"解析 PID 失败: {exc}"}
 
 
+@router.post("/sync-remote")
+async def sync_remote_pixiv():
+    """从 GitHub origin/main 拉取云端定时任务自动更新的最新 dailyPixiv.json 到本地管理器"""
+    try:
+        git_env = {**__import__("os").environ, "GIT_TERMINAL_PROMPT": "0"}
+        subprocess.run(
+            ["git", "fetch", "origin", "main"],
+            cwd=str(REPO_ROOT),
+            env=git_env,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=True,
+        )
+        pulled_gallery = None
+        for remote_path in ("my-blog-manager/data/dailyPixiv.json", "YZBlogs/data/dailyPixiv.json"):
+            res = subprocess.run(
+                ["git", "show", f"origin/main:{remote_path}"],
+                cwd=str(REPO_ROOT),
+                env=git_env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=15,
+            )
+            if res.returncode == 0 and res.stdout.strip():
+                data = json.loads(res.stdout)
+                if isinstance(data, dict) and isinstance(data.get("items"), list) and data["items"]:
+                    pulled_gallery = data
+                    break
+        if not pulled_gallery:
+            return {"success": False, "message": "云端仓库中未找到有效的 dailyPixiv.json 数据"}
+        _write_json(MGR_DATA_FILE, SITE_DATA_FILE, pulled_gallery)
+        return {
+            "success": True,
+            "gallery": pulled_gallery,
+            "message": f"☁️ 已从云端同步最新一期美图（更新日期 {pulled_gallery.get('updatedAt', '')} · 共 {pulled_gallery.get('count', len(pulled_gallery['items']))} 张）！",
+        }
+    except Exception as exc:
+        return {"success": False, "message": f"拉取云端最新美图失败: {exc}"}
+
+
 @router.post("/refresh")
 async def refresh_daily_pixiv(request: Request):
     """按当前保存的规则立即重新运行 scripts/generate_daily_pixiv.py 刷新当期列表（支持保留指定 keepIds）"""

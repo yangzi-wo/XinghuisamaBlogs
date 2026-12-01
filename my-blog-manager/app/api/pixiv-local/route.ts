@@ -45,10 +45,89 @@ function writeBoth(p1: string, p2: string, data: any) {
   }
 }
 
+export async function GET() {
+  try {
+    const { mgrCfg, siteCfg, mgrData, siteData } = getPaths();
+    const readFirst = (p1: string, p2: string, fallback: any) => {
+      for (const p of [p1, p2]) {
+        if (fs.existsSync(p)) {
+          try {
+            return JSON.parse(fs.readFileSync(p, "utf-8"));
+          } catch {}
+        }
+      }
+      return fallback;
+    };
+    const config = readFirst(mgrCfg, siteCfg, {
+      enabled: true,
+      totalLimit: 20,
+      r18Count: 4,
+      preferredTime: "00:00",
+      intervalSeconds: 6,
+      blockedArtists: [],
+      blockedTags: ["R-18G", "グロ"],
+      preferredTags: [],
+    });
+    const gallery = readFirst(mgrData, siteData, {
+      updatedAt: "",
+      rankingDate: "",
+      count: 0,
+      historyIds: [],
+      items: [],
+    });
+    return NextResponse.json({ success: true, config, gallery });
+  } catch (err: any) {
+    return NextResponse.json({ success: false, message: String(err?.message || err) });
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const action = String(body?.action || "fetch-pid");
+
+    if (action === "sync-remote") {
+      const { repoRoot, mgrCfg, siteCfg, mgrData, siteData } = getPaths();
+      const gitEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0" };
+      // 只从 GitHub origin/main 拉取云端定时任务更新的最新 dailyPixiv.json，避免干扰本地其他未提交改动
+      await execFileAsync("git", ["fetch", "origin", "main"], { cwd: repoRoot, env: gitEnv, timeout: 30000 });
+      let pulled = false;
+      for (const remotePath of ["my-blog-manager/data/dailyPixiv.json", "YZBlogs/data/dailyPixiv.json"]) {
+        try {
+          const { stdout } = await execFileAsync("git", ["show", `origin/main:${remotePath}`], {
+            cwd: repoRoot,
+            env: gitEnv,
+            maxBuffer: 10 * 1024 * 1024,
+            timeout: 15000,
+          });
+          const parsed = JSON.parse(stdout);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+            writeBoth(mgrData, siteData, parsed);
+            pulled = true;
+            break;
+          }
+        } catch {}
+      }
+      if (!pulled) {
+        return NextResponse.json({
+          success: false,
+          message: "云端仓库中未找到有效的 dailyPixiv.json 数据",
+        });
+      }
+      const gallery = JSON.parse(fs.readFileSync(mgrData, "utf-8"));
+      let config = null;
+      if (fs.existsSync(mgrCfg)) {
+        config = JSON.parse(fs.readFileSync(mgrCfg, "utf-8"));
+      } else if (fs.existsSync(siteCfg)) {
+        config = JSON.parse(fs.readFileSync(siteCfg, "utf-8"));
+      }
+      return NextResponse.json({
+        success: true,
+        config,
+        gallery,
+        message: `☁️ 已从云端同步最新一期美图（更新日期 ${gallery.updatedAt || "最新"} · 榜单 ${gallery.rankingDate || ""} · 共 ${gallery.count || gallery.items?.length || 0} 张）！`,
+      });
+    }
 
     if (action === "save") {
       const { mgrCfg, siteCfg, mgrData, siteData } = getPaths();
