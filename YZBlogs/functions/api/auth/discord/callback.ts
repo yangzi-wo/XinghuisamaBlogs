@@ -13,12 +13,9 @@ function buildDiscordAvatarUrl(u: DiscordUser): string {
     const ext = u.avatar.startsWith("a_") ? "gif" : "png";
     return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${ext}?size=128`;
   }
-  try {
-    const idx = Number((BigInt(u.id) >> 22n) % 6n);
-    return `https://cdn.discordapp.com/embed/avatars/${idx}.png`;
-  } catch {
-    return "https://cdn.discordapp.com/embed/avatars/0.png";
-  }
+  const lastDigits = Number(u.id.slice(-6)) || 0;
+  const idx = lastDigits % 6;
+  return `https://cdn.discordapp.com/embed/avatars/${idx}.png`;
 }
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
