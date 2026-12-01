@@ -6,6 +6,8 @@ import {
   ArrowLeft,
   Bomb,
   ExternalLink,
+  Factory,
+  Flame,
   Gamepad2,
   Grid,
   Image as ImageIcon,
@@ -21,7 +23,7 @@ import Game2048 from "../../components/arcade/Game2048";
 import SnakeGame from "../../components/arcade/SnakeGame";
 import SlidingPuzzleGame from "../../components/arcade/SlidingPuzzleGame";
 
-type GameId = "sts2" | "puzzle" | "2048" | "minesweeper" | "snake";
+type GameId = "sts2" | "shapez" | "darkroom" | "puzzle" | "2048" | "minesweeper" | "snake";
 
 interface GameMeta {
   id: GameId;
@@ -44,6 +46,24 @@ const GAMES: GameMeta[] = [
     icon: <Swords size={22} className="text-amber-500" />,
     externalUrl: "https://sts2.yangziqwq.org/",
     featured: true,
+  },
+  {
+    id: "shapez",
+    title: "异形工厂 · Shapez.io",
+    subtitle: "极简自动化流水线建造神作，支持中英双语切换与本地存档",
+    badge: "自动化建造 · 双语",
+    accent: "from-sky-500/25 to-indigo-500/20",
+    icon: <Factory size={22} className="text-sky-500" />,
+    externalUrl: "https://shapez.yangziqwq.org/",
+  },
+  {
+    id: "darkroom",
+    title: "小黑屋 · A Dark Room",
+    subtitle: "从生火建村到废土探险的经典文字 RPG，支持中英双语与本地存档",
+    badge: "文字 RPG · 双语",
+    accent: "from-orange-500/25 to-amber-500/20",
+    icon: <Flame size={22} className="text-orange-500" />,
+    externalUrl: "https://darkroom.yangziqwq.org/?lang=zh_cn",
   },
   {
     id: "puzzle",
