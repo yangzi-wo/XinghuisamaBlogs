@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   ArrowLeft,
   ChevronRight,
   Cloud,
@@ -40,6 +41,14 @@ interface CloudFile {
   contentType: string;
 }
 
+interface BucketQuota {
+  usedBytes: number;
+  limitBytes: number;
+  displayLimitBytes: number;
+  remainingBytes: number;
+  objectCount: number;
+}
+
 interface ListResponse {
   r2_configured?: boolean;
   scope: CloudScope;
@@ -47,20 +56,25 @@ interface ListResponse {
   is_admin: boolean;
   folders: CloudFolder[];
   files: CloudFile[];
+  quota?: BucketQuota | null;
   error?: string;
 }
 
+const SINGLE_UPLOAD_LIMIT = 50 * 1024 * 1024; // 50 MB 以上自动切分片上传
+const MAX_SINGLE_FILE_BYTES = 2_000_000_000; // 单文件最大 2 GB
+const DEFAULT_CHUNK_BYTES = 10 * 1024 * 1024; // 每片 10 MiB
+
 function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return "0 B";
-  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1000) return `${bytes} B`;
   const units = ["KB", "MB", "GB", "TB"];
-  let value = bytes / 1024;
+  let value = bytes / 1000;
   let unitIndex = 0;
-  while (value >= 1024 && unitIndex < units.length - 1) {
-    value /= 1024;
+  while (value >= 1000 && unitIndex < units.length - 1) {
+    value /= 1000;
     unitIndex++;
   }
-  return `${value >= 100 ? value.toFixed(0) : value.toFixed(1)} ${units[unitIndex]}`;
+  return `${value >= 100 ? value.toFixed(0) : value.toFixed(2)} ${units[unitIndex]}`;
 }
 
 function formatTime(iso: string): string {
@@ -94,11 +108,180 @@ function getFileIcon(name: string, contentType: string) {
   return <File size={18} className="text-slate-400 shrink-0" />;
 }
 
+/**
+ * 使用 XMLHttpRequest 执行单次表单上传，以便获得精确的实时上传进度百分比
+ */
+function uploadSingleWithProgress(
+  fd: FormData,
+  onProgress: (loaded: number, total: number) => void
+): Promise<{ ok: boolean; status: number; error?: string }> {
+  return new Promise((resolve) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/cloud/upload", true);
+    xhr.withCredentials = true;
+
+    xhr.upload.onprogress = (ev) => {
+      if (ev.lengthComputable) {
+        onProgress(ev.loaded, ev.total);
+      }
+    };
+
+    xhr.onload = () => {
+      try {
+        const data = JSON.parse(xhr.responseText || "{}") as { ok?: boolean; error?: string };
+        resolve({
+          ok: xhr.status >= 200 && xhr.status < 300 && Boolean(data.ok),
+          status: xhr.status,
+          error: data.error,
+        });
+      } catch {
+        resolve({
+          ok: xhr.status >= 200 && xhr.status < 300,
+          status: xhr.status,
+          error: `HTTP ${xhr.status}`,
+        });
+      }
+    };
+
+    xhr.onerror = () => {
+      resolve({ ok: false, status: 0, error: "网络连接中断" });
+    };
+
+    xhr.send(fd);
+  });
+}
+
+/**
+ * 大文件 R2 原生分片上传（每片 10 MiB），自动追踪总进度并在异常时清理服务端碎片
+ */
+async function uploadMultipartWithProgress(
+  file: File,
+  scope: CloudScope,
+  prefix: string,
+  onProgress: (percent: number, detail: string) => void
+): Promise<{ ok: boolean; error?: string }> {
+  const startRes = await fetch("/api/cloud/multipart?action=start", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      scope,
+      prefix,
+      filename: file.name,
+      size: file.size,
+      contentType: file.type || "application/octet-stream",
+    }),
+  });
+
+  const startData = (await startRes.json()) as {
+    ok?: boolean;
+    uploadId?: string;
+    key?: string;
+    chunkSize?: number;
+    error?: string;
+  };
+  if (!startRes.ok || !startData.ok || !startData.uploadId || !startData.key) {
+    return { ok: false, error: startData.error || `初始化分片失败 (HTTP ${startRes.status})` };
+  }
+
+  const { uploadId, key } = startData;
+  const chunkSize = startData.chunkSize || DEFAULT_CHUNK_BYTES;
+  const totalParts = Math.ceil(file.size / chunkSize);
+  const uploadedParts: Array<{ partNumber: number; etag: string }> = [];
+
+  try {
+    for (let partNumber = 1; partNumber <= totalParts; partNumber++) {
+      const start = (partNumber - 1) * chunkSize;
+      const end = Math.min(file.size, start + chunkSize);
+      const chunk = file.slice(start, end);
+
+      const baseLoaded = start;
+      onProgress(
+        Math.round((baseLoaded / file.size) * 100),
+        `分片上传 ${partNumber}/${totalParts}（${formatBytes(baseLoaded)} / ${formatBytes(file.size)}）`
+      );
+
+      const qs = new URLSearchParams({
+        action: "part",
+        scope,
+        key,
+        uploadId,
+        partNumber: String(partNumber),
+      });
+
+      const partResult = await new Promise<{ ok: boolean; etag?: string; error?: string }>((resolve) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", `/api/cloud/multipart?${qs.toString()}`, true);
+        xhr.withCredentials = true;
+        xhr.setRequestHeader("Content-Type", "application/octet-stream");
+
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable) {
+            const currentTotal = Math.min(file.size, baseLoaded + ev.loaded);
+            onProgress(
+              Math.round((currentTotal / file.size) * 100),
+              `分片上传 ${partNumber}/${totalParts}（${formatBytes(currentTotal)} / ${formatBytes(file.size)}）`
+            );
+          }
+        };
+
+        xhr.onload = () => {
+          try {
+            const data = JSON.parse(xhr.responseText || "{}") as { ok?: boolean; etag?: string; error?: string };
+            if (xhr.status >= 200 && xhr.status < 300 && data.ok && data.etag) {
+              resolve({ ok: true, etag: data.etag });
+            } else {
+              resolve({ ok: false, error: data.error || `分片 ${partNumber} 上传失败 (HTTP ${xhr.status})` });
+            }
+          } catch {
+            resolve({ ok: false, error: `分片 ${partNumber} 响应异常 (HTTP ${xhr.status})` });
+          }
+        };
+
+        xhr.onerror = () => resolve({ ok: false, error: `分片 ${partNumber} 网络中断` });
+        xhr.send(chunk);
+      });
+
+      if (!partResult.ok || !partResult.etag) {
+        throw new Error(partResult.error || `分片 ${partNumber} 上传失败`);
+      }
+
+      uploadedParts.push({ partNumber, etag: partResult.etag });
+    }
+
+    onProgress(99, "正在合并云端分片...");
+    const completeRes = await fetch("/api/cloud/multipart?action=complete", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ scope, key, uploadId, parts: uploadedParts }),
+    });
+    const completeData = (await completeRes.json()) as { ok?: boolean; error?: string };
+    if (!completeRes.ok || !completeData.ok) {
+      throw new Error(completeData.error || `合并分片失败 (HTTP ${completeRes.status})`);
+    }
+
+    onProgress(100, "上传完成");
+    return { ok: true };
+  } catch (err) {
+    // 异常自动清理未完成分片，避免占用 R2 免费存储额度
+    fetch("/api/cloud/multipart?action=abort", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ scope, key, uploadId }),
+    }).catch(() => {});
+
+    return { ok: false, error: err instanceof Error ? err.message : "分片上传失败" };
+  }
+}
+
 export default function CloudDrive() {
   const [scope, setScope] = useState<CloudScope>("public");
   const [prefix, setPrefix] = useState<string>("");
   const [folders, setFolders] = useState<CloudFolder[]>([]);
   const [files, setFiles] = useState<CloudFile[]>([]);
+  const [quota, setQuota] = useState<BucketQuota | null>(null);
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [r2Configured, setR2Configured] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(true);
@@ -110,6 +293,7 @@ export default function CloudDrive() {
   const [creatingFolder, setCreatingFolder] = useState<boolean>(false);
   const [uploading, setUploading] = useState<boolean>(false);
   const [uploadStatus, setUploadStatus] = useState<string>("");
+  const [uploadPercent, setUploadPercent] = useState<number>(0);
   const [deletingKey, setDeletingKey] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -133,6 +317,7 @@ export default function CloudDrive() {
             setR2Configured(false);
             setFolders([]);
             setFiles([]);
+            setQuota(null);
             setLoading(false);
             return;
           }
@@ -149,6 +334,7 @@ export default function CloudDrive() {
       setIsAdmin(Boolean(data.is_admin));
       setFolders(Array.isArray(data.folders) ? data.folders : []);
       setFiles(Array.isArray(data.files) ? data.files : []);
+      setQuota(data.quota || null);
     } catch {
       setErrorMsg("网络请求异常，暂时无法连接云盘服务");
       setFolders([]);
@@ -182,6 +368,17 @@ export default function CloudDrive() {
     const parentSegments = breadcrumbs.slice(0, -1);
     setPrefix(parentSegments.length > 0 ? `${parentSegments.join("/")}/` : "");
   };
+
+  const isQuotaFull = Boolean(quota && quota.usedBytes >= quota.limitBytes);
+  const usagePercent = quota
+    ? Math.min(100, (quota.usedBytes / quota.displayLimitBytes) * 100)
+    : 0;
+  const barColor =
+    isQuotaFull || usagePercent >= 92
+      ? "bg-rose-500"
+      : usagePercent >= 75
+      ? "bg-amber-500"
+      : "bg-gradient-to-r from-indigo-500 to-sky-500";
 
   const handleCreateFolder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -219,39 +416,65 @@ export default function CloudDrive() {
     const fileList = Array.from(selected);
     e.target.value = "";
 
-    setUploading(true);
     setErrorMsg("");
     setNoticeMsg("");
+
+    // 前端预校验：单文件上限 2 GB + 总空间不超 9.8 GB 安全阈值
+    const totalIncoming = fileList.reduce((sum, f) => sum + f.size, 0);
+    const oversized = fileList.find((f) => f.size > MAX_SINGLE_FILE_BYTES);
+    if (oversized) {
+      setErrorMsg(`「${oversized.name}」超过单文件 2 GB 上限，请拆分后再上传。`);
+      return;
+    }
+    if (quota && quota.usedBytes + totalIncoming > quota.limitBytes) {
+      setErrorMsg(
+        `空间不足：待上传共 ${formatBytes(totalIncoming)}，当前安全剩余 ${formatBytes(quota.remainingBytes)}（已启用 9.8 GB 防超额阈值），请先删除旧文件。`
+      );
+      return;
+    }
+
+    setUploading(true);
+    setUploadPercent(0);
 
     let successCount = 0;
     for (let i = 0; i < fileList.length; i++) {
       const file = fileList[i];
-      setUploadStatus(`正在上传 (${i + 1}/${fileList.length})：${file.name}`);
-      try {
+      const tag = `(${i + 1}/${fileList.length}) ${file.name}`;
+      setUploadPercent(0);
+      setUploadStatus(`准备上传 ${tag}`);
+
+      if (file.size > SINGLE_UPLOAD_LIMIT) {
+        const res = await uploadMultipartWithProgress(file, scope, prefix, (pct, detail) => {
+          setUploadPercent(pct);
+          setUploadStatus(`${tag} · ${detail}`);
+        });
+        if (!res.ok) {
+          setErrorMsg(`「${file.name}」上传失败：${res.error || "未知错误"}`);
+          break;
+        }
+        successCount++;
+      } else {
         const fd = new FormData();
         fd.append("scope", scope);
         fd.append("prefix", prefix);
         fd.append("file", file);
 
-        const res = await fetch("/api/cloud/upload", {
-          method: "POST",
-          credentials: "include",
-          body: fd,
+        const res = await uploadSingleWithProgress(fd, (loaded, total) => {
+          const pct = total > 0 ? Math.round((loaded / total) * 100) : 0;
+          setUploadPercent(pct);
+          setUploadStatus(`正在上传 ${tag}（${pct}%）`);
         });
-        const data = (await res.json()) as { ok?: boolean; error?: string };
-        if (!res.ok || !data.ok) {
-          setErrorMsg(`「${file.name}」上传失败：${data.error || `HTTP ${res.status}`}`);
+        if (!res.ok) {
+          setErrorMsg(`「${file.name}」上传失败：${res.error || `HTTP ${res.status}`}`);
           break;
         }
         successCount++;
-      } catch {
-        setErrorMsg(`「${file.name}」上传时发生网络错误`);
-        break;
       }
     }
 
     setUploading(false);
     setUploadStatus("");
+    setUploadPercent(0);
     if (successCount > 0) {
       setNoticeMsg(`成功上传 ${successCount} 个文件`);
       await loadDirectory(scope, prefix);
@@ -296,6 +519,7 @@ export default function CloudDrive() {
 
   return (
     <div className="space-y-5">
+      {/* 顶部空间切换 + 容量监控 + 工具栏 */}
       <div className="p-4 sm:p-5 rounded-3xl bg-slate-50/70 dark:bg-slate-900/40 border border-slate-200/60 dark:border-white/10 shadow-inner space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -311,12 +535,13 @@ export default function CloudDrive() {
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {isAdmin
-                  ? "已验证站长身份 · 支持多级文件夹、上传与私密目录管理"
+                  ? "已验证站长身份 · 支持大文件分片上传（单文件最高 2 GB）与私密目录"
                   : "公开目录支持自由浏览与下载 · 上传与私密目录仅站长登录可见"}
               </p>
             </div>
           </div>
 
+          {/* 公开 / 私密 切换胶囊 */}
           <div className="flex items-center gap-1.5 bg-white/70 dark:bg-slate-800/70 p-1 rounded-2xl border border-slate-200/60 dark:border-white/10 self-start sm:self-auto">
             <button
               type="button"
@@ -345,6 +570,39 @@ export default function CloudDrive() {
           </div>
         </div>
 
+        {/* 空间占用可视化进度条（防超 10 GB 免费额度） */}
+        {r2Configured && quota && (
+          <div className="p-3 sm:p-3.5 rounded-2xl bg-white/70 dark:bg-slate-800/50 border border-slate-200/60 dark:border-white/10 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span className="text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                <HardDrive size={14} className="text-indigo-500" />
+                空间占用：{formatBytes(quota.usedBytes)} / {formatBytes(quota.displayLimitBytes)}
+                <span className="text-[11px] font-semibold text-slate-400">
+                  （{usagePercent.toFixed(1)}%）
+                </span>
+              </span>
+              <span className={isQuotaFull ? "text-rose-600 dark:text-rose-400" : "text-slate-500 dark:text-slate-400"}>
+                {isQuotaFull
+                  ? "已达 9.8 GB 安全阈值 · 禁止继续上传"
+                  : `安全可用剩余 ${formatBytes(quota.remainingBytes)}（9.8 GB 硬熔断保护）`}
+              </span>
+            </div>
+            <div className="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-700/70 overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+                style={{ width: `${Math.max(usagePercent, quota.usedBytes > 0 ? 1.5 : 0)}%` }}
+              />
+            </div>
+            {isQuotaFull && (
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-rose-600 dark:text-rose-400 pt-0.5">
+                <AlertTriangle size={13} className="shrink-0" />
+                已触发免费额度保护阈值（9.8 GB / 10 GB），请先删除旧文件释放空间后再上传。
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* 面包屑导航 + 操作按钮栏 */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-slate-200/60 dark:border-white/10">
           <div className="flex items-center flex-wrap gap-1 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
             <button
@@ -420,12 +678,13 @@ export default function CloudDrive() {
 
                 <button
                   type="button"
-                  disabled={uploading}
+                  disabled={uploading || isQuotaFull}
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-600 text-white shadow-sm transition-colors disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-600 text-white shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  title={isQuotaFull ? "已超过 9.8 GB 安全阈值，禁止继续上传" : "支持最高 2 GB 单文件自动分片上传"}
                 >
                   <Upload size={14} />
-                  {uploading ? "上传中..." : "上传文件"}
+                  {isQuotaFull ? "空间已满" : uploading ? `上传中 ${uploadPercent}%` : "上传文件"}
                 </button>
                 <input
                   ref={fileInputRef}
@@ -439,6 +698,7 @@ export default function CloudDrive() {
           </div>
         </div>
 
+        {/* 新建文件夹表单 */}
         {showNewFolder && isAdmin && (
           <form onSubmit={handleCreateFolder} className="flex items-center gap-2 pt-2">
             <input
@@ -471,11 +731,22 @@ export default function CloudDrive() {
           </form>
         )}
 
-        {uploadStatus && (
-          <div className="text-xs font-bold text-indigo-600 dark:text-indigo-300 bg-indigo-500/10 px-3.5 py-2 rounded-xl animate-pulse">
-            {uploadStatus}
+        {/* 实时上传进度条 */}
+        {uploading && uploadStatus && (
+          <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 space-y-2">
+            <div className="flex items-center justify-between text-xs font-bold text-indigo-700 dark:text-indigo-300">
+              <span className="truncate pr-2">{uploadStatus}</span>
+              <span className="shrink-0">{uploadPercent}%</span>
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-indigo-200/70 dark:bg-slate-700 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-indigo-500 transition-all duration-200"
+                style={{ width: `${uploadPercent}%` }}
+              />
+            </div>
           </div>
         )}
+
         {noticeMsg && (
           <div className="text-xs font-bold text-emerald-600 dark:text-emerald-300 bg-emerald-500/10 px-3.5 py-2 rounded-xl">
             {noticeMsg}
@@ -488,6 +759,7 @@ export default function CloudDrive() {
         )}
       </div>
 
+      {/* 主体文件列表 */}
       {!r2Configured ? (
         <div className="py-12 px-6 text-center rounded-3xl bg-slate-50/50 dark:bg-slate-900/30 border border-dashed border-slate-300/70 dark:border-white/10">
           <Cloud size={36} className="mx-auto text-slate-400 mb-3" />

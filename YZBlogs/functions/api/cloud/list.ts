@@ -1,5 +1,12 @@
 import { Env, getSessionUser, jsonResponse } from "../../_shared/auth";
-import { FOLDER_MARKER, buildR2Key, buildR2Root, parseScope, sanitizePrefix } from "../../_shared/cloud";
+import {
+  FOLDER_MARKER,
+  buildR2Key,
+  buildR2Root,
+  calculateBucketQuota,
+  parseScope,
+  sanitizePrefix,
+} from "../../_shared/cloud";
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const url = new URL(request.url);
@@ -25,6 +32,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       is_admin: isAdmin,
       folders: [],
       files: [],
+      quota: null,
     });
   }
 
@@ -43,7 +51,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   let cursor: string | undefined;
   let guard = 0;
 
-  // 分页拉取当前目录下全部子文件夹与文件（最多遍历 10 页，防止超大目录超时）
+  // 并行统计全桶容量 + 拉取当前目录列表
+  const quotaPromise = calculateBucketQuota(env.CLOUD_BUCKET);
+
   do {
     const listed = await env.CLOUD_BUCKET.list({
       prefix: fullPrefix,
@@ -77,6 +87,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     guard++;
   } while (cursor && guard < 10);
 
+  const quota = await quotaPromise;
+
   const folders = Array.from(foldersSet)
     .sort((a, b) => a.localeCompare(b, "zh-CN"))
     .map((name) => ({
@@ -93,5 +105,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     is_admin: isAdmin,
     folders,
     files,
+    quota,
   });
 };

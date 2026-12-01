@@ -1,7 +1,8 @@
 import { Env, jsonResponse } from "../../_shared/auth";
 import {
-  MAX_UPLOAD_BYTES,
+  SINGLE_UPLOAD_LIMIT_BYTES,
   buildR2Key,
+  checkQuotaForUpload,
   parseScope,
   requireAdminWrite,
   sanitizeEntryName,
@@ -29,8 +30,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!(fileField instanceof File)) {
     return jsonResponse({ error: "请选择要上传的文件" }, 400);
   }
-  if (fileField.size > MAX_UPLOAD_BYTES) {
-    return jsonResponse({ error: "单个文件不能超过 100 MB" }, 413);
+  if (fileField.size > SINGLE_UPLOAD_LIMIT_BYTES) {
+    return jsonResponse({ error: "超过 50 MB 的文件请走分片上传通道" }, 413);
   }
 
   const safeName = sanitizeEntryName(fileField.name);
@@ -40,8 +41,14 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   const relativeKey = `${prefix}${safeName}`;
   const r2Key = buildR2Key(scope, relativeKey);
-  const contentType = fileField.type || "application/octet-stream";
 
+  // 硬性配额校验（9.8 GB 熔断保护）
+  const quotaCheck = await checkQuotaForUpload(env.CLOUD_BUCKET!, r2Key, fileField.size);
+  if (!quotaCheck.ok) {
+    return quotaCheck.response;
+  }
+
+  const contentType = fileField.type || "application/octet-stream";
   await env.CLOUD_BUCKET!.put(r2Key, fileField.stream(), {
     httpMetadata: { contentType },
   });

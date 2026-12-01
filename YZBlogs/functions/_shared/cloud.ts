@@ -3,7 +3,25 @@ import { Env, SessionUser, getSessionUser, isValidSameOrigin, jsonResponse } fro
 export type CloudScope = "public" | "private";
 
 export const FOLDER_MARKER = ".folder";
-export const MAX_UPLOAD_BYTES = 100 * 1024 * 1024; // 100 MB (Cloudflare Workers 单次请求上限)
+
+// Cloudflare R2 免费存储额度为十进制 10 GB（10 * 1000^3 字节）
+export const QUOTA_DISPLAY_BYTES = 10_000_000_000;
+// 硬性安全上传阈值：9.8 GB（预留 200 MB 缓冲，杜绝意外超额扣费）
+export const QUOTA_LIMIT_BYTES = 9_800_000_000;
+// 单次直传上限：50 MB；超过该体积前端自动切换 R2 分片上传
+export const SINGLE_UPLOAD_LIMIT_BYTES = 50 * 1024 * 1024;
+// 分片上传单文件最大支持：2 GB
+export const MAX_MULTIPART_FILE_BYTES = 2_000_000_000;
+// 分片大小：10 MiB（R2 要求非尾片 >= 5 MiB）
+export const MULTIPART_CHUNK_BYTES = 10 * 1024 * 1024;
+
+export interface BucketQuota {
+  usedBytes: number;
+  limitBytes: number;
+  displayLimitBytes: number;
+  remainingBytes: number;
+  objectCount: number;
+}
 
 export function parseScope(raw: string | null | undefined): CloudScope {
   return raw === "private" ? "private" : "public";
@@ -62,6 +80,65 @@ export function buildR2Root(scope: CloudScope): string {
 
 export function buildR2Key(scope: CloudScope, relativePath: string): string {
   return `${buildR2Root(scope)}${relativePath}`;
+}
+
+/**
+ * 统计整个 R2 存储桶的真实占用字节数，确保与 Cloudflare 10 GB 免费额度严格对齐
+ */
+export async function calculateBucketQuota(bucket: R2Bucket): Promise<BucketQuota> {
+  let usedBytes = 0;
+  let objectCount = 0;
+  let cursor: string | undefined;
+  let guard = 0;
+
+  do {
+    const listed = await bucket.list({ limit: 1000, cursor });
+    for (const obj of listed.objects || []) {
+      usedBytes += obj.size || 0;
+      objectCount++;
+    }
+    cursor = listed.truncated ? listed.cursor : undefined;
+    guard++;
+  } while (cursor && guard < 25);
+
+  return {
+    usedBytes,
+    limitBytes: QUOTA_LIMIT_BYTES,
+    displayLimitBytes: QUOTA_DISPLAY_BYTES,
+    remainingBytes: Math.max(0, QUOTA_LIMIT_BYTES - usedBytes),
+    objectCount,
+  };
+}
+
+/**
+ * 检查写入指定大小文件后是否会触发 9.8 GB 硬熔断阈值（覆盖同名文件时扣除旧文件体积）
+ */
+export async function checkQuotaForUpload(
+  bucket: R2Bucket,
+  r2Key: string,
+  incomingSize: number
+): Promise<{ ok: true; quota: BucketQuota } | { ok: false; response: Response }> {
+  const [quota, existing] = await Promise.all([
+    calculateBucketQuota(bucket),
+    bucket.head(r2Key),
+  ]);
+  const existingSize = existing?.size || 0;
+  const projectedBytes = quota.usedBytes - existingSize + incomingSize;
+
+  if (projectedBytes > QUOTA_LIMIT_BYTES) {
+    return {
+      ok: false,
+      response: jsonResponse(
+        {
+          error: "存储空间不足：上传后将超过 9.8 GB 安全阈值（免费额度 10 GB），请先清理旧文件后再试。",
+          quota,
+        },
+        507
+      ),
+    };
+  }
+
+  return { ok: true, quota };
 }
 
 /**
