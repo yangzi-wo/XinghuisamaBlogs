@@ -4,6 +4,7 @@ export interface Env {
   GITHUB_CLIENT_ID?: string;
   GITHUB_CLIENT_SECRET?: string;
   ADMIN_GITHUB_ID?: string;
+  RESEND_API_KEY?: string;
 }
 
 export interface SessionUser {

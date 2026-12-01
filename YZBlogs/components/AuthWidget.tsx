@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
+import { Mail, LogIn } from "lucide-react";
 
 export interface AuthUser {
   id: number;
@@ -34,16 +35,34 @@ export function getLevelTitle(level: number): string {
   return LEVEL_TABLE[Math.max(1, Math.min(10, level)) - 1]?.title || "敬啟";
 }
 
+export function openAuthModal() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("babel:open-auth-modal"));
+  }
+}
+
 export default function AuthWidget() {
   const pathname = usePathname() || "/";
   const [user, setUser] = useState<AuthUser | null>(null);
   const [oauthConfigured, setOauthConfigured] = useState(true);
+  const [emailConfigured, setEmailConfigured] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const [open, setOpen] = useState(false);
   const [showRules, setShowRules] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
   const [checkinMsg, setCheckinMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  // 邮箱验证码登录表单状态
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [nickname, setNickname] = useState("");
+  const [cooldown, setCooldown] = useState(0);
+  const [sendingCode, setSendingCode] = useState(false);
+  const [verifying, setVerifying] = useState(false);
+  const [authError, setAuthError] = useState("");
+  const [authInfo, setAuthInfo] = useState("");
 
   const loadSession = async () => {
     try {
@@ -54,6 +73,9 @@ export default function AuthWidget() {
       }
       const data = await res.json();
       setOauthConfigured(Boolean(data.oauth_configured));
+      if (typeof data.email_configured === "boolean") {
+        setEmailConfigured(data.email_configured);
+      }
       setUser(data.authenticated ? data.user : null);
     } catch {
       // Static local dev without Pages Functions
@@ -67,6 +89,24 @@ export default function AuthWidget() {
   }, [pathname]);
 
   useEffect(() => {
+    const onOpenModal = () => {
+      setAuthError("");
+      setAuthInfo("");
+      setShowLoginModal(true);
+    };
+    window.addEventListener("babel:open-auth-modal", onOpenModal);
+    return () => window.removeEventListener("babel:open-auth-modal", onOpenModal);
+  }, []);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setInterval(() => {
+      setCooldown((prev) => (prev > 1 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [cooldown]);
+
+  useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setOpen(false);
@@ -75,6 +115,80 @@ export default function AuthWidget() {
     document.addEventListener("mousedown", onDocClick);
     return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
+
+  const handleSendCode = async () => {
+    const trimmedEmail = email.trim().toLowerCase();
+    if (!trimmedEmail) {
+      setAuthError("请先输入你的邮箱地址");
+      return;
+    }
+    if (sendingCode || cooldown > 0) return;
+
+    setSendingCode(true);
+    setAuthError("");
+    setAuthInfo("");
+    try {
+      const res = await fetch("/api/auth/email/send", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmedEmail }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setAuthError(data.error || "发送验证码失败，请稍后重试");
+      } else {
+        setCooldown(Number(data.cooldown) || 60);
+        setAuthInfo(data.message || "验证码已发送，请查收邮箱（含垃圾箱）");
+      }
+    } catch {
+      setAuthError("网络异常，当前环境可能暂未连接云端登录接口");
+    } finally {
+      setSendingCode(false);
+    }
+  };
+
+  const handleEmailVerify = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedEmail = email.trim().toLowerCase();
+    const trimmedCode = code.trim();
+    if (!trimmedEmail) {
+      setAuthError("请输入邮箱地址");
+      return;
+    }
+    if (!/^\d{6}$/.test(trimmedCode)) {
+      setAuthError("请输入邮件中的 6 位数字验证码");
+      return;
+    }
+    if (verifying) return;
+
+    setVerifying(true);
+    setAuthError("");
+    setAuthInfo("");
+    try {
+      const res = await fetch("/api/auth/email/verify", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: trimmedEmail,
+          code: trimmedCode,
+          nickname: nickname.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setAuthError(data.error || "验证失败，请检查验证码");
+      } else {
+        setShowLoginModal(false);
+        window.location.reload();
+      }
+    } catch {
+      setAuthError("网络请求失败，请稍后重试");
+    } finally {
+      setVerifying(false);
+    }
+  };
 
   const handleCheckin = async () => {
     if (busy) return;
@@ -123,27 +237,161 @@ export default function AuthWidget() {
   }
 
   if (!user) {
-    const loginHref = `/api/auth/github/start?redirect=${encodeURIComponent(pathname)}`;
+    const githubLoginHref = `/api/auth/github/start?redirect=${encodeURIComponent(pathname)}`;
     return (
-      <a
-        href={oauthConfigured ? loginHref : "#"}
-        onClick={(e) => {
-          if (!oauthConfigured) {
-            e.preventDefault();
-            alert("GitHub 登录尚未配置 Client ID，请先在 Cloudflare Pages 添加环境变量。");
-          }
-        }}
-        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-500/90 hover:bg-indigo-600 text-white shadow-md shadow-indigo-500/20 transition-all"
-      >
-        <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-          <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.379.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z"
-          />
-        </svg>
-        登录
-      </a>
+      <>
+        <button
+          type="button"
+          onClick={() => {
+            setAuthError("");
+            setAuthInfo("");
+            setShowLoginModal(true);
+          }}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-500/90 hover:bg-indigo-600 text-white shadow-md shadow-indigo-500/20 transition-all"
+        >
+          <LogIn size={13} />
+          登录
+        </button>
+
+        {showLoginModal && typeof document !== "undefined" && createPortal(
+          <div
+            className="fixed inset-0 z-[220] flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-md"
+            onClick={() => setShowLoginModal(false)}
+          >
+            <div
+              className="w-full max-w-md rounded-3xl bg-white/90 dark:bg-slate-900/92 backdrop-blur-xl border border-white/50 dark:border-white/10 shadow-2xl p-6 text-slate-800 dark:text-slate-100 space-y-5"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* 顶部标题 */}
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-black tracking-tight text-slate-900 dark:text-white">
+                    登录星轨与巴别塔
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    登录后即可发表评论、每日签到领经验升级称号
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowLoginModal(false)}
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+                  aria-label="关闭登录弹窗"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* 方式一：邮箱免密验证码登录（国内直连免翻墙） */}
+              {emailConfigured && (
+                <form onSubmit={handleEmailVerify} className="space-y-3">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                    <Mail size={14} />
+                    <span>邮箱验证码免密登录（支持 QQ / 163 / Gmail）</span>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="输入邮箱地址（如 123456@qq.com）"
+                      maxLength={120}
+                      className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
+                    />
+                    <button
+                      type="button"
+                      disabled={sendingCode || cooldown > 0 || !email.trim()}
+                      onClick={handleSendCode}
+                      className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 disabled:opacity-50 whitespace-nowrap transition-colors"
+                    >
+                      {sendingCode
+                        ? "发送中..."
+                        : cooldown > 0
+                        ? `${cooldown}s 后重发`
+                        : "获取验证码"}
+                    </button>
+                  </div>
+
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={code}
+                    onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                    placeholder="输入邮件收到的 6 位数字验证码"
+                    maxLength={6}
+                    className="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm tracking-widest font-mono bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
+                  />
+
+                  <input
+                    type="text"
+                    value={nickname}
+                    onChange={(e) => setNickname(e.target.value)}
+                    placeholder="显示昵称（选填，首次登录不填默认取邮箱前缀）"
+                    maxLength={24}
+                    className="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-white/5 text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  />
+
+                  {authInfo && (
+                    <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-2 rounded-xl">
+                      {authInfo}
+                    </p>
+                  )}
+                  {authError && (
+                    <p className="text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-3 py-2 rounded-xl">
+                      {authError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={verifying || code.length !== 6 || !email.trim()}
+                    className="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-500 hover:bg-indigo-600 disabled:opacity-50 text-white shadow-md shadow-indigo-500/25 transition-all"
+                  >
+                    {verifying ? "正在验证登录..." : "邮箱验证登录 / 自动注册"}
+                  </button>
+                </form>
+              )}
+
+              {/* 分割线 */}
+              <div className="relative flex items-center py-1">
+                <div className="flex-grow border-t border-slate-200 dark:border-white/10" />
+                <span className="shrink-0 mx-3 text-[11px] font-semibold text-slate-400">
+                  或使用开发者账号
+                </span>
+                <div className="flex-grow border-t border-slate-200 dark:border-white/10" />
+              </div>
+
+              {/* 方式二：GitHub OAuth 登录 */}
+              <div className="space-y-2">
+                <a
+                  href={oauthConfigured ? githubLoginHref : "#"}
+                  onClick={(e) => {
+                    if (!oauthConfigured) {
+                      e.preventDefault();
+                      setAuthError("GitHub 登录尚未配置 Client ID。");
+                    }
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 shadow-sm transition-all"
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      fillRule="evenodd"
+                      clipRule="evenodd"
+                      d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.379.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z"
+                    />
+                  </svg>
+                  使用 GitHub 一键登录
+                </a>
+                <p className="text-[11px] text-center text-slate-400">
+                  站长本人管理云盘与后台请使用 GitHub 账号登录
+                </p>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+      </>
     );
   }
 
@@ -163,6 +411,9 @@ export default function AuthWidget() {
           <img
             src={user.avatar_url || "/avatar.jpg"}
             alt={user.username}
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = "/avatar.jpg";
+            }}
             className="w-6 h-6 rounded-full object-cover"
           />
           <span className="text-[11px] font-black text-indigo-600 dark:text-indigo-400">
@@ -189,6 +440,9 @@ export default function AuthWidget() {
               <img
                 src={user.avatar_url || "/avatar.jpg"}
                 alt={user.username}
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = "/avatar.jpg";
+                }}
                 className="w-10 h-10 rounded-full object-cover border border-indigo-400/50"
               />
               <div className="min-w-0">

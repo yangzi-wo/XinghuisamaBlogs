@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
-import { getLevelTitle, type AuthUser } from "./AuthWidget";
+import { getLevelTitle, openAuthModal, type AuthUser } from "./AuthWidget";
 
 interface CommentItem {
   id: number;
@@ -155,20 +155,15 @@ export default function Comments({ targetPath }: { targetPath?: string } = {}) {
             ) : (
               <div className="mb-8 rounded-2xl bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-white/40 dark:border-white/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p className="text-sm text-slate-600 dark:text-slate-300">
-                  使用 GitHub 登录后即可发表评论，并可每日签到升级徽章。
+                  使用邮箱验证码（免翻墙）或 GitHub 登录后即可发表评论，并可每日签到升级徽章。
                 </p>
-                <a
-                  href={oauthConfigured ? `/api/auth/github/start?redirect=${encodeURIComponent(pagePath)}` : "#"}
-                  onClick={(e) => {
-                    if (!oauthConfigured) {
-                      e.preventDefault();
-                      alert("GitHub 登录尚未配置 Client ID，请先在 Cloudflare Pages 添加环境变量。");
-                    }
-                  }}
+                <button
+                  type="button"
+                  onClick={() => openAuthModal()}
                   className="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-600 text-white shadow-md shadow-indigo-500/25 transition-all whitespace-nowrap"
                 >
-                  使用 GitHub 登录
-                </a>
+                  立即登录（邮箱 / GitHub）
+                </button>
               </div>
             )}
 
@@ -188,6 +183,9 @@ export default function Comments({ targetPath }: { targetPath?: string } = {}) {
                     <div className="flex items-start gap-3">
                       <img
                         src={item.avatar_url || "/avatar.jpg"}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = "/avatar.jpg";
+                        }}
                         alt={item.username}
                         className="w-9 h-9 rounded-full object-cover border border-white/50 flex-shrink-0"
                       />
