@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   Bomb,
   ExternalLink,
-  Factory,
   Flame,
   Gamepad2,
   Grid,
@@ -16,6 +15,7 @@ import {
   Sparkles,
   Swords,
   X,
+  Zap,
 } from "lucide-react";
 import BackButton from "../../components/BackButton";
 import MinesweeperGame from "../../components/arcade/MinesweeperGame";
@@ -23,7 +23,7 @@ import Game2048 from "../../components/arcade/Game2048";
 import SnakeGame from "../../components/arcade/SnakeGame";
 import SlidingPuzzleGame from "../../components/arcade/SlidingPuzzleGame";
 
-type GameId = "sts2" | "shapez" | "darkroom" | "puzzle" | "2048" | "minesweeper" | "snake";
+type GameId = "sts2" | "pokerogue" | "darkroom" | "puzzle" | "2048" | "minesweeper" | "snake";
 
 interface GameMeta {
   id: GameId;
@@ -48,13 +48,13 @@ const GAMES: GameMeta[] = [
     featured: true,
   },
   {
-    id: "shapez",
-    title: "异形工厂 · Shapez.io",
-    subtitle: "极简自动化流水线建造神作，支持中英双语切换与本地存档",
-    badge: "自动化建造 · 双语",
-    accent: "from-sky-500/25 to-indigo-500/20",
-    icon: <Factory size={22} className="text-sky-500" />,
-    externalUrl: "https://shapez.yangziqwq.org/",
+    id: "pokerogue",
+    title: "宝可梦肉鸽 · PokéRogue",
+    subtitle: "全世代宝可梦肉鸽爬塔完整版，支持中英双语切换与浏览器本地存档",
+    badge: "肉鸽爬塔 · 双语",
+    accent: "from-yellow-500/25 via-amber-500/20 to-sky-500/25",
+    icon: <Zap size={22} className="text-amber-500" />,
+    externalUrl: "https://pokerogue.yangziqwq.org/",
   },
   {
     id: "darkroom",
