@@ -278,14 +278,18 @@ export default function ArcadeBoard() {
 
               {/* 游戏舞台 */}
               {currentMeta.externalUrl ? (
-                <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/20 bg-slate-950 shadow-inner">
+                <div
+                  className={`relative aspect-video w-full overflow-hidden rounded-2xl border border-white/20 shadow-inner ${
+                    activeGame === "darkroom" ? "bg-white" : "bg-slate-950"
+                  }`}
+                >
                   <iframe
                     ref={iframeRef}
                     src={currentMeta.externalUrl}
                     title={currentMeta.title}
                     allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
                     allowFullScreen
-                    className="h-full w-full border-0"
+                    className={`h-full w-full border-0 ${activeGame === "darkroom" ? "bg-white" : ""}`}
                   />
                 </div>
               ) : (
