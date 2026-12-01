@@ -1,5 +1,6 @@
 export interface Env {
   DB: D1Database;
+  CLOUD_BUCKET?: R2Bucket;
   GITHUB_CLIENT_ID?: string;
   GITHUB_CLIENT_SECRET?: string;
   ADMIN_GITHUB_ID?: string;
