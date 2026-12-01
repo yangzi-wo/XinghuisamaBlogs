@@ -295,7 +295,7 @@ export default function AuthWidget() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="输入邮箱地址（如 123456@qq.com）"
+                      placeholder="输入邮箱地址（如123456@gmail.com）"
                       maxLength={120}
                       className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                     />

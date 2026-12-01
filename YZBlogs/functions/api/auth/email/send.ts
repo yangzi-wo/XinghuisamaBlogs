@@ -138,7 +138,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       ) {
         return jsonResponse(
           {
-            error: "今日全站免费邮件验证码额度（100 封）已用完，不会产生额外扣费；请明日再试或使用下方 GitHub 登录。",
+            error: "今日全站免费邮件验证码额度已用完，请明日再试或使用下方 GitHub 登录。",
           },
           429
         );
