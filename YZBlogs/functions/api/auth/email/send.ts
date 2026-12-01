@@ -3,7 +3,7 @@ import { Env, isValidSameOrigin, jsonResponse, sha256Base64Url } from "../../../
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const COOLDOWN_SECONDS = 60;
 const EXPIRES_SECONDS = 600; // 10 分钟有效
-const MAX_IP_SENDS_PER_10MIN = 6;
+const MAX_IP_SENDS_PER_10MIN = 3; // 同 IP 10 分钟严格最多 3 次，保护每日 100 封免费额度
 
 function generateSixDigitCode(): string {
   const arr = new Uint32Array(1);
@@ -39,8 +39,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
   const ipHash = await sha256Base64Url(`ip:${clientIp}`);
 
-  // 清理已过期验证码
-  await env.DB.prepare("DELETE FROM email_login_codes WHERE expires_at <= ?").bind(now).run();
+  // 清理过期验证码与超过 10 分钟的 IP 发送流水
+  await Promise.all([
+    env.DB.prepare("DELETE FROM email_login_codes WHERE expires_at <= ?").bind(now).run(),
+    env.DB.prepare("DELETE FROM email_send_logs WHERE sent_at <= ?").bind(now - 600).run(),
+  ]);
 
   // 检查单邮箱 60 秒冷却
   const existing = await env.DB.prepare(
@@ -54,15 +57,15 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return jsonResponse({ error: `发送太频繁啦，请等待 ${waitSec} 秒后再试` }, 429);
   }
 
-  // 检查同 IP 10 分钟内发送次数，防恶意消耗免费额度
+  // 检查同 IP 10 分钟内累计真实发送次数（即使中途登录成功也不会重置计数）
   const ipCountRow = await env.DB.prepare(
-    "SELECT COUNT(*) as cnt FROM email_login_codes WHERE ip_hash = ? AND sent_at > ?"
+    "SELECT COUNT(*) as cnt FROM email_send_logs WHERE ip_hash = ? AND sent_at > ?"
   )
     .bind(ipHash, now - 600)
     .first<{ cnt: number }>();
 
   if ((ipCountRow?.cnt || 0) >= MAX_IP_SENDS_PER_10MIN) {
-    return jsonResponse({ error: "当前网络请求验证码过于频繁，请 10 分钟后再试" }, 429);
+    return jsonResponse({ error: "10 分钟内最多获取 3 次验证码，请稍后再试" }, 429);
   }
 
   const code = generateSixDigitCode();
@@ -117,14 +120,29 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
     if (!resendRes.ok) {
       let errDetail = "";
+      let errName = "";
       try {
-        const errJson = (await resendRes.json()) as { message?: string };
+        const errJson = (await resendRes.json()) as { message?: string; name?: string };
         errDetail = errJson?.message || "";
+        errName = errJson?.name || "";
       } catch {
         // ignore
       }
-      // 发送失败则回滚冷却记录，方便用户修正后重试
       await env.DB.prepare("DELETE FROM email_login_codes WHERE email = ?").bind(email).run();
+
+      // 命中 Resend 每日 100 封或每月 3000 封免费额度上限时的友好提示
+      if (
+        resendRes.status === 429 ||
+        errName.includes("quota") ||
+        errDetail.toLowerCase().includes("quota")
+      ) {
+        return jsonResponse(
+          {
+            error: "今日全站免费邮件验证码额度（100 封）已用完，不会产生额外扣费；请明日再试或使用下方 GitHub 登录。",
+          },
+          429
+        );
+      }
 
       if (errDetail.toLowerCase().includes("not verified")) {
         return jsonResponse(
@@ -134,6 +152,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       }
       return jsonResponse({ error: `验证码邮件发送失败：${errDetail || `HTTP ${resendRes.status}`}` }, 502);
     }
+
+    // 邮件确实成功发出后，写入不可销毁的 IP 发送流水用于严格计数
+    await env.DB.prepare("INSERT INTO email_send_logs (ip_hash, sent_at) VALUES (?, ?)")
+      .bind(ipHash, now)
+      .run();
   } catch {
     await env.DB.prepare("DELETE FROM email_login_codes WHERE email = ?").bind(email).run();
     return jsonResponse({ error: "连接邮件服务超时，请稍后再试" }, 502);
