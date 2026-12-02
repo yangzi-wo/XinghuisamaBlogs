@@ -35,7 +35,13 @@ export function getLevelTitle(level: number): string {
   return LEVEL_TABLE[Math.max(1, Math.min(10, level)) - 1]?.title || "敬啟";
 }
 
+let activeModalOpener: (() => void) | null = null;
+
 export function openAuthModal() {
+  if (activeModalOpener) {
+    activeModalOpener();
+    return;
+  }
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent("babel:open-auth-modal"));
   }
@@ -91,13 +97,21 @@ export default function AuthWidget() {
   }, [pathname]);
 
   useEffect(() => {
-    const onOpenModal = () => {
+    const opener = () => {
       setAuthError("");
       setAuthInfo("");
       setShowLoginModal(true);
     };
-    window.addEventListener("babel:open-auth-modal", onOpenModal);
-    return () => window.removeEventListener("babel:open-auth-modal", onOpenModal);
+    if (!activeModalOpener) {
+      activeModalOpener = opener;
+      window.addEventListener("babel:open-auth-modal", opener);
+    }
+    return () => {
+      if (activeModalOpener === opener) {
+        activeModalOpener = null;
+        window.removeEventListener("babel:open-auth-modal", opener);
+      }
+    };
   }, []);
 
   useEffect(() => {
