@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
-import { Mail, LogIn } from "lucide-react";
+import { Mail, LogIn, LogOut } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
 export interface AuthUser {
@@ -541,8 +541,9 @@ export default function AuthWidget() {
               type="button"
               disabled={busy}
               onClick={handleLogout}
-              className="w-full py-1.5 rounded-xl text-xs font-medium text-slate-500 hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
+              className="w-full py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border border-rose-500/25 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-colors"
             >
+              <LogOut size={13} />
               {t("退出登录", "Sign Out")}
             </button>
           </div>
