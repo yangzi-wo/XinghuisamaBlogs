@@ -2,10 +2,12 @@
 
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import BackButton from '../../components/BackButton'; // 注意层级路径
+import BackButton from '../../components/BackButton';
+import { useLanguage } from '../../components/LanguageProvider'; // 注意层级路径
 import { projectsData } from '../../data/projects';
 
 export default function ProjectsBoard() {
+  const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
 
   // 搜索过滤逻辑
@@ -33,7 +35,7 @@ export default function ProjectsBoard() {
             Projects Matrix
           </h1>
           <p className="text-slate-600 dark:text-slate-400 font-serif">
-            这个世界并不完美，所以才引人追寻
+            {t("这个世界并不完美，所以才引人追寻", "An imperfect world is what makes the quest worthwhile")}
           </p>
         </div>
       </div>
@@ -43,7 +45,7 @@ export default function ProjectsBoard() {
         <div className="relative w-full max-w-lg">
           <input
             type="text"
-            placeholder="搜索项目名称、描述或技术栈..."
+            placeholder={t("搜索项目名称、描述或技术栈...", "Search projects or tech stacks...")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 rounded-full px-6 py-3 pl-12 text-slate-800 dark:text-white shadow-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all placeholder-slate-500 font-serif"

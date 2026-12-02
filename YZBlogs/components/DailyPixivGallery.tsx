@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, Minus, Plus, ShieldAlert, Sparkles, X } from "lucide-react";
 import fallbackData from "../data/dailyPixiv.json";
 import pixivConfig from "../data/pixivConfig.json";
+import { useLanguage } from "./LanguageProvider";
 
 export interface PixivIllustItem {
   id: string;
@@ -24,6 +25,7 @@ export interface PixivIllustItem {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function DailyPixivGallery() {
+  const { t } = useLanguage();
   const [items, setItems] = useState<PixivIllustItem[]>(
     Array.isArray(fallbackData?.items) ? (fallbackData.items as PixivIllustItem[]) : []
   );
@@ -219,11 +221,11 @@ export default function DailyPixivGallery() {
               </span>
               <span className="font-mono tracking-wider">{rankingDate}</span>
               <span className="truncate text-white/55">
-                / 每日美图 · #{pad(current.rank)}
+                / {t("每日美图", "Daily Gallery")} · #{pad(current.rank)}
               </span>
               {current.isSensitive && (
                 <span className="rounded-full border border-rose-400/50 bg-rose-500/25 px-2 py-0.5 text-[9px] font-black tracking-wider text-rose-200 backdrop-blur-sm">
-                  R-18 / 防剧透
+                  {t("R-18 / 防剧透", "R-18 / Spoiler")}
                 </span>
               )}
             </div>
@@ -231,13 +233,13 @@ export default function DailyPixivGallery() {
             <div className="my-3 max-w-[88%] sm:max-w-[70%]">
               <span className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.24em] text-indigo-200/90">
                 <Sparkles size={11} />
-                Pixiv 日榜精选 ({(activeIndex % items.length) + 1}/{items.length})
+                {t("Pixiv 日榜精选", "Pixiv Daily Selection")} ({(activeIndex % items.length) + 1}/{items.length})
               </span>
               <h3 className="truncate text-2xl font-black leading-snug tracking-wide text-white drop-shadow-md sm:text-[28px]">
                 {current.title}
               </h3>
               <p className="mt-1.5 truncate text-[11px] tracking-wide text-white/80 sm:text-xs">
-                画师：{current.artist}
+                {t("画师：", "Artist: ")}{current.artist}
               </p>
 
               {/* 防剧透 / R-18 内容提醒横幅 */}
@@ -252,8 +254,8 @@ export default function DailyPixivGallery() {
                   <ShieldAlert size={13} className="text-rose-400" />
                   <span>
                     {isCurrentBlocked
-                      ? "防剧透 / R-18 内容提醒 · 点击解除模糊查看"
-                      : "已解除防剧透模糊 · 点击重新隐藏"}
+                      ? t("防剧透 / R-18 内容提醒 · 点击解除模糊查看", "R-18 / Sensitive Warning · Click to reveal")
+                      : t("已解除防剧透模糊 · 点击重新隐藏", "Revealed · Click to hide")}
                   </span>
                 </div>
               )}
@@ -311,10 +313,10 @@ export default function DailyPixivGallery() {
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-baseline gap-2.5">
                 <h4 className="text-sm font-bold tracking-wider text-slate-800 dark:text-white">
-                  今日 Pixiv 插画轮换 Top {items.length}
+                  {t(`今日 Pixiv 插画轮换 Top ${items.length}`, `Today's Pixiv Top ${items.length}`)}
                 </h4>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400">
-                  {rankingDate} · 含 R-18 / 敏感内容自动打上防剧透模糊提醒
+                  {rankingDate} · {t("含 R-18 / 敏感内容自动打上防剧透模糊提醒", "R-18 / sensitive works are blurred by default")}
                 </span>
               </div>
               <a
@@ -323,7 +325,7 @@ export default function DailyPixivGallery() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 hover:underline dark:text-indigo-300"
               >
-                当前作品 Pixiv 主页
+                {t("当前作品 Pixiv 主页", "View on Pixiv")}
                 <ArrowUpRight size={13} />
               </a>
             </div>
@@ -481,10 +483,10 @@ export default function DailyPixivGallery() {
                   <div className="max-w-xs rounded-3xl border border-white/30 bg-slate-900/80 p-6 text-center text-white shadow-2xl backdrop-blur-xl">
                     <ShieldAlert size={28} className="mx-auto mb-2.5 text-rose-400" />
                     <h4 className="text-sm font-black tracking-wide">
-                      防剧透 / R-18 内容提醒
+                      {t("防剧透 / R-18 内容提醒", "R-18 / Sensitive Content Warning")}
                     </h4>
                     <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                      该插画包含 R-18 或敏感标签，已自动启用毛玻璃防剧透遮罩。
+                      {t("该插画包含 R-18 或敏感标签，已自动启用毛玻璃防剧透遮罩。", "This illustration contains R-18 or sensitive tags and is automatically blurred.")}
                     </p>
                     <button
                       type="button"
@@ -492,7 +494,7 @@ export default function DailyPixivGallery() {
                       className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-rose-500 px-4 py-2 text-xs font-black text-white shadow-lg shadow-rose-500/30 transition hover:bg-rose-600"
                     >
                       <Eye size={14} />
-                      点击显示原图
+                      {t("点击显示原图", "Reveal Artwork")}
                     </button>
                   </div>
                 </div>

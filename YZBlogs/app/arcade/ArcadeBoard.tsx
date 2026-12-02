@@ -22,6 +22,7 @@ import MinesweeperGame from "../../components/arcade/MinesweeperGame";
 import Game2048 from "../../components/arcade/Game2048";
 import SnakeGame from "../../components/arcade/SnakeGame";
 import SlidingPuzzleGame from "../../components/arcade/SlidingPuzzleGame";
+import { useLanguage } from "../../components/LanguageProvider";
 
 type GameId = "sts2" | "pokerogue" | "darkroom" | "puzzle" | "2048" | "minesweeper" | "snake";
 
@@ -101,6 +102,7 @@ const GAMES: GameMeta[] = [
 
 export default function ArcadeBoard() {
   const [activeGame, setActiveGame] = useState<GameId | null>(null);
+  const { t } = useLanguage();
   const currentMeta = GAMES.find((g) => g.id === activeGame) || null;
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
@@ -134,10 +136,10 @@ export default function ArcadeBoard() {
             STAR RAIL ARCADE MATRIX
           </div>
           <h1 className="mb-3 text-4xl font-black uppercase tracking-widest text-slate-900 drop-shadow-sm dark:text-white">
-            星轨游戏厅
+            {t("星轨游戏厅", "Star Rail Arcade")}
           </h1>
           <p className="font-serif text-slate-600 dark:text-slate-400">
-            看累了技术文章？来一把小游戏放松一下。
+            {t("看累了技术文章？来一把小游戏放松一下。", "Tired of reading? Take a break with a mini game.")}
           </p>
         </div>
       </div>

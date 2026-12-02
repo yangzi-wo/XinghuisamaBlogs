@@ -5,8 +5,10 @@ import TimelineNode from './TimelineNode';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Sparkles, LayoutGrid, ListTree, Calendar, Hash, ArrowUp } from 'lucide-react';
 import Link from 'next/link';
+import { useLanguage } from './LanguageProvider';
 
 export default function TimelineClient({ posts: initialPosts, tags }: { posts: any[], tags: { name: string, count: number }[] }) {
+  const { t } = useLanguage();
   const [posts, setPosts] = useState(initialPosts);
   const [selectedTag, setSelectedTag] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState("");
@@ -79,9 +81,9 @@ export default function TimelineClient({ posts: initialPosts, tags }: { posts: a
     <div className="w-full max-w-5xl mx-auto mt-28 px-4 sm:px-10 relative z-10">
 
       <div className="text-center mb-12 relative z-20">
-        <h1 className="text-5xl font-black text-slate-900 dark:text-white tracking-tighter mb-4">归档与探索</h1>
+        <h1 className="text-5xl font-black text-slate-900 dark:text-white tracking-tighter mb-4">{t("归档与探索", "Archive & Exploration")}</h1>
         <p className="text-slate-500 dark:text-slate-400 font-medium flex items-center justify-center gap-2 italic">
-          <Sparkles size={16} className="text-indigo-500" /> 总计 {posts.length} 篇研究记录
+          <Sparkles size={16} className="text-indigo-500" /> {t(`总计 ${posts.length} 篇研究记录`, `${posts.length} archived posts in total`)}
         </p>
       </div>
 
@@ -90,7 +92,7 @@ export default function TimelineClient({ posts: initialPosts, tags }: { posts: a
         <div className="relative w-full max-w-lg group" ref={searchContainerRef}>
           <input
             type="text"
-            placeholder="搜寻被封存的知识..."
+            placeholder={t("搜寻被封存的知识...", "Search archived posts...")}
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);

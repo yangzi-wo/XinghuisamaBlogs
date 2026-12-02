@@ -3,6 +3,7 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { siteConfig } from '../../siteConfig';
+import { useLanguage } from '../../components/LanguageProvider';
 
 type Chatter = {
   slug: string;
@@ -15,6 +16,7 @@ type Chatter = {
 };
 
 export default function ChatterBoard({ chatters }: { chatters: Chatter[] }) {
+  const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTag, setActiveTag] = useState("全部");
 
@@ -43,10 +45,10 @@ export default function ChatterBoard({ chatters }: { chatters: Chatter[] }) {
       <div className="mb-8 md:mb-14 text-center">
         {/* 🌟 核心修改：标题字号响应式 */}
         <h1 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-2 md:mb-4 tracking-tighter">
-          {siteConfig.chatterTitle || "源石研究笔记"}
+          {t(siteConfig.chatterTitle || "云端杂谈", "Cloud Chatter")}
         </h1>
         <p className="text-xs md:text-base text-slate-500 dark:text-slate-400 font-medium italic opacity-80">
-          “ {siteConfig.chatterDescription || "日常碎片与灵感记录"} ”
+          “ {t(siteConfig.chatterDescription || "日常碎片与灵感记录", "Random thoughts and inspiration fragments")} ”
         </p>
       </div>
 
@@ -55,7 +57,7 @@ export default function ChatterBoard({ chatters }: { chatters: Chatter[] }) {
           {/* 🌟 核心修改：搜索框在手机端更扁凑 */}
           <input
             type="text"
-            placeholder="搜寻被遗忘的思绪..."
+            placeholder={t("搜寻被遗忘的思绪...", "Search chatter notes...")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-white/40 dark:bg-slate-800/40 backdrop-blur-xl border border-white/40 dark:border-white/5 rounded-xl md:rounded-2xl px-4 md:px-6 py-3 md:py-4 pl-10 md:pl-14 text-sm md:text-base text-slate-800 dark:text-white shadow-lg md:shadow-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all placeholder-slate-400 font-medium"

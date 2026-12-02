@@ -3,9 +3,11 @@
 import { useState, useMemo, useEffect } from 'react';
 import Navbar from '../../components/Navbar';
 import PageTransition from '../../components/PageTransition';
+import { useLanguage } from '../../components/LanguageProvider';
 import { albums, Album } from '../../data/albums';
 
 export default function PhotoWallClient() {
+  const { t } = useLanguage();
   const [currentAlbum, setCurrentAlbum] = useState<Album | null>(null);
   const [selectedImage, setSelectedImage] = useState<{url: string, caption?: string} | null>(null);
 
@@ -50,8 +52,8 @@ export default function PhotoWallClient() {
             <div className="animate-fade-in-up">
               <div className="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
                 <div>
-                  <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-widest mb-2 transition-colors duration-700">光影画廊</h1>
-                  <p className="text-slate-600 dark:text-slate-400 font-medium tracking-wider transition-colors duration-700">然时间终成旧照，旧照褪为回忆，回忆散于风中</p>
+                  <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-widest mb-2 transition-colors duration-700">{t("光影画廊", "Photo Gallery")}</h1>
+                  <p className="text-slate-600 dark:text-slate-400 font-medium tracking-wider transition-colors duration-700">{t("然时间终成旧照，旧照褪为回忆，回忆散于风中", "Time turns into old photos, memories fade into the wind")}</p>
                 </div>
 
                 <div className="relative w-full md:w-80 group">
@@ -60,7 +62,7 @@ export default function PhotoWallClient() {
                   </svg>
                   <input
                     type="text"
-                    placeholder="搜索相册名或照片描述..."
+                    placeholder={t("搜索相册名或照片描述...", "Search albums or descriptions...")}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full h-12 pl-12 pr-4 bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-white/50 dark:border-white/10 rounded-full text-sm text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 shadow-sm transition-all duration-700"
