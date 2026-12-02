@@ -110,7 +110,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     `INSERT INTO users (github_id, username, avatar_url, is_admin, last_ip, last_ip_country, last_ip_region, last_ip_city, last_login_at)
      VALUES (?, ?, ?, 0, ?, ?, ?, ?, datetime('now'))
      ON CONFLICT(github_id) DO UPDATE SET
-       username = excluded.username,
+       username = CASE WHEN users.username IS NULL OR TRIM(users.username) = '' THEN excluded.username ELSE users.username END,
        avatar_url = excluded.avatar_url,
        last_ip = excluded.last_ip,
        last_ip_country = excluded.last_ip_country,

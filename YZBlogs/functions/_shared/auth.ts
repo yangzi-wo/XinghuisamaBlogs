@@ -160,16 +160,35 @@ export async function getSessionUser(env: Env, request: Request): Promise<Sessio
 }
 
 /**
+ * 常量时间字符串比较，防止 Token 校验产生时序侧信道
+ */
+function timingSafeEqualStr(a: string, b: string): boolean {
+  const enc = new TextEncoder();
+  const bufA = enc.encode(a);
+  const bufB = enc.encode(b);
+  const maxLen = Math.max(bufA.length, bufB.length);
+  let diff = bufA.length ^ bufB.length;
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (bufA[i] ?? 0) ^ (bufB[i] ?? 0);
+  }
+  return diff === 0;
+}
+
+/**
  * 站长后台鉴权：支持线上管理员 Cookie 或本地管理器携带的 ADMIN_API_TOKEN
  */
 export async function requireAdminOrToken(
   env: Env,
   request: Request
 ): Promise<{ actorUserId: number | null } | { error: Response }> {
+  if (!env.DB) {
+    return { error: jsonResponse({ error: "数据库未配置" }, 500) };
+  }
+
   const authHeader = request.headers.get("Authorization") || "";
   if (authHeader.startsWith("Bearer ") && env.ADMIN_API_TOKEN) {
     const provided = authHeader.slice(7).trim();
-    if (provided.length > 0 && provided === env.ADMIN_API_TOKEN) {
+    if (provided.length > 0 && timingSafeEqualStr(provided, env.ADMIN_API_TOKEN)) {
       const adminRow = await env.DB.prepare(
         "SELECT id FROM users WHERE is_admin = 1 ORDER BY id ASC LIMIT 1"
       ).first<{ id: number }>();

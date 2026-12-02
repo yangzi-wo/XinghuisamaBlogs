@@ -16,7 +16,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   const userId = Number(body.userId || 0);
-  const nextUsername = String(body.username || "").trim().slice(0, 32);
+  const nextUsername = String(body.username || "")
+    .replace(/[\r\n\t\0]/g, " ")
+    .trim()
+    .slice(0, 32);
   if (!Number.isInteger(userId) || userId <= 0) {
     return jsonResponse({ error: "无效的用户 ID" }, 400);
   }

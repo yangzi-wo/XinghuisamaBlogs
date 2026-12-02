@@ -1,8 +1,12 @@
-import { Env, getUtc8DateString, jsonResponse, sha256Base64Url, extractGeo } from "../../_shared/auth";
+import { Env, getUtc8DateString, isValidSameOrigin, jsonResponse, sha256Base64Url, extractGeo } from "../../_shared/auth";
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!env.DB) {
     return jsonResponse({ ok: false }, 200);
+  }
+
+  if (!isValidSameOrigin(request)) {
+    return jsonResponse({ ok: false, error: "Forbidden" }, 403);
   }
 
   let body: { path?: string } = {};
@@ -13,8 +17,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   const rawPath = String(body.path || "/").trim();
-  const cleanPath = rawPath.startsWith("/") ? rawPath.split("?")[0].split("#")[0].slice(0, 120) : "/";
-  const normalizedPath = cleanPath === "/" ? "/" : cleanPath.replace(/\/+$/, "");
+  const isSafePath =
+    rawPath.startsWith("/") &&
+    !rawPath.startsWith("//") &&
+    !rawPath.includes("\\") &&
+    !/[\r\n\t\0]/.test(rawPath);
+  const cleanPath = isSafePath ? rawPath.split("?")[0].split("#")[0].slice(0, 120) : "/";
+  const normalizedPath = (cleanPath === "/" ? "/" : cleanPath.replace(/\/+$/, "")) || "/";
 
   const today = getUtc8DateString();
   const geo = extractGeo(request);

@@ -88,13 +88,13 @@ def _forward_admin_request(
 
 
 @router.get("/overview")
-async def get_analytics_overview():
+def get_analytics_overview():
     """获取网站流量统计与已登录用户列表。"""
     return _forward_admin_request("GET", "/api/admin/overview")
 
 
 @router.post("/ban")
-async def toggle_user_ban(body: BanPayload):
+def toggle_user_ban(body: BanPayload):
     """封禁或解封指定用户，并立即清理其云端会话。"""
     return _forward_admin_request(
         "POST",
@@ -108,7 +108,7 @@ async def toggle_user_ban(body: BanPayload):
 
 
 @router.post("/notify")
-async def send_user_notice(body: NotifyPayload):
+def send_user_notice(body: NotifyPayload):
     """向指定用户或全体用户发送站长系统通知。"""
     msg = body.message.strip()
     if not msg:
@@ -125,7 +125,7 @@ async def send_user_notice(body: NotifyPayload):
 
 
 @router.post("/rename")
-async def rename_user(body: RenamePayload):
+def rename_user(body: RenamePayload):
     """修改指定用户的显示昵称。"""
     next_name = body.username.strip()
     if not next_name:
