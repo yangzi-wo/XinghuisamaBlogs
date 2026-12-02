@@ -47,7 +47,7 @@ export default function FriendsBoard() {
             云端引力
           </h1>
           <p className="text-xs md:text-base text-slate-600 dark:text-slate-400 font-serif">
-            那些散落在赛博宇宙各处的有趣灵魂与神经节点。
+            风在呼唤着我，带往不同灵魂的角落
           </p>
         </div>
       </div>

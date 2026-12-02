@@ -410,7 +410,7 @@ export default function AuthWidget() {
                   </p>
                 )}
                 <p className="text-[11px] text-center text-slate-400">
-                  站长本人管理云盘与后台请使用 GitHub 账号登录
+                  站长大人请登录喵~
                 </p>
               </div>
             </div>

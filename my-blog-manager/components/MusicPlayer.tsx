@@ -126,7 +126,7 @@ export default function MusicPage() {
         <div className="w-full max-w-7xl mx-auto mt-28 px-4 sm:px-10 relative z-10">
           <div className="animate-fade-in-up mb-10">
             <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-widest mb-2">云端乐律</h1>
-            <p className="text-slate-600 dark:text-slate-400 font-medium tracking-wider">在代码的缝隙中寻找灵魂的共鸣</p>
+            <p className="text-slate-600 dark:text-slate-400 font-medium tracking-wider">凭音为引，因乐相遇</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 w-full items-stretch h-[calc(100vh-250px)] min-h-[600px]">
