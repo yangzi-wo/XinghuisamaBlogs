@@ -1,6 +1,7 @@
 import {
   Env,
   SESSION_COOKIE_NAME,
+  extractGeo,
   isValidSameOrigin,
   jsonResponse,
   randomHex,
@@ -105,10 +106,19 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const defaultName = email.split("@")[0].slice(0, 20) || "星轨访客";
 
   const existingUser = await env.DB.prepare(
-    "SELECT id, username, avatar_url FROM users WHERE github_id = ?"
+    "SELECT id, username, avatar_url, is_banned, ban_reason FROM users WHERE github_id = ?"
   )
     .bind(providerKey)
-    .first<{ id: number; username: string; avatar_url: string }>();
+    .first<{ id: number; username: string; avatar_url: string; is_banned?: number; ban_reason?: string }>();
+
+  if (existingUser?.is_banned === 1) {
+    return jsonResponse(
+      { error: `该账号已被站长封禁${existingUser.ban_reason ? `（原因：${existingUser.ban_reason}）` : ""}` },
+      403
+    );
+  }
+
+  const geo = extractGeo(request);
 
   let userId: number;
   if (!existingUser) {
@@ -116,10 +126,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     const avatarUrl = buildDefaultAvatar(email, finalName);
     // 安全铁律：所有邮箱登录用户 is_admin 强制锁死为 0，绝不授予站长云盘/后台权限
     await env.DB.prepare(
-      `INSERT INTO users (github_id, username, avatar_url, is_admin)
-       VALUES (?, ?, ?, 0)`
+      `INSERT INTO users (github_id, username, avatar_url, is_admin, last_ip_country, last_ip_region, last_ip_city, last_login_at)
+       VALUES (?, ?, ?, 0, ?, ?, ?, datetime('now'))`
     )
-      .bind(providerKey, finalName, avatarUrl)
+      .bind(providerKey, finalName, avatarUrl, geo.country, geo.region, geo.city)
       .run();
 
     const created = await env.DB.prepare("SELECT id FROM users WHERE github_id = ?")
@@ -131,13 +141,14 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     userId = created.id;
   } else {
     userId = existingUser.id;
-    if (cleanNickname && cleanNickname !== existingUser.username) {
-      await env.DB.prepare(
-        "UPDATE users SET username = ?, updated_at = datetime('now') WHERE id = ?"
-      )
-        .bind(cleanNickname, userId)
-        .run();
-    }
+    const nextName = cleanNickname || existingUser.username;
+    await env.DB.prepare(
+      `UPDATE users
+       SET username = ?, last_ip_country = ?, last_ip_region = ?, last_ip_city = ?, last_login_at = datetime('now'), updated_at = datetime('now')
+       WHERE id = ?`
+    )
+      .bind(nextName, geo.country, geo.region, geo.city, userId)
+      .run();
   }
 
   const sessionId = randomHex(32);

@@ -7,6 +7,7 @@ export interface Env {
   DISCORD_CLIENT_SECRET?: string;
   ADMIN_GITHUB_ID?: string;
   RESEND_API_KEY?: string;
+  ADMIN_API_TOKEN?: string;
 }
 
 export interface SessionUser {
@@ -19,6 +20,7 @@ export interface SessionUser {
   checkin_streak: number;
   last_checkin_date: string | null;
   is_admin: number;
+  is_banned?: number;
 }
 
 export const SESSION_COOKIE_NAME = "babel_session";
@@ -124,13 +126,21 @@ export async function sha256Base64Url(input: string): Promise<string> {
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+export function extractGeo(request: Request): { country: string; region: string; city: string } {
+  const cf = (request as Request & { cf?: { country?: string; region?: string; city?: string } }).cf;
+  const country = String(cf?.country || request.headers.get("CF-IPCountry") || "").trim().slice(0, 16);
+  const region = String(cf?.region || "").trim().slice(0, 64);
+  const city = String(cf?.city || "").trim().slice(0, 64);
+  return { country, region, city };
+}
+
 export async function getSessionUser(env: Env, request: Request): Promise<SessionUser | null> {
   const cookies = parseCookies(request);
   const sessionId = cookies[SESSION_COOKIE_NAME];
   if (!sessionId || !env.DB) return null;
 
   const row = await env.DB.prepare(
-    `SELECT u.id, u.github_id, u.username, u.avatar_url, u.exp, u.level, u.checkin_streak, u.last_checkin_date, u.is_admin
+    `SELECT u.id, u.github_id, u.username, u.avatar_url, u.exp, u.level, u.checkin_streak, u.last_checkin_date, u.is_admin, u.is_banned
      FROM sessions s
      JOIN users u ON u.id = s.user_id
      WHERE s.id = ? AND s.expires_at > datetime('now')`
@@ -138,5 +148,39 @@ export async function getSessionUser(env: Env, request: Request): Promise<Sessio
     .bind(sessionId)
     .first<SessionUser>();
 
-  return row ?? null;
+  if (!row) return null;
+  if (row.is_banned === 1) {
+    await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sessionId).run();
+    return null;
+  }
+
+  return row;
+}
+
+/**
+ * 站长后台鉴权：支持线上管理员 Cookie 或本地管理器携带的 ADMIN_API_TOKEN
+ */
+export async function requireAdminOrToken(
+  env: Env,
+  request: Request
+): Promise<{ actorUserId: number | null } | { error: Response }> {
+  const authHeader = request.headers.get("Authorization") || "";
+  if (authHeader.startsWith("Bearer ") && env.ADMIN_API_TOKEN) {
+    const provided = authHeader.slice(7).trim();
+    if (provided.length > 0 && provided === env.ADMIN_API_TOKEN) {
+      const adminRow = await env.DB.prepare(
+        "SELECT id FROM users WHERE is_admin = 1 ORDER BY id ASC LIMIT 1"
+      ).first<{ id: number }>();
+      return { actorUserId: adminRow?.id ?? null };
+    }
+  }
+
+  if (!isValidSameOrigin(request)) {
+    return { error: jsonResponse({ error: "未授权的访问请求" }, 403) };
+  }
+  const user = await getSessionUser(env, request);
+  if (!user || user.is_admin !== 1) {
+    return { error: jsonResponse({ error: "仅站长本人可执行此操作" }, 403) };
+  }
+  return { actorUserId: user.id };
 }

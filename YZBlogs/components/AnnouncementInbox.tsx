@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Mail, CheckCheck, Pin, Sparkles, Heart, MessageCircle, Bell } from "lucide-react";
+import { Mail, CheckCheck, Pin, Sparkles, Heart, MessageCircle, Bell, Megaphone } from "lucide-react";
 import rawAnnouncements from "../data/announcements.json";
 import { useLanguage } from "./LanguageProvider";
 
@@ -17,7 +17,7 @@ export interface AnnouncementItem {
 
 interface InteractionNotice {
   id: number;
-  type: "like" | "reply";
+  type: "like" | "reply" | "system";
   comment_id: number;
   target_comment_id: number;
   page_path: string;
@@ -53,9 +53,10 @@ function formatPageLabel(pagePath: string): string {
 }
 
 function buildJumpUrl(notice: InteractionNotice): { href: string; momentId?: string } {
-  const anchor = `#comment-${notice.comment_id}`;
-  if (notice.page_path.startsWith("/moments/")) {
-    const segments = notice.page_path.split("/").filter(Boolean);
+  const anchor = notice.comment_id > 0 ? `#comment-${notice.comment_id}` : "";
+  const safePath = notice.page_path || "/";
+  if (safePath.startsWith("/moments/")) {
+    const segments = safePath.split("/").filter(Boolean);
     const momentId = segments[segments.length - 1] || "";
     if (momentId) {
       return {
@@ -65,7 +66,7 @@ function buildJumpUrl(notice: InteractionNotice): { href: string; momentId?: str
     }
     return { href: `/moments${anchor}` };
   }
-  return { href: `${notice.page_path}${anchor}` };
+  return { href: `${safePath}${anchor}` };
 }
 
 export default function AnnouncementInbox() {
@@ -214,8 +215,10 @@ export default function AnnouncementInbox() {
       if (momentId) {
         window.dispatchEvent(new CustomEvent("babel:open-moment", { detail: { momentId } }));
       }
-      window.location.hash = `comment-${notice.comment_id}`;
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
+      if (notice.comment_id > 0) {
+        window.location.hash = `comment-${notice.comment_id}`;
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      }
       return;
     }
 
@@ -342,16 +345,22 @@ export default function AnnouncementInbox() {
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 text-[11px]">
-                          {notice.type === "like" ? (
+                          {notice.type === "system" ? (
+                            <Megaphone size={11} className="text-amber-500 shrink-0" />
+                          ) : notice.type === "like" ? (
                             <Heart size={11} className="text-rose-500 fill-rose-500 shrink-0" />
                           ) : (
                             <MessageCircle size={11} className="text-indigo-500 shrink-0" />
                           )}
                           <span className="font-bold text-slate-800 dark:text-slate-100 truncate">
-                            {notice.actor_username}
+                            {notice.type === "system" ? t("站长通知", "System Notice") : notice.actor_username}
                           </span>
                           <span className="text-slate-500 dark:text-slate-400 shrink-0">
-                            {notice.type === "like" ? t("赞了你的评论", "liked your comment") : t("回复了你", "replied to you")}
+                            {notice.type === "system"
+                              ? t("向你发送了消息", "sent a message")
+                              : notice.type === "like"
+                              ? t("赞了你的评论", "liked your comment")
+                              : t("回复了你", "replied to you")}
                           </span>
                           {isUnread && (
                             <span className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />

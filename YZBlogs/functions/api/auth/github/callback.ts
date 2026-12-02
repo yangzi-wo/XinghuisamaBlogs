@@ -1,4 +1,4 @@
-import { Env, SESSION_COOKIE_NAME, jsonResponse, randomHex } from "../../../_shared/auth";
+import { Env, SESSION_COOKIE_NAME, extractGeo, jsonResponse, randomHex } from "../../../_shared/auth";
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
@@ -74,24 +74,33 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       ? 1
       : 0;
 
+  const geo = extractGeo(request);
+
   await env.DB.prepare(
-    `INSERT INTO users (github_id, username, avatar_url, is_admin)
-     VALUES (?, ?, ?, ?)
+    `INSERT INTO users (github_id, username, avatar_url, is_admin, last_ip_country, last_ip_region, last_ip_city, last_login_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'))
      ON CONFLICT(github_id) DO UPDATE SET
        username = excluded.username,
        avatar_url = excluded.avatar_url,
        is_admin = CASE WHEN excluded.is_admin = 1 THEN 1 ELSE users.is_admin END,
+       last_ip_country = excluded.last_ip_country,
+       last_ip_region = excluded.last_ip_region,
+       last_ip_city = excluded.last_ip_city,
+       last_login_at = datetime('now'),
        updated_at = datetime('now')`
   )
-    .bind(githubId, ghUser.login, ghUser.avatar_url || "", isOwner)
+    .bind(githubId, ghUser.login, ghUser.avatar_url || "", isOwner, geo.country, geo.region, geo.city)
     .run();
 
-  const userRow = await env.DB.prepare("SELECT id FROM users WHERE github_id = ?")
+  const userRow = await env.DB.prepare("SELECT id, is_banned, ban_reason FROM users WHERE github_id = ?")
     .bind(githubId)
-    .first<{ id: number }>();
+    .first<{ id: number; is_banned?: number; ban_reason?: string }>();
 
   if (!userRow) {
     return jsonResponse({ error: "创建用户记录失败" }, 500);
+  }
+  if (userRow.is_banned === 1) {
+    return jsonResponse({ error: `该账号已被站长封禁${userRow.ban_reason ? `（原因：${userRow.ban_reason}）` : ""}` }, 403);
   }
 
   const sessionId = randomHex(32);

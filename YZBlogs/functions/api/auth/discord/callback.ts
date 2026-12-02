@@ -1,4 +1,4 @@
-import { Env, SESSION_COOKIE_NAME, jsonResponse, randomHex } from "../../../_shared/auth";
+import { Env, SESSION_COOKIE_NAME, extractGeo, jsonResponse, randomHex } from "../../../_shared/auth";
 
 interface DiscordUser {
   id: string;
@@ -103,24 +103,33 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const displayName = (dcUser.global_name || dcUser.username || "Discord 访客").trim().slice(0, 32);
   const avatarUrl = buildDiscordAvatarUrl(dcUser);
 
+  const geo = extractGeo(request);
+
   // 安全铁律：所有 Discord 登录账号 is_admin 永远为 0，仅站长 GitHub 账号拥有管理权限
   await env.DB.prepare(
-    `INSERT INTO users (github_id, username, avatar_url, is_admin)
-     VALUES (?, ?, ?, 0)
+    `INSERT INTO users (github_id, username, avatar_url, is_admin, last_ip_country, last_ip_region, last_ip_city, last_login_at)
+     VALUES (?, ?, ?, 0, ?, ?, ?, datetime('now'))
      ON CONFLICT(github_id) DO UPDATE SET
        username = excluded.username,
        avatar_url = excluded.avatar_url,
+       last_ip_country = excluded.last_ip_country,
+       last_ip_region = excluded.last_ip_region,
+       last_ip_city = excluded.last_ip_city,
+       last_login_at = datetime('now'),
        updated_at = datetime('now')`
   )
-    .bind(providerKey, displayName, avatarUrl)
+    .bind(providerKey, displayName, avatarUrl, geo.country, geo.region, geo.city)
     .run();
 
-  const userRow = await env.DB.prepare("SELECT id FROM users WHERE github_id = ?")
+  const userRow = await env.DB.prepare("SELECT id, is_banned, ban_reason FROM users WHERE github_id = ?")
     .bind(providerKey)
-    .first<{ id: number }>();
+    .first<{ id: number; is_banned?: number; ban_reason?: string }>();
 
   if (!userRow) {
     return jsonResponse({ error: "创建 Discord 用户记录失败" }, 500);
+  }
+  if (userRow.is_banned === 1) {
+    return jsonResponse({ error: `该账号已被站长封禁${userRow.ban_reason ? `（原因：${userRow.ban_reason}）` : ""}` }, 403);
   }
 
   const sessionId = randomHex(32);
