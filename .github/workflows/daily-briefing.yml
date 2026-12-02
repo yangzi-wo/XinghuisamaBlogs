@@ -2,12 +2,28 @@ name: Daily Briefing Auto Update
 
 on:
   schedule:
-    # 每小时整点检查一次，是否执行由 briefingConfig.json 中的 schedule.preferredTime 决定
-    - cron: "0 * * * *"
+    # 避开 GitHub 全球整点 (:00/:30) 队列洪峰丢包：
+    # 16:07 UTC = 北京时间 00:07 主触发；16:37 UTC = 00:37 二次兜底；其余错峰分钟 (:17) 全天巡检补偿
+    - cron: "7 16 * * *"
+    - cron: "37 16 * * *"
+    - cron: "17 17,18,20,22,0,2,4,6,9,12,14 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/daily-briefing.yml"
+      - "scripts/generate_daily_briefing.py"
+      - "scripts/generate_daily_pixiv.py"
+      - "YZBlogs/data/briefingConfig.json"
+      - "YZBlogs/data/pixivConfig.json"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-briefing-auto-update
+  cancel-in-progress: false
 
 jobs:
   generate-briefing:
@@ -15,13 +31,16 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Generate daily briefing
+      - name: Generate daily briefing (isolated step)
+        continue-on-error: true
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -31,9 +50,15 @@ jobs:
           IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
         run: |
           python scripts/generate_daily_briefing.py
+
+      - name: Generate daily Pixiv gallery (isolated step)
+        continue-on-error: true
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: |
           python scripts/generate_daily_pixiv.py
 
-      - name: Commit and push updated briefing data
+      - name: Commit and push updated briefing & Pixiv data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -45,5 +70,6 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore(briefing): auto update daily briefing"
-          git push
+          git commit -m "chore(briefing): auto update daily briefing & pixiv"
+          git pull --rebase origin main
+          git push origin main

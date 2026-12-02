@@ -363,22 +363,25 @@ def fetch_daily_pixiv(cfg: dict | None = None, keep_ids: set[str] | None = None)
 
 
 def should_run_on_schedule(config: dict, now: dt.datetime) -> tuple[bool, str]:
-    force = "--force" in sys.argv[1:] or os.environ.get("GITHUB_EVENT_NAME", "") != "schedule"
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+    force = "--force" in sys.argv[1:] or event_name not in ("schedule", "push")
     if force:
         return True, "手动或强制模式，立即执行 Pixiv 每日美图抓取"
     if not config.get("enabled", True):
         return False, "每日美图轮换已关闭，跳过本次调度"
     preferred = str(config.get("preferredTime") or "00:00").strip()
     try:
-        pref_hour = int(preferred.split(":", 1)[0])
+        parts = preferred.split(":", 1)
+        pref_hour = int(parts[0])
+        pref_min = int(parts[1]) if len(parts) > 1 else 0
     except ValueError:
-        pref_hour = 0
+        pref_hour, pref_min = 0, 0
 
     today_dot = now.strftime("%Y.%m.%d")
     existing = load_existing_doc()
     if existing.get("updatedAt") == today_dot and existing.get("items"):
         return False, f"今日 ({today_dot}) Pixiv 美图已更新，跳过重复定时调度"
-    if now.hour < pref_hour:
+    if (now.hour, now.minute) < (pref_hour, pref_min):
         return False, f"当前北京时间 {now.strftime('%H:%M')} 未到设定轮换时间 {preferred}，跳过"
     return True, f"已到设定轮换时间 {preferred}，开始抓取今日不重复 Pixiv 美图"
 

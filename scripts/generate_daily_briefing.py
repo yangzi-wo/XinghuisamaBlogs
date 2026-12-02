@@ -393,7 +393,8 @@ def build_prompt(
 
 
 def should_run_on_schedule(config: dict, now: dt.datetime) -> tuple[bool, str]:
-    force = "--force" in sys.argv[1:] or os.environ.get("GITHUB_EVENT_NAME", "") != "schedule"
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+    force = "--force" in sys.argv[1:] or event_name not in ("schedule", "push")
     if force:
         return True, "手动或强制模式，立即执行"
     sched = config.get("schedule") or {}
@@ -401,9 +402,11 @@ def should_run_on_schedule(config: dict, now: dt.datetime) -> tuple[bool, str]:
         return False, "云端定时更新已关闭，跳过本次调度"
     preferred = str(sched.get("preferredTime") or "08:00").strip()
     try:
-        pref_hour = int(preferred.split(":", 1)[0])
+        parts = preferred.split(":", 1)
+        pref_hour = int(parts[0])
+        pref_min = int(parts[1]) if len(parts) > 1 else 0
     except ValueError:
-        pref_hour = 8
+        pref_hour, pref_min = 8, 0
     today_dot = now.strftime("%Y.%m.%d")
     if LATEST_PATH.is_file():
         try:
@@ -412,7 +415,7 @@ def should_run_on_schedule(config: dict, now: dt.datetime) -> tuple[bool, str]:
                 return False, f"今日 ({today_dot}) 选刊已生成，跳过重复执行"
         except Exception:
             pass
-    if now.hour < pref_hour:
+    if (now.hour, now.minute) < (pref_hour, pref_min):
         return False, f"当前北京时间 {now.strftime('%H:%M')} 未到设定时间 {preferred}，跳过"
     return True, f"已到设定时间 {preferred}，开始执行每日选刊"
 
