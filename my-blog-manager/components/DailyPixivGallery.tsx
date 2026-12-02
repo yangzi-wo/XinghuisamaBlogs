@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, Minus, Plus, RefreshCw, ShieldAlert, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Eye, EyeOff, Minus, Plus, ShieldAlert, Sparkles, X } from "lucide-react";
 import fallbackData from "../data/dailyPixiv.json";
 import pixivConfig from "../data/pixivConfig.json";
+import { useLanguage } from "./LanguageProvider";
 
 export interface PixivIllustItem {
   id: string;
@@ -24,11 +25,11 @@ export interface PixivIllustItem {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function DailyPixivGallery() {
+  const { t } = useLanguage();
   const [items, setItems] = useState<PixivIllustItem[]>(
     Array.isArray(fallbackData?.items) ? (fallbackData.items as PixivIllustItem[]) : []
   );
   const [rankingDate, setRankingDate] = useState<string>(fallbackData?.rankingDate || "今日精选");
-  const [syncing, setSyncing] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -38,45 +39,33 @@ export default function DailyPixivGallery() {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
 
-  // 打开本地管理器首页时，实时读取磁盘最新 dailyPixiv.json（避免静态打包旧缓存）
+  // 若静态 JSON 已是今日最新（或尚未到达用户设定的每日换图时间），直接展示静态数据；跨日且到达设定时间后从云端拉取新一期榜单
   useEffect(() => {
+    const bjNow = new Date(Date.now() + 8 * 3600 * 1000);
+    const todayDot = bjNow.toISOString().slice(0, 10).replace(/-/g, ".");
+    const meta = fallbackData as { curated?: boolean; updatedAt?: string };
+    if (meta?.updatedAt === todayDot) return;
+    const prefTime = String((pixivConfig as any)?.preferredTime || "00:00");
+    const targetHour = Number(prefTime.split(":")[0]) || 0;
+    if (bjNow.getUTCHours() < targetHour) return;
     let active = true;
-    fetch("/api/pixiv-local", { cache: "no-store" })
+    fetch("/api/pixiv-daily")
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (active && data?.success && Array.isArray(data.gallery?.items) && data.gallery.items.length > 0) {
-          setItems(data.gallery.items);
-          if (data.gallery.rankingDate) setRankingDate(data.gallery.rankingDate);
+        if (active && data?.ok && Array.isArray(data.items) && data.items.length > 0) {
+          setItems(data.items);
+          if (data.rankingDate) setRankingDate(data.rankingDate);
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        // 本地静态导出或开发模式使用 dailyPixiv.json
+      });
     return () => {
       active = false;
     };
   }, []);
 
-  const handleSyncRemote = async () => {
-    if (syncing) return;
-    setSyncing(true);
-    try {
-      const res = await fetch("/api/pixiv-local", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "sync-remote" }),
-      });
-      const data = await res.json();
-      if (data?.success && Array.isArray(data.gallery?.items) && data.gallery.items.length > 0) {
-        setItems(data.gallery.items);
-        if (data.gallery.rankingDate) setRankingDate(data.gallery.rankingDate);
-        setActiveIndex(0);
-      }
-    } catch {
-      // ignore
-    } finally {
-      setSyncing(false);
-    }
-  };
-
+  // 自动轮播（悬停、展开画廊或打开灯箱时暂停）
   const intervalMs = Math.max(3, Math.min(30, Number((pixivConfig as any)?.intervalSeconds || 6))) * 1000;
   useEffect(() => {
     if (items.length < 2 || hovered || expanded || lightboxItem) return;
@@ -86,6 +75,7 @@ export default function DailyPixivGallery() {
     return () => clearTimeout(timer);
   }, [items.length, hovered, expanded, lightboxItem, activeIndex, intervalMs]);
 
+  // 灯箱键盘快捷键（Esc 关闭，左右方向键切图）
   useEffect(() => {
     if (!lightboxItem) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -150,6 +140,7 @@ export default function DailyPixivGallery() {
         onMouseLeave={() => setHovered(false)}
         className="overflow-hidden rounded-3xl border border-white/40 bg-white/40 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-slate-800/50"
       >
+        {/* 主轮播海报区 */}
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
@@ -194,6 +185,7 @@ export default function DailyPixivGallery() {
             className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/25"
           />
 
+          {/* 右上角：与每日选刊同款靛紫药丸指示条（20 张自适应换行） */}
           <div
             role="group"
             aria-label="切换今日 Pixiv 插画"
@@ -221,6 +213,7 @@ export default function DailyPixivGallery() {
             })}
           </div>
 
+          {/* 海报文字与操作层 */}
           <div className="relative flex min-h-[225px] flex-col justify-between p-5 sm:min-h-[255px] sm:px-8 sm:py-6">
             <div className="flex min-h-8 items-center gap-2 pr-44 text-[9px] font-bold tracking-[0.2em] text-white/75 sm:text-[10px]">
               <span className="hidden rounded-md border border-white/15 bg-white/10 px-2 py-1 tracking-[0.15em] backdrop-blur-sm sm:inline">
@@ -228,11 +221,11 @@ export default function DailyPixivGallery() {
               </span>
               <span className="font-mono tracking-wider">{rankingDate}</span>
               <span className="truncate text-white/55">
-                / 每日美图 · #{pad(current.rank)}
+                / {t("每日美图", "Daily Gallery")} · #{pad(current.rank)}
               </span>
               {current.isSensitive && (
                 <span className="rounded-full border border-rose-400/50 bg-rose-500/25 px-2 py-0.5 text-[9px] font-black tracking-wider text-rose-200 backdrop-blur-sm">
-                  R-18 / 防剧透
+                  {t("R-18 / 防剧透", "R-18 / Spoiler")}
                 </span>
               )}
             </div>
@@ -240,15 +233,16 @@ export default function DailyPixivGallery() {
             <div className="my-3 max-w-[88%] sm:max-w-[70%]">
               <span className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.24em] text-indigo-200/90">
                 <Sparkles size={11} />
-                Pixiv 日榜精选 ({(activeIndex % items.length) + 1}/{items.length})
+                {t("Pixiv 日榜精选", "Pixiv Daily Selection")} ({(activeIndex % items.length) + 1}/{items.length})
               </span>
               <h3 className="truncate text-2xl font-black leading-snug tracking-wide text-white drop-shadow-md sm:text-[28px]">
                 {current.title}
               </h3>
               <p className="mt-1.5 truncate text-[11px] tracking-wide text-white/80 sm:text-xs">
-                画师：{current.artist}
+                {t("画师：", "Artist: ")}{current.artist}
               </p>
 
+              {/* 防剧透 / R-18 内容提醒横幅 */}
               {current.isSensitive && (
                 <div
                   onClick={(e) => {
@@ -260,8 +254,8 @@ export default function DailyPixivGallery() {
                   <ShieldAlert size={13} className="text-rose-400" />
                   <span>
                     {isCurrentBlocked
-                      ? "防剧透 / R-18 内容提醒 · 点击解除模糊查看"
-                      : "已解除防剧透模糊 · 点击重新隐藏"}
+                      ? t("防剧透 / R-18 内容提醒 · 点击解除模糊查看", "R-18 / Sensitive Warning · Click to reveal")
+                      : t("已解除防剧透模糊 · 点击重新隐藏", "Revealed · Click to hide")}
                   </span>
                 </div>
               )}
@@ -289,16 +283,6 @@ export default function DailyPixivGallery() {
               >
                 <button
                   type="button"
-                  disabled={syncing}
-                  onClick={handleSyncRemote}
-                  title="从云端同步今日最新自动轮换的美图列表"
-                  className="inline-flex items-center gap-1 rounded-full border border-emerald-300/40 bg-emerald-500/20 px-3 py-1.5 text-[10px] font-bold tracking-wide text-emerald-100 backdrop-blur-sm transition hover:border-emerald-300/80 hover:bg-emerald-500/35 disabled:opacity-50"
-                >
-                  <RefreshCw size={12} className={syncing ? "animate-spin" : ""} />
-                  {syncing ? "同步中..." : "刷新今日美图"}
-                </button>
-                <button
-                  type="button"
                   onClick={() => setLightboxItem(current)}
                   className="hidden items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm transition hover:border-white/50 hover:bg-white/20 sm:inline-flex"
                 >
@@ -323,15 +307,16 @@ export default function DailyPixivGallery() {
           </div>
         </div>
 
+        {/* 展开的 20 张缩略图网格 */}
         {expanded && (
           <div className="border-t border-white/30 px-5 py-5 sm:px-7 sm:py-6 dark:border-white/10">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-baseline gap-2.5">
                 <h4 className="text-sm font-bold tracking-wider text-slate-800 dark:text-white">
-                  今日 Pixiv 插画轮换 Top {items.length}
+                  {t(`今日 Pixiv 插画轮换 Top ${items.length}`, `Today's Pixiv Top ${items.length}`)}
                 </h4>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400">
-                  {rankingDate} · 含 R-18 / 敏感内容自动打上防剧透模糊提醒
+                  {rankingDate} · {t("含 R-18 / 敏感内容自动打上防剧透模糊提醒", "R-18 / sensitive works are blurred by default")}
                 </span>
               </div>
               <a
@@ -340,7 +325,7 @@ export default function DailyPixivGallery() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 hover:underline dark:text-indigo-300"
               >
-                当前作品 Pixiv 主页
+                {t("当前作品 Pixiv 主页", "View on Pixiv")}
                 <ArrowUpRight size={13} />
               </a>
             </div>
@@ -409,6 +394,7 @@ export default function DailyPixivGallery() {
         )}
       </section>
 
+      {/* 高清大图灯箱弹窗 */}
       {lightboxItem && (
         <div
           role="dialog"
@@ -421,6 +407,7 @@ export default function DailyPixivGallery() {
             onClick={(e) => e.stopPropagation()}
             className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/30 bg-white/85 text-slate-800 shadow-2xl backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/85 dark:text-slate-100"
           >
+            {/* 顶部信息栏 */}
             <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200/50 px-5 py-3.5 dark:border-white/10">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
@@ -471,6 +458,7 @@ export default function DailyPixivGallery() {
               </div>
             </div>
 
+            {/* 图片展示区 */}
             <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-slate-950/30 p-3 sm:p-5">
               <button
                 type="button"
@@ -495,10 +483,10 @@ export default function DailyPixivGallery() {
                   <div className="max-w-xs rounded-3xl border border-white/30 bg-slate-900/80 p-6 text-center text-white shadow-2xl backdrop-blur-xl">
                     <ShieldAlert size={28} className="mx-auto mb-2.5 text-rose-400" />
                     <h4 className="text-sm font-black tracking-wide">
-                      防剧透 / R-18 内容提醒
+                      {t("防剧透 / R-18 内容提醒", "R-18 / Sensitive Content Warning")}
                     </h4>
                     <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                      该插画包含 R-18 或敏感标签，已自动启用毛玻璃防剧透遮罩。
+                      {t("该插画包含 R-18 或敏感标签，已自动启用毛玻璃防剧透遮罩。", "This illustration contains R-18 or sensitive tags and is automatically blurred.")}
                     </p>
                     <button
                       type="button"
@@ -506,7 +494,7 @@ export default function DailyPixivGallery() {
                       className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-rose-500 px-4 py-2 text-xs font-black text-white shadow-lg shadow-rose-500/30 transition hover:bg-rose-600"
                     >
                       <Eye size={14} />
-                      点击显示原图
+                      {t("点击显示原图", "Reveal Artwork")}
                     </button>
                   </div>
                 </div>
@@ -521,6 +509,7 @@ export default function DailyPixivGallery() {
               </button>
             </div>
 
+            {/* 底部标签与原图链接 */}
             <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200/50 px-5 py-3.5 dark:border-white/10">
               <div className="flex flex-wrap gap-1.5">
                 {lightboxItem.tags.map((tag) => (

@@ -3,10 +3,12 @@
 import { useEffect, useState } from 'react';
 // 🌟 引入咱们的控制中心配置
 import { siteConfig } from '../siteConfig';
+import { useLanguage } from './LanguageProvider';
 
 export default function SiteDashboard() {
   const [timeStr, setTimeStr] = useState('');
   const [uptimeStr, setUptimeStr] = useState('');
+  const { lang, t } = useLanguage();
 
   // 🌟 从配置中读取建站时间
   const START_DATE = new Date(siteConfig.buildDate || '2026-03-23T00:00:00').getTime();
@@ -21,13 +23,13 @@ export default function SiteDashboard() {
       const diff = now.getTime() - START_DATE;
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      setUptimeStr(`${days}天 ${hours}小时`);
+      setUptimeStr(lang === 'en' ? `${days}d ${hours}h` : `${days}天 ${hours}小时`);
     };
 
     updateTime(); // 初始执行一次
     const timer = setInterval(updateTime, 1000);
     return () => clearInterval(timer);
-  }, [START_DATE]);
+  }, [START_DATE, lang]);
 
   return (
     // 横向铺满 12 列的长条矩阵
@@ -47,7 +49,7 @@ export default function SiteDashboard() {
         {/* 运行时间 */}
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-          <span>系统已稳定运行：<span className="text-indigo-600 dark:text-indigo-400 font-black">{uptimeStr}</span></span>
+          <span>{t('系统已稳定运行：', 'Uptime: ')}<span className="text-indigo-600 dark:text-indigo-400 font-black">{uptimeStr}</span></span>
         </div>
 
         {/* 技术栈徽章 (🌟 动态映射 siteConfig 里的数组) */}

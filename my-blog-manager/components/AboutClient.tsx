@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, MessageSquare, Sparkles, Activity } from 'lucide-react';
 import Comments from './Comments';
 import CloudDrive from './CloudDrive';
+import { useLanguage } from './LanguageProvider';
 import { siteConfig } from '../siteConfig';
 import Link from 'next/link';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
@@ -30,6 +31,7 @@ export default function AboutClient({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const activeTab = searchParams.get('tab') || 'intro';
+  const { t } = useLanguage();
 
   const handleTabChange = (tab: string) => {
     router.push(`${pathname}?tab=${tab}`, { scroll: false });
@@ -143,14 +145,14 @@ export default function AboutClient({
 
         <div className="mt-4 md:mt-6 mb-6 md:mb-8 relative flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight mb-2 md:mb-3 transition-colors duration-700">关于我</h1>
+            <h1 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight mb-2 md:mb-3 transition-colors duration-700">{t("关于我", "About Me")}</h1>
             <p className="text-sm md:text-lg text-indigo-600 dark:text-indigo-400 font-bold tracking-widest uppercase transition-colors duration-700">Hello World, I'm {siteConfig.authorName}</p>
           </div>
 
           <div className="flex items-center gap-1 bg-white/50 dark:bg-slate-900/50 p-1.5 rounded-2xl shadow-inner border border-white/40 dark:border-white/5">
-            <button onClick={() => handleTabChange('intro')} className={`px-6 py-2 rounded-xl text-sm font-black transition-all duration-300 ${activeTab === 'intro' ? 'bg-indigo-500 text-white shadow-md' : 'text-slate-500 hover:text-indigo-500'}`}>自我介绍</button>
-            <button onClick={() => handleTabChange('activity')} className={`px-6 py-2 rounded-xl text-sm font-black transition-all duration-300 ${activeTab === 'activity' ? 'bg-indigo-500 text-white shadow-md' : 'text-slate-500 hover:text-indigo-500'}`}>研究动态</button>
-            <button onClick={() => handleTabChange('cloud')} className={`px-6 py-2 rounded-xl text-sm font-black transition-all duration-300 whitespace-nowrap ${activeTab === 'cloud' ? 'bg-indigo-500 text-white shadow-md' : 'text-slate-500 hover:text-indigo-500'}`}>站长的小云盘</button>
+            <button onClick={() => handleTabChange('intro')} className={`px-6 py-2 rounded-xl text-sm font-black transition-all duration-300 ${activeTab === 'intro' ? 'bg-indigo-500 text-white shadow-md' : 'text-slate-500 hover:text-indigo-500'}`}>{t("自我介绍", "Bio")}</button>
+            <button onClick={() => handleTabChange('activity')} className={`px-6 py-2 rounded-xl text-sm font-black transition-all duration-300 ${activeTab === 'activity' ? 'bg-indigo-500 text-white shadow-md' : 'text-slate-500 hover:text-indigo-500'}`}>{t("研究动态", "Activity")}</button>
+            <button onClick={() => handleTabChange('cloud')} className={`px-6 py-2 rounded-xl text-sm font-black transition-all duration-300 whitespace-nowrap ${activeTab === 'cloud' ? 'bg-indigo-500 text-white shadow-md' : 'text-slate-500 hover:text-indigo-500'}`}>{t("站长的小云盘", "Cloud Drive")}</button>
           </div>
         </div>
 

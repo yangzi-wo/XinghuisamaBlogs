@@ -9,6 +9,7 @@ import { useToast } from './ToastProvider';
 import { AlertTriangle } from 'lucide-react';
 import { siteConfig } from '../siteConfig';
 import AnnouncementInbox from './AnnouncementInbox';
+import LanguageToggle from './LanguageToggle';
 
 export default function Navbar({ previewOnly = false, compact = false }: { previewOnly?: boolean; compact?: boolean }) {
   const [showNav, setShowNav] = useState(true);
@@ -218,6 +219,7 @@ export default function Navbar({ previewOnly = false, compact = false }: { previ
             </nav>
 
             <AnnouncementInbox />
+            <LanguageToggle />
 
             <div className="relative">
               <button disabled={previewOnly} title={previewOnly ? '预览副本未连接网站同步与发布' : '待处理操作'} onClick={() => setIsOpBoxOpen(!isOpBoxOpen)} className="relative w-10 h-10 rounded-xl bg-white/50 dark:bg-slate-800/50 flex items-center justify-center text-lg hover:scale-105 transition-all border border-white/20 shadow-sm cursor-pointer disabled:cursor-not-allowed disabled:opacity-40">

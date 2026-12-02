@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Serif_SC } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "../components/ThemeProvider";
+import { LanguageProvider } from "../components/LanguageProvider";
 import BackgroundEffects from "../components/BackgroundEffects";
 import { MusicProvider } from "../components/MusicProvider";
 import FloatingPlayer from "../components/FloatingPlayer";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
 
       <body className="w-screen overflow-x-hidden min-h-full flex flex-col relative transition-colors duration-1000 bg-slate-50 dark:bg-slate-950 font-serif">
+        <LanguageProvider>
         <ThemeProvider>
           <OperationProvider>
             <ToastProvider>
@@ -117,6 +119,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </ToastProvider>
           </OperationProvider>
         </ThemeProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

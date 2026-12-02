@@ -1,10 +1,12 @@
 "use client";
 
 import { useTheme } from './ThemeProvider';
+import { useLanguage } from './LanguageProvider';
 
 // 这里的 export default 非常关键！没有 default 就会报你那个错误
 export default function ThemeToggleBlock() {
   const { isDark, toggleTheme } = useTheme();
+  const { t } = useLanguage();
 
   return (
     <div
@@ -28,10 +30,10 @@ export default function ThemeToggleBlock() {
        </div>
        <div className="text-center z-10 mt-auto">
            <h3 className={`text-xl font-bold transition-colors duration-500 ${isDark ? 'text-white' : 'text-slate-800'}`}>
-             {isDark ? '夜间模式' : '日间模式'}
+             {isDark ? t('夜间模式', 'Dark Mode') : t('日间模式', 'Light Mode')}
            </h3>
            <p className={`text-sm font-medium mt-1 transition-colors duration-500 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-             {isDark ? '流萤飞舞的深空' : '落樱漫舞的清晨'}
+             {isDark ? t('流萤飞舞的深空', 'Starry night sky') : t('落樱漫舞的清晨', 'Sakura morning breeze')}
            </p>
        </div>
     </div>
