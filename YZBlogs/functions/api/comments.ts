@@ -51,6 +51,23 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return jsonResponse({ error: "评论内容不能超过 1000 字" }, 400);
   }
 
+  // 防刷屏冷却：同一用户 15 秒内仅允许发表一条评论
+  const latestComment = await env.DB.prepare(
+    "SELECT created_at FROM comments WHERE user_id = ? ORDER BY id DESC LIMIT 1"
+  )
+    .bind(user.id)
+    .first<{ created_at: string }>();
+
+  if (latestComment?.created_at) {
+    const lastMs = Date.parse(latestComment.created_at.replace(" ", "T") + "Z");
+    if (!Number.isNaN(lastMs)) {
+      const diffSec = Math.floor((Date.now() - lastMs) / 1000);
+      if (diffSec >= 0 && diffSec < 15) {
+        return jsonResponse({ error: `发言太快啦，请 ${15 - diffSec} 秒后再试` }, 429);
+      }
+    }
+  }
+
   const insertRes = await env.DB.prepare(
     "INSERT INTO comments (page_path, user_id, content) VALUES (?, ?, ?)"
   )
