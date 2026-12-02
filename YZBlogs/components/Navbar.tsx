@@ -5,8 +5,10 @@ import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, PanInfo } from 'framer-motion';
 import { siteConfig } from '../siteConfig';
-import AuthWidget from './AuthWidget';
+import AuthWidget, { openAuthModal } from './AuthWidget';
 import AnnouncementInbox from './AnnouncementInbox';
+import { Lock } from 'lucide-react';
+import { isPublicPath, useSessionStatus } from './useSessionStatus';
 
 export default function Navbar() {
   const [showNav, setShowNav] = useState(true);
@@ -93,6 +95,16 @@ export default function Navbar() {
 
   const mobileNavLinks = navLinks;
 
+  // 🔒 未登录时，除首页/友链/关于以外的栏目可见但点不开，点击弹出登录框
+  const { loaded: sessionLoaded, authenticated } = useSessionStatus();
+  const isLinkLocked = (href: string) => !isPublicPath(href) && !(sessionLoaded && authenticated);
+  const handleLockedClick = (e: React.MouseEvent, href: string, afterLock?: () => void) => {
+    if (!isLinkLocked(href)) return;
+    e.preventDefault();
+    afterLock?.();
+    openAuthModal();
+  };
+
   return (
     <>
       {/* PC端导航栏 */}
@@ -108,8 +120,16 @@ export default function Navbar() {
             {navLinks.map((link) => {
               const isActive = pathname === link.href || pathname === `${link.href}/`;
               return (
-                <Link key={link.href} href={link.href} className={`relative py-1 transition-colors ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-200 hover:text-indigo-600'}`}>
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  prefetch={isLinkLocked(link.href) ? false : undefined}
+                  onClick={(e) => handleLockedClick(e, link.href)}
+                  title={isLinkLocked(link.href) ? '登录后可访问' : undefined}
+                  className={`relative py-1 transition-colors inline-flex items-center gap-1 ${isActive ? 'text-indigo-600 dark:text-indigo-400' : isLinkLocked(link.href) ? 'text-slate-500/80 dark:text-slate-400/80 hover:text-indigo-500 cursor-pointer' : 'text-slate-700 dark:text-slate-200 hover:text-indigo-600'}`}
+                >
                   {link.name}
+                  {isLinkLocked(link.href) && <Lock size={11} className="opacity-70" />}
                   {isActive && <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-indigo-500 rounded-full animate-pulse"></span>}
                 </Link>
               );
@@ -202,14 +222,23 @@ export default function Navbar() {
                         <motion.div style={{ rotate: inverseRotation }} className="w-full h-full will-change-transform">
                           <Link
                             href={link.href}
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className={`flex items-center justify-center w-full h-full rounded-full transition-colors duration-300 ${
+                            prefetch={isLinkLocked(link.href) ? false : undefined}
+                            onClick={(e) => {
+                              setIsMobileMenuOpen(false);
+                              handleLockedClick(e, link.href);
+                            }}
+                            className={`relative flex items-center justify-center w-full h-full rounded-full transition-colors duration-300 ${isLinkLocked(link.href) ? 'opacity-70' : ''} ${
                               isActive 
                                 ? 'bg-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.8)] scale-110' 
                                 : 'bg-white/90 dark:bg-slate-800 text-slate-800 dark:text-slate-200 shadow-md hover:scale-110 border border-white/50 dark:border-slate-600'
                             }`}
                           >
                             <span className="text-[11px] font-black">{link.name}</span>
+                            {isLinkLocked(link.href) && (
+                              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-indigo-500 text-white flex items-center justify-center shadow">
+                                <Lock size={9} />
+                              </span>
+                            )}
                           </Link>
                         </motion.div>
                       </div>

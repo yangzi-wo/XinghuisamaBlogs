@@ -14,6 +14,7 @@ import SplashScreen from "../components/SplashScreen";
 import DanmakuBackground from '../components/DanmakuBackground';
 
 import MobileBackButton from '../components/MobileBackButton';
+import RouteGuard, { AuthOnly } from '../components/RouteGuard';
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -97,12 +98,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </div>
 
               <div className="relative z-10 flex-1 flex flex-col">
-                {children}
+                <RouteGuard>{children}</RouteGuard>
               </div>
 
-              <div className="hidden md:block">
-                <FloatingPlayer />
-              </div>
+              {/* 🔒 悬浮音乐播放器仅对登录用户显示 */}
+              <AuthOnly>
+                <div className="hidden md:block">
+                  <FloatingPlayer />
+                </div>
+              </AuthOnly>
 
               <div className="hidden md:block">
                 <GlobalToolbox />
