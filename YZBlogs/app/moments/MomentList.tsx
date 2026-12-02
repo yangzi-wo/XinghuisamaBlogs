@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { MapPin, MessageSquare, Clock, Sparkles, Search, ArrowDownAZ, ArrowUpZA, ChevronLeft, ChevronRight, Ghost } from 'lucide-react';
 import MomentComments from '../../components/MomentComments';
@@ -20,6 +20,24 @@ export default function MomentList({ moments, authorName, avatarUrl }: any) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
   const [lightbox, setLightbox] = useState<{ images: string[], index: number } | null>(null);
+
+  // 支持从收件箱通知携带 ?openMoment=<id> 或同页事件自动展开目标说说的评论区
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const targetMoment = params.get('openMoment');
+    if (targetMoment) {
+      setOpenCommentId(targetMoment);
+    }
+    const onOpenMoment = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ momentId?: string }>).detail;
+      if (detail?.momentId) {
+        setOpenCommentId(detail.momentId);
+      }
+    };
+    window.addEventListener('babel:open-moment', onOpenMoment);
+    return () => window.removeEventListener('babel:open-moment', onOpenMoment);
+  }, []);
 
   const processedMoments = useMemo(() => {
     let result = moments ? [...moments] : [];
