@@ -1,7 +1,163 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.01",
+  "asOfDate": "2026.12.02",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.01",
+        "weekday": "星期二",
+        "label": "每日选刊",
+        "notice": "今日看点涵盖OpenAI发布AI安全标准、开源AI报告、赛博朋克新番及Warframe重磅更新。"
+      },
+      "items": [
+        {
+          "id": "brief-20261201-1-54648522",
+          "category": "focus",
+          "title": "OpenAI提出通用AI安全标准：确保人类掌握掌控权",
+          "originalTitle": "People must remain in control of the future",
+          "source": "openai.com",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.11.30",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "OpenAI发布最新倡议，提出了共享AI安全标准的起点框架。随着前沿人工智能模型的自主能力与技术水平迅速提升，该倡议旨在通过制定行业通用的安全规范，确保在AI能力飞跃发展的过程中，人类始终保持对未来技术演进的掌控力。",
+          "highlights": [
+            "提出共享AI安全标准起点框架",
+            "强调在AI能力提升中必须保持人类掌控权"
+          ],
+          "readingNote": "在通用人工智能前夜，安全标准与人类控制权的界定已成为行业核心议题。",
+          "verifiedAt": "2026.12.01",
+          "verificationUrls": [
+            "https://openai.com/index/people-must-remain-in-control-of-the-future"
+          ],
+          "cover": "/images/briefing/2026-12-01-1.jpg"
+        },
+        {
+          "id": "brief-20261201-2-6e044a94",
+          "category": "focus",
+          "title": "《赛博朋克：边缘行者》第二季今日正式上线开播",
+          "originalTitle": "今日放送新番: 赛博朋克：边缘行者 2",
+          "source": "Bangumi 番组计划",
+          "sourceOrg": "Bangumi",
+          "sourceDate": "2026.12.01",
+          "url": "http://bgm.tv/subject/513878",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "备受期待的动画续作《赛博朋克：边缘行者 2》于本日正式开播。继第一季在全球范围内掀起赛博朋克热潮后，本季将继续深入探讨夜之城的残酷竞争与边缘人物的挣扎，带来更加震撼的视觉与情感体验。",
+          "highlights": [
+            "Bangumi本日更新热门续作动画",
+            "延续夜之城独特视觉美学与硬核叙事风格"
+          ],
+          "readingNote": "重返夜之城，视觉与情感的又一次强力碰撞，赛博朋克迷切勿错过。",
+          "verifiedAt": "2026.12.01",
+          "verificationUrls": [
+            "http://bgm.tv/subject/513878"
+          ],
+          "cover": "/images/briefing/2026-12-01-2.jpg"
+        },
+        {
+          "id": "brief-20261201-3-498da365",
+          "category": "reading",
+          "title": "Hugging Face发布2026秋季开源AI生态状态报告",
+          "originalTitle": "State of Open Source on Hugging Face: Fall 2026",
+          "source": "huggingface.co",
+          "sourceOrg": "Hugging Face",
+          "sourceDate": "2026.11.30",
+          "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+          "tags": [
+            "AI大模型",
+            "github开源热门"
+          ],
+          "summary": "Hugging Face发布了2026年秋季开源AI生态系统总结，深入分析了近期开源大模型、数据集以及推理框架的发展趋势。报告指出，开源社区在模型轻量化、多模态融合及端侧部署方面取得了显著突破，生态繁荣度达到新高。",
+          "highlights": [
+            "全面盘点2026秋季开源AI模型与工具链",
+            "展现轻量化与端侧多模态的快速演进方向"
+          ],
+          "readingNote": "了解当前开源AI全景图与技术风向标的必读权威报告。",
+          "verifiedAt": "2026.12.01",
+          "verificationUrls": [
+            "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+          ],
+          "cover": "/images/briefing/2026-12-01-3.jpg"
+        },
+        {
+          "id": "brief-20261201-4-9a952ab3",
+          "category": "reading",
+          "title": "西班牙首相因选举失利辞去党首，右翼寻求组阁",
+          "originalTitle": "Spain's right wing seeks coalition as PM resigns as party leader over election loss",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC News",
+          "sourceDate": "2026.11.30",
+          "url": "https://www.bbc.co.uk/news/articles/cmly52nyq0ldo?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "西班牙政坛迎来剧烈动荡。现任首相在遭遇大选败北后正式辞去执政党党首职务。与此同时，由费霍领导的人民党正积极与右翼政党Vox洽谈组建联合政府，若双方达成协议，将重塑西班牙乃至欧洲的政治格局。",
+          "highlights": [
+            "首相败选后辞职引发西班牙政坛大洗牌",
+            "人民党与Vox寻求联合组阁以占据议会多数"
+          ],
+          "readingNote": "欧洲政治光谱持续右移的又一标志性事件，影响深远。",
+          "verifiedAt": "2026.12.01",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cmly52nyq0ldo?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-01-4.jpg"
+        },
+        {
+          "id": "brief-20261201-5-e4d6ffa4",
+          "category": "news",
+          "title": "《Warframe》开发者直播199总结：Tau星系新版即将上线",
+          "originalTitle": "《开发者直播 199 总结》",
+          "source": "store.steampowered.com",
+          "sourceOrg": "Digital Extremes",
+          "sourceDate": "2026.11.30",
+          "url": "https://store.steampowered.com/news/app/230410/view/689775303935920862",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "Digital Extremes在第199期开发者直播中展现了《Warframe：Tau》大型更新详情。新版将于美东时间12月9日正式上线，带来全新的熔城与佩里塔星系探索、赏金任务、专属钢铁之路及Kullervo Prime Access预告，内容极度丰富。",
+          "highlights": [
+            "Tau大版本更新定档12月9日上线",
+            "公开Kullervo Prime及全新Mod与赋能系统"
+          ],
+          "readingNote": "仓鼠们备受期待的重磅星系更新，大量全新游戏玩法与装备即将登场。",
+          "verifiedAt": "2026.12.01",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/230410/view/689775303935920862"
+          ],
+          "cover": "/images/briefing/2026-12-01-5.jpg"
+        },
+        {
+          "id": "brief-20261201-6-6edc3efd",
+          "category": "news",
+          "title": "开源工具 f-ck_data_brokers：自动向数据经纪商提交隐私清除请求",
+          "originalTitle": "gary23w/f-ck_data_brokers (★3296)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.11.26",
+          "url": "https://github.com/gary23w/f-ck_data_brokers",
+          "tags": [
+            "github开源热门",
+            "网络"
+          ],
+          "summary": "GitHub热门开源项目 f-ck_data_brokers 是一款基于Python的免费隐私保护工具。它能够自动代表用户向各大数据经纪商（Data Brokers）发送拒绝跟踪与个人数据彻底删除的合规请求，有力保护个人网络隐私。",
+          "highlights": [
+            "自动发送选择退出与数据删除请求",
+            "开源免费且极具实用价值的个人隐私防护利器"
+          ],
+          "readingNote": "大数据时代夺回隐私主动权的高效开源工具。",
+          "verifiedAt": "2026.12.01",
+          "verificationUrls": [
+            "https://github.com/gary23w/f-ck_data_brokers"
+          ],
+          "cover": "/images/briefing/2026-12-01-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.11.30",
