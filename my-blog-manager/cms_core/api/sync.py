@@ -108,7 +108,10 @@ async def execute_sync(request: Request):
             repo_root = target_path
 
         try:
-            subprocess.run(["git", "-C", repo_root, "add", "-A"], check=True, env=git_env, timeout=30)
+            subprocess.run(
+                ["git", "-C", repo_root, "add", "-A", "--", ".", ":(exclude)my-blog-manager/public/backend_config.json"],
+                check=True, env=git_env, timeout=30
+            )
             status_res = subprocess.run(
                 ["git", "-C", repo_root, "status", "--porcelain"],
                 check=True, capture_output=True, text=True, env=git_env, timeout=20
