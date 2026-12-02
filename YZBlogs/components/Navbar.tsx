@@ -82,6 +82,8 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY]);
 
+  const { lang, t } = useLanguage();
+
   const navLinks = [
     { name: t('首页', 'Home'), href: '/' },
     { name: t('项目', 'Projects'), href: '/projects' },
