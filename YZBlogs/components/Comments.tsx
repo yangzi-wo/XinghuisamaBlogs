@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useMemo } from "react";
 import { usePathname } from "next/navigation";
 import { Heart, MessageCircle, CornerDownRight, X } from "lucide-react";
 import { getLevelTitle, openAuthModal, type AuthUser } from "./AuthWidget";
+import { useLanguage } from "./LanguageProvider";
 
 interface CommentItem {
   id: number;
@@ -28,6 +29,7 @@ export default function Comments({ targetPath }: { targetPath?: string } = {}) {
   const pagePath = base === "/" ? "/" : base.replace(/\/+$/, "");
 
   const [user, setUser] = useState<AuthUser | null>(null);
+  const { t } = useLanguage();
   const [comments, setComments] = useState<CommentItem[]>([]);
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(true);
@@ -313,7 +315,7 @@ export default function Comments({ targetPath }: { targetPath?: string } = {}) {
                 title={user ? (liked ? "取消点赞" : "点赞") : "登录后点赞"}
               >
                 <Heart size={13.5} className={liked ? "fill-rose-500" : ""} />
-                <span>{likeCount > 0 ? likeCount : "赞"}</span>
+                <span>{likeCount > 0 ? likeCount : t("赞", "Like")}</span>
               </button>
 
               <button
@@ -338,7 +340,7 @@ export default function Comments({ targetPath }: { targetPath?: string } = {}) {
                 }`}
               >
                 <MessageCircle size={13.5} />
-                <span>{isReplyingThis ? "收起" : "回复"}</span>
+                <span>{isReplyingThis ? t("收起", "Collapse") : t("回复", "Reply")}</span>
               </button>
 
               {user && (user.is_admin || user.id === item.user_id) && (
@@ -347,7 +349,7 @@ export default function Comments({ targetPath }: { targetPath?: string } = {}) {
                   onClick={() => handleDelete(item.id)}
                   className="ml-auto text-[11px] text-slate-400 hover:text-rose-500 transition-colors"
                 >
-                  删除
+                  {t("删除", "Delete")}
                 </button>
               )}
             </div>
@@ -402,7 +404,7 @@ export default function Comments({ targetPath }: { targetPath?: string } = {}) {
       <div className="relative z-10 pt-6 border-t border-slate-200/50 dark:border-slate-700/50">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
-            <span>评论与足迹</span>
+            <span>{t("评论与足迹", "Comments")}</span>
             <span className="px-2 py-0.5 text-xs rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
               {comments.length}
             </span>
@@ -427,7 +429,7 @@ export default function Comments({ targetPath }: { targetPath?: string } = {}) {
                   maxLength={1000}
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  placeholder="留下一段足迹或评论吧（支持纯文本，最多 1000 字）..."
+                  placeholder={t("留下一段足迹或评论吧（支持纯文本，最多 1000 字）...", "Leave a comment (plain text, up to 1000 chars)...")}
                   className="w-full rounded-2xl bg-white/50 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 p-4 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 outline-none focus:ring-2 focus:ring-indigo-500/60 transition-all resize-none"
                 />
                 <div className="flex items-center justify-between mt-3">
@@ -439,21 +441,21 @@ export default function Comments({ targetPath }: { targetPath?: string } = {}) {
                     disabled={submitting || !content.trim()}
                     className="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-600 disabled:opacity-50 text-white shadow-md shadow-indigo-500/25 transition-all"
                   >
-                    {submitting ? "发送中..." : "发表评论"}
+                    {submitting ? t("发送中...", "Posting...") : t("发表评论", "Post Comment")}
                   </button>
                 </div>
               </form>
             ) : (
               <div className="mb-8 rounded-2xl bg-white/40 dark:bg-slate-800/40 backdrop-blur-md border border-white/40 dark:border-white/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p className="text-sm text-slate-600 dark:text-slate-300">
-                  使用邮箱验证码、Discord 或 GitHub 登录后即可发表评论、点赞与回复。
+                  {t("使用邮箱验证码、Discord 或 GitHub 登录后即可发表评论、点赞与回复。", "Sign in with Email, Discord, or GitHub to comment, like, and reply.")}
                 </p>
                 <button
                   type="button"
                   onClick={() => openAuthModal()}
                   className="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-600 text-white shadow-md shadow-indigo-500/25 transition-all whitespace-nowrap"
                 >
-                  立即登录（邮箱 / Discord / GitHub）
+                  {t("立即登录（邮箱 / Discord / GitHub）", "Sign In (Email / Discord / GitHub)")}
                 </button>
               </div>
             )}

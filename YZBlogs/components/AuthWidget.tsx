@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { Mail, LogIn } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
 
 export interface AuthUser {
   id: number;
@@ -49,6 +50,7 @@ export function openAuthModal() {
 
 export default function AuthWidget() {
   const pathname = usePathname() || "/";
+  const { t } = useLanguage();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [oauthConfigured, setOauthConfigured] = useState(true);
   const [discordConfigured, setDiscordConfigured] = useState(false);
@@ -268,7 +270,7 @@ export default function AuthWidget() {
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-500/90 hover:bg-indigo-600 text-white shadow-md shadow-indigo-500/20 transition-all"
         >
           <LogIn size={13} />
-          登录
+          {t("登录", "Sign In")}
         </button>
 
         {showLoginModal && typeof document !== "undefined" && createPortal(
@@ -284,10 +286,10 @@ export default function AuthWidget() {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-black tracking-tight text-slate-900 dark:text-white">
-                    登录星轨与巴别塔
+                    {t("登录星轨与巴别塔", "Sign in to Babel Tower")}
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    登录后即可发表评论、每日签到领经验升级称号
+                    {t("登录后即可发表评论、每日签到领经验升级称号", "Sign in to comment, check in daily, and earn EXP")}
                   </p>
                 </div>
                 <button
@@ -305,7 +307,7 @@ export default function AuthWidget() {
                 <form onSubmit={handleEmailVerify} className="space-y-3">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400">
                     <Mail size={14} />
-                    <span>邮箱验证码免密登录（支持 QQ / 163 / Gmail）</span>
+                    <span>{t("邮箱验证码免密登录（支持 QQ / 163 / Gmail）", "Passwordless Email OTP (QQ / 163 / Gmail)")}</span>
                   </div>
 
                   <div className="flex gap-2">
@@ -313,7 +315,7 @@ export default function AuthWidget() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="输入邮箱地址（如123456@gmail.com）"
+                      placeholder={t("输入邮箱地址（如123456@gmail.com）", "Email address (e.g. name@gmail.com)")}
                       maxLength={120}
                       className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                     />
@@ -324,10 +326,10 @@ export default function AuthWidget() {
                       className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 disabled:opacity-50 whitespace-nowrap transition-colors"
                     >
                       {sendingCode
-                        ? "发送中..."
+                        ? t("发送中...", "Sending...")
                         : cooldown > 0
-                        ? `${cooldown}s 后重发`
-                        : "获取验证码"}
+                        ? `${cooldown}s`
+                        : t("获取验证码", "Send Code")}
                     </button>
                   </div>
 
@@ -336,7 +338,7 @@ export default function AuthWidget() {
                     inputMode="numeric"
                     value={code}
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                    placeholder="输入邮件收到的 6 位数字验证码"
+                    placeholder={t("输入邮件收到的 6 位数字验证码", "Enter 6-digit verification code")}
                     maxLength={6}
                     className="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm tracking-widest font-mono bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60"
                   />
@@ -345,7 +347,7 @@ export default function AuthWidget() {
                     type="text"
                     value={nickname}
                     onChange={(e) => setNickname(e.target.value)}
-                    placeholder="显示昵称（选填，首次登录不填默认取邮箱前缀）"
+                    placeholder={t("显示昵称（选填，首次登录不填默认取邮箱前缀）", "Display nickname (optional)")}
                     maxLength={24}
                     className="w-full px-3.5 py-2 rounded-xl text-xs bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/70 dark:border-white/5 text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
                   />
@@ -366,7 +368,7 @@ export default function AuthWidget() {
                     disabled={verifying || code.length !== 6 || !email.trim()}
                     className="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-500 hover:bg-indigo-600 disabled:opacity-50 text-white shadow-md shadow-indigo-500/25 transition-all"
                   >
-                    {verifying ? "正在验证登录..." : "邮箱验证登录 / 自动注册"}
+                    {verifying ? t("正在验证登录...", "Verifying...") : t("邮箱验证登录 / 自动注册", "Sign In / Register with Email")}
                   </button>
                 </form>
               )}
@@ -375,7 +377,7 @@ export default function AuthWidget() {
               <div className="relative flex items-center py-1">
                 <div className="flex-grow border-t border-slate-200 dark:border-white/10" />
                 <span className="shrink-0 mx-3 text-[11px] font-semibold text-slate-400">
-                  或使用第三方账号一键登录
+                  {t("或使用第三方账号一键登录", "Or continue with")}
                 </span>
                 <div className="flex-grow border-t border-slate-200 dark:border-white/10" />
               </div>
@@ -526,7 +528,7 @@ export default function AuthWidget() {
                   : "bg-indigo-500 hover:bg-indigo-600 text-white shadow-md shadow-indigo-500/25"
               }`}
             >
-              {user.checked_in_today ? "今日已签到 ✓" : busy ? "签到中..." : "每日签到领经验 (+30 EXP)"}
+              {user.checked_in_today ? t("今日已签到 ✓", "Checked in ✓") : busy ? t("签到中...", "Checking in...") : t("每日签到领经验 (+30 EXP)", "Daily Check-in (+30 EXP)")}
             </button>
 
             {checkinMsg && (
@@ -541,7 +543,7 @@ export default function AuthWidget() {
               onClick={handleLogout}
               className="w-full py-1.5 rounded-xl text-xs font-medium text-slate-500 hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
             >
-              退出登录
+              {t("退出登录", "Sign Out")}
             </button>
           </div>
         )}

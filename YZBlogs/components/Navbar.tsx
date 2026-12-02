@@ -7,6 +7,8 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, PanIn
 import { siteConfig } from '../siteConfig';
 import AuthWidget, { openAuthModal } from './AuthWidget';
 import AnnouncementInbox from './AnnouncementInbox';
+import LanguageToggle from './LanguageToggle';
+import { useLanguage } from './LanguageProvider';
 import { Lock } from 'lucide-react';
 import { isPublicPath, useSessionStatus } from './useSessionStatus';
 
@@ -81,16 +83,16 @@ export default function Navbar() {
   }, [lastScrollY]);
 
   const navLinks = [
-    { name: '首页', href: '/' },
-    { name: '项目', href: '/projects' },
-    { name: '游戏厅', href: '/arcade' },
-    { name: '归档', href: '/timeline' },
-    { name: '照片墙', href: '/photowall' },
-    { name: '音乐', href: '/music' },
-    { name: '说说', href: '/moments' },
-    { name: '杂谈', href: '/chatter' },
-    { name: '友链', href: '/friends' },
-    { name: '关于', href: '/about' },
+    { name: t('首页', 'Home'), href: '/' },
+    { name: t('项目', 'Projects'), href: '/projects' },
+    { name: t('游戏厅', 'Arcade'), href: '/arcade' },
+    { name: t('归档', 'Archive'), href: '/timeline' },
+    { name: t('照片墙', 'Gallery'), href: '/photowall' },
+    { name: t('音乐', 'Music'), href: '/music' },
+    { name: t('说说', 'Moments'), href: '/moments' },
+    { name: t('杂谈', 'Chatter'), href: '/chatter' },
+    { name: t('友链', 'Friends'), href: '/friends' },
+    { name: t('关于', 'About'), href: '/about' },
   ];
 
   const mobileNavLinks = navLinks;
@@ -115,7 +117,7 @@ export default function Navbar() {
             <span className="text-indigo-500 mx-1">{siteConfig.navSuffix || 'の'}</span>
             {siteConfig.navAfter || '宝藏之地'}
           </Link>
-          <nav className="flex items-center gap-6 text-sm font-bold">
+          <nav className="flex items-center gap-5 text-sm font-bold">
             {/* PC端依然使用全量的 navLinks */}
             {navLinks.map((link) => {
               const isActive = pathname === link.href || pathname === `${link.href}/`;
@@ -125,7 +127,7 @@ export default function Navbar() {
                   href={link.href}
                   prefetch={isLinkLocked(link.href) ? false : undefined}
                   onClick={(e) => handleLockedClick(e, link.href)}
-                  title={isLinkLocked(link.href) ? '登录后可访问' : undefined}
+                  title={isLinkLocked(link.href) ? t('登录后可访问', 'Sign in required') : undefined}
                   className={`relative py-1 transition-colors inline-flex items-center gap-1 ${isActive ? 'text-indigo-600 dark:text-indigo-400' : isLinkLocked(link.href) ? 'text-slate-500/80 dark:text-slate-400/80 hover:text-indigo-500 cursor-pointer' : 'text-slate-700 dark:text-slate-200 hover:text-indigo-600'}`}
                 >
                   {link.name}
@@ -137,13 +139,17 @@ export default function Navbar() {
             <div className="flex items-center gap-2.5">
               <AnnouncementInbox />
               <AuthWidget />
+              <LanguageToggle />
             </div>
           </nav>
         </div>
       </header>
 
-      {/* 📱 手机端：右上角固定在视口顶部的登录/签到与公告收件箱入口 + 可拖拽吸附的触发球 */}
+      {/* 📱 手机端：左上角中英切换 + 右上角登录/签到与公告收件箱入口 + 可拖拽吸附的触发球 */}
       <div className="md:hidden">
+        <div className="fixed top-4 left-4 z-[60]">
+          <LanguageToggle />
+        </div>
         <div className="fixed top-4 right-4 z-[60] flex items-center gap-2">
           <AnnouncementInbox />
           <AuthWidget />
@@ -233,7 +239,7 @@ export default function Navbar() {
                                 : 'bg-white/90 dark:bg-slate-800 text-slate-800 dark:text-slate-200 shadow-md hover:scale-110 border border-white/50 dark:border-slate-600'
                             }`}
                           >
-                            <span className="text-[11px] font-black">{link.name}</span>
+                            <span className={`${lang === 'en' ? 'text-[9.5px]' : 'text-[11px]'} font-black leading-none`}>{link.name}</span>
                             {isLinkLocked(link.href) && (
                               <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-indigo-500 text-white flex items-center justify-center shadow">
                                 <Lock size={9} />

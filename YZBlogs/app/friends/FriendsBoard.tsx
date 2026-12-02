@@ -6,6 +6,7 @@ import BackButton from '../../components/BackButton';
 import { friendsData } from '../../data/friends';
 import Comments from '../../components/Comments'; // 🌟 引入你的 Gitalk 组件
 import { siteConfig } from '../../siteConfig'; // 🌟 引入刚刚更新的全局配置文件
+import { useLanguage } from '../../components/LanguageProvider';
 
 // Framer Motion 动画变体：交错子元素
 const containerVariants = {
@@ -24,6 +25,7 @@ const itemVariants = {
 export default function FriendsBoard() {
   // 🌟 控制复制按钮的状态
   const [isCopied, setIsCopied] = useState(false);
+  const { t } = useLanguage();
 
   // 🌟 直接从 siteConfig 读取申请格式
   const applyFormat = siteConfig.friendLinkApplyFormat;
@@ -44,10 +46,10 @@ export default function FriendsBoard() {
         </div>
         <div className="text-center md:text-left w-full px-2 md:px-0">
           <h1 className="text-2xl md:text-4xl font-black text-slate-900 dark:text-white mb-2 md:mb-4 tracking-widest drop-shadow-sm uppercase">
-            云端引力
+            {t("云端引力", "Friends & Links")}
           </h1>
           <p className="text-xs md:text-base text-slate-600 dark:text-slate-400 font-serif">
-            风在呼唤着我，带往不同灵魂的角落
+            {t("风在呼唤着我，带往不同灵魂的角落", "The wind calls me toward corners of different souls")}
           </p>
         </div>
       </div>

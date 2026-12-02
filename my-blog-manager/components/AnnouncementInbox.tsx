@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Mail, CheckCheck, Pin, Sparkles, Heart, MessageCircle, Bell } from "lucide-react";
 import rawAnnouncements from "../data/announcements.json";
+import { useLanguage } from "./LanguageProvider";
 
 export interface AnnouncementItem {
   id: string;
@@ -70,6 +71,7 @@ function buildJumpUrl(notice: InteractionNotice): { href: string; momentId?: str
 export default function AnnouncementInbox() {
   const router = useRouter();
   const pathname = usePathname() || "/";
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"notices" | "announcements">("announcements");
   const [readIds, setReadIds] = useState<string[]>([]);
@@ -258,7 +260,7 @@ export default function AnnouncementInbox() {
                   }`}
                 >
                   <Bell size={11} />
-                  互动
+                  {t("互动", "Activity")}
                   {noticeUnreadCount > 0 && (
                     <span className={`px-1 rounded-full text-[9px] ${tab === "notices" ? "bg-white/25 text-white" : "bg-rose-500 text-white"}`}>
                       {noticeUnreadCount}
@@ -275,7 +277,7 @@ export default function AnnouncementInbox() {
                   }`}
                 >
                   <Sparkles size={11} />
-                  公告
+                  {t("公告", "Notices")}
                   {annUnreadCount > 0 && (
                     <span className={`px-1 rounded-full text-[9px] ${tab === "announcements" ? "bg-white/25 text-white" : "bg-indigo-500 text-white"}`}>
                       {annUnreadCount}
@@ -287,11 +289,11 @@ export default function AnnouncementInbox() {
               <div className="flex items-center gap-1.5">
                 <Sparkles size={14} className="text-indigo-500 dark:text-indigo-400" />
                 <span className="text-xs font-black tracking-wider text-slate-800 dark:text-white">
-                  维护公告收件箱
+                  {t("维护公告收件箱", "Announcements")}
                 </span>
                 {annUnreadCount > 0 && (
                   <span className="rounded-full bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-300">
-                    {annUnreadCount} 未读
+                    {annUnreadCount} {t("未读", "unread")}
                   </span>
                 )}
               </div>
@@ -305,7 +307,7 @@ export default function AnnouncementInbox() {
                 className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 transition hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300 shrink-0"
               >
                 <CheckCheck size={12} />
-                全部已读
+                {t("全部已读", "Mark all read")}
               </button>
             )}
           </div>
@@ -313,7 +315,7 @@ export default function AnnouncementInbox() {
           {authenticated && tab === "notices" ? (
             notices.length === 0 ? (
               <div className="py-8 text-center text-xs text-slate-400 dark:text-slate-500">
-                暂无点赞或回复通知，快去评论区互动吧~
+                {t("暂无点赞或回复通知，快去评论区互动吧~", "No likes or replies yet.")}
               </div>
             ) : (
               <div className="max-h-[60dvh] space-y-2 overflow-y-auto pr-1 sm:max-h-80">
@@ -349,7 +351,7 @@ export default function AnnouncementInbox() {
                             {notice.actor_username}
                           </span>
                           <span className="text-slate-500 dark:text-slate-400 shrink-0">
-                            {notice.type === "like" ? "赞了你的评论" : "回复了你"}
+                            {notice.type === "like" ? t("赞了你的评论", "liked your comment") : t("回复了你", "replied to you")}
                           </span>
                           {isUnread && (
                             <span className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
@@ -372,7 +374,7 @@ export default function AnnouncementInbox() {
             )
           ) : items.length === 0 ? (
             <div className="py-8 text-center text-xs text-slate-400 dark:text-slate-500">
-              收件箱空空如也，暂无维护公告
+              {t("收件箱空空如也，暂无维护公告", "No announcements right now.")}
             </div>
           ) : (
             <div className="max-h-[60dvh] space-y-2.5 overflow-y-auto pr-1 sm:max-h-80">
