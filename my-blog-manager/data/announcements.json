@@ -1,18 +1,18 @@
 [
   {
-    "id": "ann_1795969504552",
-    "title": "网站更新收件箱测试通知",
-    "content": "测试测试测试",
+    "id": "ann_1796225952324",
+    "title": "本站开启试运行（The site is now in trial run.）",
+    "content": "欢迎来到我的个人站，目前还在调试完善中，若有问题欢迎告知。\nWelcome to my personal website. It is still being debugged. Please let me know if you run into any issues.",
     "tag": "通知",
-    "pinned": false,
-    "createdAt": "2026-11-30 00:23"
+    "pinned": true,
+    "createdAt": "2026-12-02 23:38"
   },
   {
     "id": "ann_20261130_01",
     "title": "网站公告收件箱已上线",
     "content": "后续的网站日常维护、功能更新与运行状态通知都会投递到这里。",
     "tag": "更新",
-    "pinned": true,
+    "pinned": false,
     "createdAt": "2026-11-30 00:15"
   }
 ]
