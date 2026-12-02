@@ -126,10 +126,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     const avatarUrl = buildDefaultAvatar(email, finalName);
     // 安全铁律：所有邮箱登录用户 is_admin 强制锁死为 0，绝不授予站长云盘/后台权限
     await env.DB.prepare(
-      `INSERT INTO users (github_id, username, avatar_url, is_admin, last_ip_country, last_ip_region, last_ip_city, last_login_at)
-       VALUES (?, ?, ?, 0, ?, ?, ?, datetime('now'))`
+      `INSERT INTO users (github_id, username, avatar_url, is_admin, last_ip, last_ip_country, last_ip_region, last_ip_city, last_login_at)
+       VALUES (?, ?, ?, 0, ?, ?, ?, ?, datetime('now'))`
     )
-      .bind(providerKey, finalName, avatarUrl, geo.country, geo.region, geo.city)
+      .bind(providerKey, finalName, avatarUrl, geo.ip, geo.country, geo.region, geo.city)
       .run();
 
     const created = await env.DB.prepare("SELECT id FROM users WHERE github_id = ?")
@@ -144,10 +144,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     const nextName = cleanNickname || existingUser.username;
     await env.DB.prepare(
       `UPDATE users
-       SET username = ?, last_ip_country = ?, last_ip_region = ?, last_ip_city = ?, last_login_at = datetime('now'), updated_at = datetime('now')
+       SET username = ?, last_ip = ?, last_ip_country = ?, last_ip_region = ?, last_ip_city = ?, last_login_at = datetime('now'), updated_at = datetime('now')
        WHERE id = ?`
     )
-      .bind(nextName, geo.country, geo.region, geo.city, userId)
+      .bind(nextName, geo.ip, geo.country, geo.region, geo.city, userId)
       .run();
   }
 

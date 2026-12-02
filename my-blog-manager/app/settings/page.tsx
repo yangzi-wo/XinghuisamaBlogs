@@ -19,6 +19,7 @@ import FooterSection from '../../components/settings/FooterSection';
 import StorageSection from '../../components/settings/StorageSection';
 import AnnouncementSection from '../../components/settings/AnnouncementSection';
 import PixivSection from '../../components/settings/PixivSection';
+import TrafficSection from '../../components/settings/TrafficSection';
 
 function SettingsContent() {
   const { operations, addOperation } = useOperations();
@@ -29,7 +30,7 @@ function SettingsContent() {
   useEffect(() => {
     const readTab = () => {
       const tab = new URLSearchParams(window.location.search).get('tab');
-      if (tab && ['profile', 'display', 'background', 'music', 'footer', 'danmaku', 'repo', 'briefing', 'storage', 'announcements', 'pixiv'].includes(tab)) {
+      if (tab && ['profile', 'display', 'background', 'music', 'footer', 'danmaku', 'repo', 'briefing', 'storage', 'announcements', 'pixiv', 'traffic'].includes(tab)) {
         setActiveTab(tab);
         if (tab === 'briefing') setBriefingVisited(true);
       }
@@ -222,6 +223,7 @@ function SettingsContent() {
   const menuItems = [
     { id: 'profile', name: '个人名片设置', icon: '👤' },
     { id: 'announcements', name: '网站维护公告', icon: '📢' },
+    { id: 'traffic', name: '流量与用户', icon: '📊' },
     { id: 'pixiv', name: '每日美图管理', icon: '🎨' },
     { id: 'briefing', name: '每日选刊', icon: '📖' },
     { id: 'display', name: '视窗画面设置', icon: '🪟' },
@@ -265,7 +267,8 @@ function SettingsContent() {
             {backendMode !== 'live' && <div role="status" className="mb-6 rounded-2xl border border-amber-200/60 bg-amber-50/80 px-5 py-4 text-xs leading-7 text-amber-800 dark:border-amber-400/20 dark:bg-amber-950/40 dark:text-amber-200">{backendMode === 'checking' ? '正在检查本机连接…' : backendMode === 'preview' ? '当前是统一控制台的本地预览：每日选刊可以保存；其他原有栏目可只读查看。网站同步、发布和现有每日任务保持原样。' : '网站通用设置后台尚未连接，暂时只读。每日选刊使用自己的本机连接，可在该栏目检查状态。'}{backendMode === 'offline' && <button className="ml-3 underline" onClick={() => window.location.reload()}>重新检测</button>}</div>}
             {briefingVisited && <div hidden={activeTab !== 'briefing'}><BriefingSection /></div>}
             {activeTab === 'storage' && <StorageSection />}
-            <fieldset disabled={backendMode !== 'live'} hidden={activeTab === 'briefing' || activeTab === 'storage'} className="min-w-0 w-full border-0 p-0">
+            {activeTab === 'traffic' && <TrafficSection />}
+            <fieldset disabled={backendMode !== 'live'} hidden={activeTab === 'briefing' || activeTab === 'storage' || activeTab === 'traffic'} className="min-w-0 w-full border-0 p-0">
             <AnimatePresence mode="wait">
               {activeTab === 'profile' && <ProfileSection key="profile" formData={formData} handleUpdate={handleUpdate} pushToQueue={pushToQueue} />}
               {activeTab === 'announcements' && <AnnouncementSection key="announcements" showToast={showToast} />}

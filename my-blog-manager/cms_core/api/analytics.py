@@ -26,6 +26,11 @@ class NotifyPayload(BaseModel):
     linkPath: Optional[str] = "/"
 
 
+class RenamePayload(BaseModel):
+    userId: int
+    username: str
+
+
 def _load_admin_config() -> tuple[str, str]:
     if not os.path.exists(TOKEN_FILE):
         raise HTTPException(
@@ -115,5 +120,21 @@ async def send_user_notice(body: NotifyPayload):
             "userId": body.userId,
             "message": msg,
             "linkPath": (body.linkPath or "/").strip() or "/",
+        },
+    )
+
+
+@router.post("/rename")
+async def rename_user(body: RenamePayload):
+    """修改指定用户的显示昵称。"""
+    next_name = body.username.strip()
+    if not next_name:
+        raise HTTPException(status_code=400, detail="新昵称不能为空")
+    return _forward_admin_request(
+        "POST",
+        "/api/admin/rename",
+        {
+            "userId": body.userId,
+            "username": next_name,
         },
     )

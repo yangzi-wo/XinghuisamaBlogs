@@ -42,7 +42,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     // 全部已登录注册用户列表
     env.DB.prepare(
       `SELECT id, github_id, username, avatar_url, exp, level, checkin_streak,
-              is_admin, is_banned, ban_reason, last_ip_country, last_ip_region, last_ip_city,
+              is_admin, is_banned, ban_reason, last_ip, last_ip_country, last_ip_region, last_ip_city,
               last_login_at, created_at
        FROM users
        ORDER BY is_admin DESC, COALESCE(last_login_at, created_at) DESC, id DESC

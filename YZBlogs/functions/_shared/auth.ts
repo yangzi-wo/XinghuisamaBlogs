@@ -126,12 +126,14 @@ export async function sha256Base64Url(input: string): Promise<string> {
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-export function extractGeo(request: Request): { country: string; region: string; city: string } {
+export function extractGeo(request: Request): { country: string; region: string; city: string; ip: string } {
   const cf = (request as Request & { cf?: { country?: string; region?: string; city?: string } }).cf;
   const country = String(cf?.country || request.headers.get("CF-IPCountry") || "").trim().slice(0, 16);
   const region = String(cf?.region || "").trim().slice(0, 64);
   const city = String(cf?.city || "").trim().slice(0, 64);
-  return { country, region, city };
+  const forwarded = request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() || "";
+  const ip = String(request.headers.get("CF-Connecting-IP") || forwarded || "").trim().slice(0, 64);
+  return { country, region, city, ip };
 }
 
 export async function getSessionUser(env: Env, request: Request): Promise<SessionUser | null> {

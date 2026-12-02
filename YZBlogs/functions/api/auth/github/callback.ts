@@ -77,19 +77,20 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const geo = extractGeo(request);
 
   await env.DB.prepare(
-    `INSERT INTO users (github_id, username, avatar_url, is_admin, last_ip_country, last_ip_region, last_ip_city, last_login_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'))
+    `INSERT INTO users (github_id, username, avatar_url, is_admin, last_ip, last_ip_country, last_ip_region, last_ip_city, last_login_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
      ON CONFLICT(github_id) DO UPDATE SET
        username = excluded.username,
        avatar_url = excluded.avatar_url,
        is_admin = CASE WHEN excluded.is_admin = 1 THEN 1 ELSE users.is_admin END,
+       last_ip = excluded.last_ip,
        last_ip_country = excluded.last_ip_country,
        last_ip_region = excluded.last_ip_region,
        last_ip_city = excluded.last_ip_city,
        last_login_at = datetime('now'),
        updated_at = datetime('now')`
   )
-    .bind(githubId, ghUser.login, ghUser.avatar_url || "", isOwner, geo.country, geo.region, geo.city)
+    .bind(githubId, ghUser.login, ghUser.avatar_url || "", isOwner, geo.ip, geo.country, geo.region, geo.city)
     .run();
 
   const userRow = await env.DB.prepare("SELECT id, is_banned, ban_reason FROM users WHERE github_id = ?")
