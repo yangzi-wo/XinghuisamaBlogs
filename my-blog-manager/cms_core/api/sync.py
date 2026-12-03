@@ -123,7 +123,7 @@ async def execute_sync(request: Request):
                 )
 
             pull_res = subprocess.run(
-                ["git", "-C", repo_root, "pull", "--rebase", "--autostash", "origin", "main"],
+                ["git", "-C", repo_root, "pull", "--rebase", "-X", "theirs", "--autostash", "origin", "main"],
                 capture_output=True, text=True, env=git_env, timeout=90
             )
             if pull_res.returncode != 0:
