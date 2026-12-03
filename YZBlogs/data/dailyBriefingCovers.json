@@ -72,6 +72,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "be30867c3fdfa114153d9df71caa8dba7fb2dcea4d84e25c0e632b4b7f57f413",
       "sourceSha256": "be30867c3fdfa114153d9df71caa8dba7fb2dcea4d84e25c0e632b4b7f57f413"
+    },
+    "2026.12.04": {
+      "src": "/images/briefing/2026-12-04-1.jpg",
+      "alt": "2026.12.04 每日选刊封面",
+      "theme": "press conference hall, breaking news screen background, podium with microphones, holding tablet computer",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "9d3495be255b5fd5a4ed5ffb0b51026c492197ba81629782045d89b6c66a072d",
+      "sourceSha256": "9d3495be255b5fd5a4ed5ffb0b51026c492197ba81629782045d89b6c66a072d"
     }
   }
 }
