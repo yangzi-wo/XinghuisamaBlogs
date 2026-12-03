@@ -1,3 +1,4 @@
+import asyncio
 import json
 import re
 import subprocess
@@ -239,7 +240,7 @@ async def fetch_by_pid(request: Request):
 
 
 @router.post("/sync-remote")
-async def sync_remote_pixiv():
+def sync_remote_pixiv():
     """从 GitHub origin/main 拉取云端定时任务自动更新的最新 dailyPixiv.json 到本地管理器"""
     try:
         git_env = {**__import__("os").environ, "GIT_TERMINAL_PROMPT": "0"}
@@ -300,7 +301,8 @@ async def refresh_daily_pixiv(request: Request):
         if keep_ids is not None:
             cmd.append(f"--keep-ids={','.join(keep_ids)}")
 
-        res = subprocess.run(
+        res = await asyncio.to_thread(
+            subprocess.run,
             cmd,
             cwd=str(REPO_ROOT),
             capture_output=True,

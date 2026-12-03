@@ -161,7 +161,7 @@ async def init_deploy_env(request: Request):
             text=True,
             encoding='utf-8'
         )
-        stdout, stderr = process.communicate()
+        stdout, stderr = process.communicate(timeout=300)
 
         return {"success": True, "message": "✨ 太棒了！双轨部署底层依赖与配置初始化完成！"}
     except Exception as e:
@@ -170,10 +170,11 @@ async def init_deploy_env(request: Request):
 
 # 🚀 A 线接口：打包静态文件并发布到 GitHub Pages
 @router.post("/publish")
-async def publish_to_github_pages(request: Request):
+def publish_to_github_pages(payload: dict):
     try:
-        payload = await request.json()
-        blog_path = payload.get("blogPath", "").strip()
+        blog_path = str(payload.get("blogPath") or "").strip()
+        if not blog_path or not os.path.exists(blog_path):
+            return {"success": False, "message": "目标博客路径不存在！"}
 
         process = subprocess.Popen(
             ["npm", "run", "deploy"],
@@ -184,22 +185,22 @@ async def publish_to_github_pages(request: Request):
             text=True,
             encoding='utf-8'
         )
-        stdout, stderr = process.communicate()
+        stdout, stderr = process.communicate(timeout=300)
         if process.returncode == 0:
             return {"success": True, "message": "🎉 A线: 网页已成功编译并发布到静态仓库！"}
         else:
-            return {"success": False, "message": f"发布失败，报错:\n{stderr}"}
+            return {"success": False, "message": f"发布失败，报错:\n{(stderr or stdout)[-400:]}"}
     except Exception as e:
         return {"success": False, "message": f"静态发布引擎崩溃: {str(e)}"}
 
 
-# ☁️ B 线接口：同步源代码到 Vercel 仓库 (全新核心功能)
-# ☁️ B 线接口：同步源代码到 Vercel 仓库 (全新终极强绑定机制)
+# ☁️ B 线接口：同步源代码到 Vercel 仓库
 @router.post("/source")
-async def sync_source_to_vercel(request: Request):
+def sync_source_to_vercel(payload: dict):
     try:
-        payload = await request.json()
-        blog_path = payload.get("blogPath", "").strip()
+        blog_path = str(payload.get("blogPath") or "").strip()
+        if not blog_path or not os.path.exists(blog_path):
+            return {"success": False, "message": "目标博客路径不存在！"}
 
         # 读取配置
         if not os.path.exists(CONFIG_FILE):
@@ -209,43 +210,50 @@ async def sync_source_to_vercel(request: Request):
             config = json.load(f)
 
         source_repo = config.get("sourceRepoUrl", "").strip()
-        source_branch = config.get("sourceBranch", "main").strip()
+        source_branch = config.get("sourceBranch", "main").strip() or "main"
 
         if not source_repo:
             return {"success": False, "message": "B 线源码仓库地址为空，无法同步！"}
 
-        os.chdir(blog_path)
-
-        # 1. 添加所有代码改动
-        subprocess.run(["git", "add", "."], check=True)
-
-        # 2. 提交代码 (这里加入容错)
-        commit_cmd = 'git commit -m "Auto sync source code for Vercel 🚀" || echo "No changes to commit"'
-        subprocess.run(commit_cmd, shell=True, capture_output=True)
-
-        # 🌟 终极杀招：强行绑定 B 线专属私钥，无视 Windows 智障路由！
-        ssh_dir = os.path.expanduser("~/.ssh")
-        # 把 Windows 的反斜杠强制替换为正斜杠，防止 Git 识别错误
-        priv_key_path = os.path.join(ssh_dir, "id_ed25519_source").replace("\\", "/")
-
-        # 组装环境变量，用 GIT_SSH_COMMAND 强行逼迫 Git 使用这把钥匙
         custom_env = os.environ.copy()
-        custom_env["GIT_SSH_COMMAND"] = f'ssh -i "{priv_key_path}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=no'
+        custom_env["GIT_TERMINAL_PROMPT"] = "0"
 
-        # 3. 推送 (携带我们强行塞进去的钥匙环境变量)
-        push_cmd = f'git push "{source_repo}" HEAD:{source_branch}'
+        # 1. 添加所有代码改动（严禁使用全局 os.chdir，统一传 cwd）
+        subprocess.run(["git", "add", "."], cwd=blog_path, check=True, env=custom_env, timeout=30)
+
+        # 2. 仅当暂存区存在变更时提交
+        diff_res = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=blog_path, env=custom_env, timeout=20)
+        if diff_res.returncode == 1:
+            subprocess.run(
+                ["git", "commit", "-m", "Auto sync source code for Vercel 🚀"],
+                cwd=blog_path, check=True, capture_output=True, text=True, env=custom_env, timeout=45
+            )
+
+        # 3. 仅当配置为 SSH 地址时绑定 B 线专属私钥
+        if not source_repo.lower().startswith(("http://", "https://")):
+            ssh_dir = os.path.expanduser("~/.ssh")
+            priv_key_path = os.path.join(ssh_dir, "id_ed25519_source").replace("\\", "/")
+            custom_env["GIT_SSH_COMMAND"] = f'ssh -i "{priv_key_path}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=no'
+
+        # 4. 推送（增大 postBuffer 并锁定 HTTP/1.1 防止大包断流）
         push_process = subprocess.run(
-            push_cmd,
-            shell=True,
+            [
+                "git",
+                "-c", "http.postBuffer=524288000",
+                "-c", "http.version=HTTP/1.1",
+                "push", source_repo, f"HEAD:{source_branch}",
+            ],
+            cwd=blog_path,
             capture_output=True,
             text=True,
             encoding='utf-8',
-            env=custom_env  # 👈 就是这里！把钥匙按在 Git 脸上！
+            errors='replace',
+            env=custom_env,
+            timeout=240,
         )
 
-        # 判断是否成功
-        if push_process.returncode != 0 and "Everything up-to-date" not in push_process.stderr:
-            return {"success": False, "message": f"源码同步失败:\n{push_process.stderr}"}
+        if push_process.returncode != 0 and "Everything up-to-date" not in (push_process.stderr or ""):
+            return {"success": False, "message": f"源码同步失败:\n{(push_process.stderr or push_process.stdout)[-300:]}"}
 
         return {"success": True, "message": "☁️ B线: 源码已成功送达 GitHub，Vercel 构建已触发！"}
 
