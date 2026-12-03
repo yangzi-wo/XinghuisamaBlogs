@@ -96,10 +96,18 @@ async def save_pixiv_state(request: Request):
             _write_json(MGR_CFG_FILE, SITE_CFG_FILE, cleaned_cfg)
 
         if isinstance(gallery, dict) and isinstance(gallery.get("items"), list):
-            items = gallery["items"]
-            for idx, it in enumerate(items, start=1):
-                if isinstance(it, dict):
-                    it["rank"] = idx
+            seen_pids: set[str] = set()
+            items: list[dict[str, Any]] = []
+            for it in gallery["items"]:
+                if not isinstance(it, dict):
+                    continue
+                pid_str = str(it.get("id") or "").strip()
+                if not pid_str or pid_str in seen_pids:
+                    continue
+                seen_pids.add(pid_str)
+                it["rank"] = len(items) + 1
+                items.append(it)
+            gallery["items"] = items
             gallery["count"] = len(items)
             gallery["curated"] = True
             if "historyIds" not in gallery:

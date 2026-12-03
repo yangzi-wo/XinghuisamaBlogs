@@ -826,7 +826,7 @@ export default function PixivSection({
             const isKept = keptIds.includes(item.id);
             return (
               <div
-                key={item.id}
+                key={`${item.id}-${idx}`}
                 className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-white/60 shadow-sm transition dark:bg-slate-800/60 ${
                   isKept
                     ? "border-emerald-400 ring-2 ring-emerald-400/40 dark:border-emerald-400"

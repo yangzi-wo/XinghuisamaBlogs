@@ -162,7 +162,7 @@ export default function DailyPixivGallery() {
             const blocked = Boolean(item.isSensitive && !revealedIds.includes(item.id));
             return (
               <img
-                key={item.id}
+                key={`${item.id}-${idx}`}
                 src={item.imageUrl}
                 alt={isCurrent ? item.title : ""}
                 aria-hidden={!isCurrent}
@@ -196,7 +196,7 @@ export default function DailyPixivGallery() {
               const active = idx === activeIndex % items.length;
               return (
                 <button
-                  key={item.id}
+                  key={`${item.id}-${idx}`}
                   type="button"
                   aria-label={`切换到第 ${idx + 1} 张插画：${item.title}`}
                   aria-current={active ? "true" : undefined}
@@ -336,7 +336,7 @@ export default function DailyPixivGallery() {
                 const blocked = Boolean(item.isSensitive && !revealedIds.includes(item.id));
                 return (
                   <button
-                    key={item.id}
+                    key={`${item.id}-${idx}`}
                     type="button"
                     onClick={() => {
                       setActiveIndex(idx);

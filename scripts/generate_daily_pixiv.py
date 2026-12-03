@@ -233,12 +233,15 @@ def fetch_daily_pixiv(cfg: dict | None = None, keep_ids: set[str] | None = None)
     existing_items = [it for it in (existing_doc.get("items") or []) if isinstance(it, dict) and it.get("id")]
 
     kept_items: list[dict] = []
+    kept_seen: set[str] = set()
     discarded_ids: list[str] = []
     if keep_ids is not None:
         for it in existing_items:
             pid_str = str(it.get("id")).strip()
             if pid_str in keep_ids:
-                kept_items.append(dict(it))
+                if pid_str not in kept_seen:
+                    kept_seen.add(pid_str)
+                    kept_items.append(dict(it))
             elif pid_str:
                 discarded_ids.append(pid_str)
 
@@ -337,7 +340,17 @@ def fetch_daily_pixiv(cfg: dict | None = None, keep_ids: set[str] | None = None)
             normal_pool.append(item_obj)
 
     selected_daily = (preferred_pool + normal_pool)[:daily_target]
-    combined = (kept_items + selected_daily + r18_items)[:limit]
+    raw_combined = kept_items + selected_daily + r18_items
+    combined: list[dict] = []
+    seen_combined: set[str] = set()
+    for it in raw_combined:
+        pid_str = str(it.get("id") or "").strip()
+        if not pid_str or pid_str in seen_combined:
+            continue
+        seen_combined.add(pid_str)
+        combined.append(it)
+        if len(combined) >= limit:
+            break
     for idx, it in enumerate(combined, start=1):
         it["rank"] = idx
 
