@@ -1,7 +1,165 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.02",
+  "asOfDate": "2026.12.03",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.02",
+        "weekday": "星期三",
+        "label": "每日选刊",
+        "notice": "今日聚焦OpenAI与AWS战略合作、黄仁勋国会听证答询、后量子加密安全评估及赛马娘新剧本上线！"
+      },
+      "items": [
+        {
+          "id": "brief-20261202-1-20128b01",
+          "category": "news",
+          "title": "OpenAI与AWS在re:Invent大会上深化战略合作",
+          "originalTitle": "OpenAI and AWS expand partnership at re:Invent",
+          "source": "openai.com",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.01",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026",
+          "tags": [
+            "AI大模型",
+            "网络"
+          ],
+          "summary": "在AWS re:Invent 2026大会上，OpenAI与亚马逊云科技（AWS）宣布扩大战略合作。双方将结合OpenAI的前沿人工智能模型与AWS强大的云基础设施，帮助企业构建更强大的网络安全防御体系，并加快生成式AI在生产环境中的落地部署。",
+          "highlights": [
+            "OpenAI与AWS深化合作，协同提升企业级AI部署能力",
+            "联合推出针对网络安全防护与企业生产集成的智能化解决方案"
+          ],
+          "readingNote": "科技巨头强强联手，标志着企业级AI应用从实验阶段加速跨入大规模生产时代。",
+          "verifiedAt": "2026.12.02",
+          "verificationUrls": [
+            "https://openai.com/index/openai-aws-reinvent-2026"
+          ],
+          "cover": "/images/briefing/2026-12-02-1.jpg"
+        },
+        {
+          "id": "brief-20261202-2-0a8e3222",
+          "category": "news",
+          "title": "英伟达CEO黄仁勋出席美国国会听证，澄清敏感信息质疑",
+          "originalTitle": "Jensen Huang tells US Congress he doesn't believe he gave sensitive information to alleged China spy",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC News",
+          "sourceDate": "2026.12.01",
+          "url": "https://www.bbc.co.uk/news/articles/cj5y12ge4rd3o?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政",
+            "AI大模型"
+          ],
+          "summary": "英伟达首席执行官黄仁勋日前在国会山接受了美国两个国会委员会的质询。黄仁勋坚决否认曾向涉嫌为中国提供情报的人员泄露任何敏感技术或机密信息，并就公司在供应链安全与技术出口合规方面的情况向议员作出了详细说明。",
+          "highlights": [
+            "黄仁勋出席国会两会听证，面对敏感信息泄露质疑",
+            "强调英伟达始终严格遵守技术出口限制与合规流程"
+          ],
+          "readingNote": "芯片巨头在复杂地缘政治背景下的合规表现持续受到最高级别的监管关注。",
+          "verifiedAt": "2026.12.02",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cj5y12ge4rd3o?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-02-2.jpg"
+        },
+        {
+          "id": "brief-20261202-3-d523b384",
+          "category": "reading",
+          "title": "Cloudflare最新解析：后量子密码学安全依然稳固",
+          "originalTitle": "Post-quantum cryptography is still safe",
+          "source": "Cloudflare Blog",
+          "sourceOrg": "Cloudflare",
+          "sourceDate": "2026.12.01",
+          "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+          "tags": [
+            "网络"
+          ],
+          "summary": "针对Anthropic近期发布的后量子密码格问题新研究，Cloudflare撰文进行了解读。分析指出，虽然学术界对格密码展开了深入探索，但破解后量子加密所需的量子计算机目前尚不存在，其运算耗时远超银河系寿命，当前的网络加密与连接依然十分安全。",
+          "highlights": [
+            "针对Anthropic最新格问题研究进行权威技术解构",
+            "证实现有后量子加密标准仍能抵御远超当今算力极限的攻击"
+          ],
+          "readingNote": "前沿数学突破虽然引人关注，但网络安全的底层基石在可预见的未来依然稳如磐石。",
+          "verifiedAt": "2026.12.02",
+          "verificationUrls": [
+            "https://blog.cloudflare.com/pq-is-still-safe/"
+          ],
+          "cover": "/images/briefing/2026-12-02-3.jpg"
+        },
+        {
+          "id": "brief-20261202-4-d6a0a43d",
+          "category": "reading",
+          "title": "押井守执导《装甲骑兵：灰之魔女》影评：经典IP的独特升华",
+          "originalTitle": "Armored Trooper VOTOMS: Die Graue Hexe Anime Film Review",
+          "source": "www.animenewsnetwork.com",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.12.01",
+          "url": "https://www.animenewsnetwork.com/review/armored-trooper-votoms/die-graue-hexe-anime-film/.244174",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "Anime News Network针对最新剧场版动画《装甲骑兵：灰之魔女》发布深度影评。文章认为，动画大师押井守独特的导演风格和深刻哲思赋予了这部老牌机甲动画全新的生命力，将原本硬核的战术科幻升华为兼具美学与哲学深度的精品作品。",
+          "highlights": [
+            "押井守执导赋予《装甲骑兵》系列全新视听风格与哲学思考",
+            "深刻的战术描绘与独特的导演印记获得专业影评人高度认可"
+          ],
+          "readingNote": "大师执导让老牌经典重焕新生，硬核机甲迷与押井守粉丝不容错过的影评解读。",
+          "verifiedAt": "2026.12.02",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/review/armored-trooper-votoms/die-graue-hexe-anime-film/.244174"
+          ],
+          "cover": "/images/briefing/2026-12-02-4.jpg"
+        },
+        {
+          "id": "brief-20261202-5-33a23415",
+          "category": "focus",
+          "title": "开源兼容层Foxhound：让Xbox Series程序运行于Windows",
+          "originalTitle": "readmet3xt-lab/foxhound (★2797)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.11.26",
+          "url": "https://github.com/readmet3xt-lab/foxhound",
+          "tags": [
+            "GitHub开源热门",
+            "游戏"
+          ],
+          "summary": "GitHub热门项目Foxhound旨在搭建一个兼容层，使Xbox Series (GDK) 可执行文件能够直接在Windows系统上运行。该项目将主机端Direct3D 12与GPU Shader实时转换为PC版格式，并成功模拟了内存、文件及输入等API。",
+          "highlights": [
+            "实现主机Direct3D 12指令到PC DXIL的指令转换",
+            "成功封装并模拟了Xbox主机专属的内存与输入接口"
+          ],
+          "readingNote": "跨平台兼容层技术的又一次硬核突破，为游戏保存与跨平台研究开辟了全新可能。",
+          "verifiedAt": "2026.12.02",
+          "verificationUrls": [
+            "https://github.com/readmet3xt-lab/foxhound"
+          ],
+          "cover": "/images/briefing/2026-12-02-5.jpg"
+        },
+        {
+          "id": "brief-20261202-6-2199af6b",
+          "category": "focus",
+          "title": "《赛马娘》Steam版推出全新育成剧本“三女神”重磅上线",
+          "originalTitle": "New Career Scenario Available!",
+          "source": "store.steampowered.com",
+          "sourceOrg": "Steam",
+          "sourceDate": "2026.12.01",
+          "url": "https://store.steampowered.com/news/app/3224770/view/678516304865394709",
+          "tags": [
+            "游戏",
+            "ACGN"
+          ],
+          "summary": "《赛马娘 Pretty Derby》Steam版本迎来了全新育成剧本“三女神”。玩家可以在训练过程中获得睿智的三女神指引，借助强力支撑卡与全新剧本机制，冲击“Grandmasters”大赛的最终胜利，体验更具策略性的育儿与训练玩法。",
+          "highlights": [
+            "“三女神”全新育成剧本正式开放，带来全新训练机制与策略",
+            "配合限定SSR支援卡与丰富庆典活动，助推玩家挑战更高星级赛程"
+          ],
+          "readingNote": "全新剧本重新定义了赛马娘的训练节奏，是训练员们提升实力与体验剧情的最佳时机。",
+          "verifiedAt": "2026.12.02",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/3224770/view/678516304865394709"
+          ],
+          "cover": "/images/briefing/2026-12-02-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.01",

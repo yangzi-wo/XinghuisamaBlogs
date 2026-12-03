@@ -64,6 +64,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "245f18fe5cb0dbfab17b72587e19e3e6e836e387ad094106c0a385bf4e852763",
       "sourceSha256": "245f18fe5cb0dbfab17b72587e19e3e6e836e387ad094106c0a385bf4e852763"
+    },
+    "2026.12.03": {
+      "src": "/images/briefing/2026-12-03-1.jpg",
+      "alt": "2026.12.03 每日选刊封面",
+      "theme": "high-tech corporate office, modern desk, looking at large curved monitor, corporate analytics dashboard, cyberpunk style",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "be30867c3fdfa114153d9df71caa8dba7fb2dcea4d84e25c0e632b4b7f57f413",
+      "sourceSha256": "be30867c3fdfa114153d9df71caa8dba7fb2dcea4d84e25c0e632b4b7f57f413"
     }
   }
 }

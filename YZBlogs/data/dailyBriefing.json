@@ -1,158 +1,156 @@
 {
   "edition": {
-    "date": "2026.12.02",
-    "weekday": "星期三",
+    "date": "2026.12.03",
+    "weekday": "星期四",
     "label": "每日选刊",
-    "notice": "今日聚焦OpenAI与AWS战略合作、黄仁勋国会听证答询、后量子加密安全评估及赛马娘新剧本上线！"
+    "notice": "前沿AI推理模型需求激增，多方开源技术与全球时政热点同步聚焦。"
   },
   "items": [
     {
-      "id": "brief-20261202-1-20128b01",
+      "id": "brief-20261203-1-c2c091f3",
       "category": "news",
-      "title": "OpenAI与AWS在re:Invent大会上深化战略合作",
-      "originalTitle": "OpenAI and AWS expand partnership at re:Invent",
+      "title": "OpenAI 探讨前沿智能需求增长与应用",
+      "originalTitle": "The demand for frontier intelligence",
       "source": "openai.com",
       "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.01",
-      "url": "https://openai.com/index/openai-aws-reinvent-2026",
+      "sourceDate": "2026.12.02",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
       "tags": [
-        "AI大模型",
-        "网络"
-      ],
-      "summary": "在AWS re:Invent 2026大会上，OpenAI与亚马逊云科技（AWS）宣布扩大战略合作。双方将结合OpenAI的前沿人工智能模型与AWS强大的云基础设施，帮助企业构建更强大的网络安全防御体系，并加快生成式AI在生产环境中的落地部署。",
-      "highlights": [
-        "OpenAI与AWS深化合作，协同提升企业级AI部署能力",
-        "联合推出针对网络安全防护与企业生产集成的智能化解决方案"
-      ],
-      "readingNote": "科技巨头强强联手，标志着企业级AI应用从实验阶段加速跨入大规模生产时代。",
-      "verifiedAt": "2026.12.02",
-      "verificationUrls": [
-        "https://openai.com/index/openai-aws-reinvent-2026"
-      ],
-      "cover": "/images/briefing/2026-12-02-1.jpg"
-    },
-    {
-      "id": "brief-20261202-2-0a8e3222",
-      "category": "news",
-      "title": "英伟达CEO黄仁勋出席美国国会听证，澄清敏感信息质疑",
-      "originalTitle": "Jensen Huang tells US Congress he doesn't believe he gave sensitive information to alleged China spy",
-      "source": "feeds.bbci.co.uk",
-      "sourceOrg": "BBC News",
-      "sourceDate": "2026.12.01",
-      "url": "https://www.bbc.co.uk/news/articles/cj5y12ge4rd3o?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "时政",
         "AI大模型"
       ],
-      "summary": "英伟达首席执行官黄仁勋日前在国会山接受了美国两个国会委员会的质询。黄仁勋坚决否认曾向涉嫌为中国提供情报的人员泄露任何敏感技术或机密信息，并就公司在供应链安全与技术出口合规方面的情况向议员作出了详细说明。",
+      "summary": "OpenAI 经济研究部门深入探讨了企业对前沿推理模型的不断增长的需求，并分析了不同职能与能力之间使用方式的差异，展示了AI在各行业日益深化的应用趋势。",
       "highlights": [
-        "黄仁勋出席国会两会听证，面对敏感信息泄露质疑",
-        "强调英伟达始终严格遵守技术出口限制与合规流程"
+        "研究企业对前沿推理模型的旺盛需求",
+        "分析不同工作角色中的AI应用差异"
       ],
-      "readingNote": "芯片巨头在复杂地缘政治背景下的合规表现持续受到最高级别的监管关注。",
-      "verifiedAt": "2026.12.02",
+      "readingNote": "洞察当前企业级AI落地的真实方向与演进速度。",
+      "verifiedAt": "2026.12.03",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cj5y12ge4rd3o?at_medium=RSS&at_campaign=rss"
+        "https://openai.com/index/the-demand-for-frontier-intelligence"
       ],
-      "cover": "/images/briefing/2026-12-02-2.jpg"
+      "cover": "/images/briefing/2026-12-03-1.jpg"
     },
     {
-      "id": "brief-20261202-3-d523b384",
-      "category": "reading",
-      "title": "Cloudflare最新解析：后量子密码学安全依然稳固",
-      "originalTitle": "Post-quantum cryptography is still safe",
-      "source": "Cloudflare Blog",
-      "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.01",
-      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+      "id": "brief-20261203-2-b1048ebc",
+      "category": "news",
+      "title": "鲁比奥警告乌克兰战争有向其他国家蔓延的风险",
+      "originalTitle": "Rubio warns Ukraine war risks spreading into other countries",
+      "source": "feeds.bbci.co.uk",
+      "sourceOrg": "BBC News",
+      "sourceDate": "2026.12.02",
+      "url": "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss",
       "tags": [
-        "网络"
+        "时政"
       ],
-      "summary": "针对Anthropic近期发布的后量子密码格问题新研究，Cloudflare撰文进行了解读。分析指出，虽然学术界对格密码展开了深入探索，但破解后量子加密所需的量子计算机目前尚不存在，其运算耗时远超银河系寿命，当前的网络加密与连接依然十分安全。",
+      "summary": "美国国务卿在布鲁塞尔北约峰会上表示，随着盟友对敌对行动可能蔓延至北约领土的担忧加剧，乌克兰战争存在向外扩散的潜在风险。",
       "highlights": [
-        "针对Anthropic最新格问题研究进行权威技术解构",
-        "证实现有后量子加密标准仍能抵御远超当今算力极限的攻击"
+        "美国国务卿在北约峰会发表警告",
+        "盟友担忧局势失控并波及北约领土"
       ],
-      "readingNote": "前沿数学突破虽然引人关注，但网络安全的底层基石在可预见的未来依然稳如磐石。",
-      "verifiedAt": "2026.12.02",
+      "readingNote": "地缘政治局势依旧严峻，跨区域安全压力正在持续攀升。",
+      "verifiedAt": "2026.12.03",
       "verificationUrls": [
-        "https://blog.cloudflare.com/pq-is-still-safe/"
+        "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-02-3.jpg"
+      "cover": "/images/briefing/2026-12-03-2.jpg"
     },
     {
-      "id": "brief-20261202-4-d6a0a43d",
-      "category": "reading",
-      "title": "押井守执导《装甲骑兵：灰之魔女》影评：经典IP的独特升华",
-      "originalTitle": "Armored Trooper VOTOMS: Die Graue Hexe Anime Film Review",
+      "id": "brief-20261203-3-167a3b6a",
+      "category": "focus",
+      "title": "《海贼王》动画重制版预告公布，明年2月全球首播",
+      "originalTitle": "The One Piece Anime Remake's Trailer Confirms Return of More Voices, February 4 Global Debut",
       "source": "www.animenewsnetwork.com",
       "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.01",
-      "url": "https://www.animenewsnetwork.com/review/armored-trooper-votoms/die-graue-hexe-anime-film/.244174",
+      "sourceDate": "2026.12.02",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-02/the-one-piece-anime-remake-trailer-confirms-return-of-more-voices-february-4-global-debut/.244410",
       "tags": [
         "ACGN"
       ],
-      "summary": "Anime News Network针对最新剧场版动画《装甲骑兵：灰之魔女》发布深度影评。文章认为，动画大师押井守独特的导演风格和深刻哲思赋予了这部老牌机甲动画全新的生命力，将原本硬核的战术科幻升华为兼具美学与哲学深度的精品作品。",
+      "summary": "备受期待的《海贼王》动画重制版发布最新预告，确认路飞、索隆、娜美、乌索普、山治及香克斯等核心角色的日本原班声优将悉数回归，并定档 2026 年 2 月 4 日全球首播。",
       "highlights": [
-        "押井守执导赋予《装甲骑兵》系列全新视听风格与哲学思考",
-        "深刻的战术描绘与独特的导演印记获得专业影评人高度认可"
+        "核心角色的原班声优阵容正式回归",
+        "宣布将于2月4日进行全球首播"
       ],
-      "readingNote": "大师执导让老牌经典重焕新生，硬核机甲迷与押井守粉丝不容错过的影评解读。",
-      "verifiedAt": "2026.12.02",
+      "readingNote": "经典作品的高清重制与原班声优的回归，绝对是粉丝不容错过的视听盛宴。",
+      "verifiedAt": "2026.12.03",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/review/armored-trooper-votoms/die-graue-hexe-anime-film/.244174"
-      ],
-      "cover": "/images/briefing/2026-12-02-4.jpg"
+        "https://www.animenewsnetwork.com/news/2026-12-02/the-one-piece-anime-remake-trailer-confirms-return-of-more-voices-february-4-global-debut/.244410"
+      ]
     },
     {
-      "id": "brief-20261202-5-33a23415",
+      "id": "brief-20261203-4-2ace0296",
       "category": "focus",
-      "title": "开源兼容层Foxhound：让Xbox Series程序运行于Windows",
-      "originalTitle": "readmet3xt-lab/foxhound (★2797)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.11.26",
-      "url": "https://github.com/readmet3xt-lab/foxhound",
-      "tags": [
-        "GitHub开源热门",
-        "游戏"
-      ],
-      "summary": "GitHub热门项目Foxhound旨在搭建一个兼容层，使Xbox Series (GDK) 可执行文件能够直接在Windows系统上运行。该项目将主机端Direct3D 12与GPU Shader实时转换为PC版格式，并成功模拟了内存、文件及输入等API。",
-      "highlights": [
-        "实现主机Direct3D 12指令到PC DXIL的指令转换",
-        "成功封装并模拟了Xbox主机专属的内存与输入接口"
-      ],
-      "readingNote": "跨平台兼容层技术的又一次硬核突破，为游戏保存与跨平台研究开辟了全新可能。",
-      "verifiedAt": "2026.12.02",
-      "verificationUrls": [
-        "https://github.com/readmet3xt-lab/foxhound"
-      ],
-      "cover": "/images/briefing/2026-12-02-5.jpg"
-    },
-    {
-      "id": "brief-20261202-6-2199af6b",
-      "category": "focus",
-      "title": "《赛马娘》Steam版推出全新育成剧本“三女神”重磅上线",
-      "originalTitle": "New Career Scenario Available!",
+      "title": "《外面的世界 2》首个剧情扩展包《副作用保证》今日上线",
+      "originalTitle": "The Outer Worlds 2: Side Effects Guaranteed Available Today",
       "source": "store.steampowered.com",
       "sourceOrg": "Steam",
-      "sourceDate": "2026.12.01",
-      "url": "https://store.steampowered.com/news/app/3224770/view/678516304865394709",
+      "sourceDate": "2026.12.02",
+      "url": "https://store.steampowered.com/news/app/1449110/view/684145804398563836",
       "tags": [
         "游戏",
-        "ACGN"
+        "网络"
       ],
-      "summary": "《赛马娘 Pretty Derby》Steam版本迎来了全新育成剧本“三女神”。玩家可以在训练过程中获得睿智的三女神指引，借助强力支撑卡与全新剧本机制，冲击“Grandmasters”大赛的最终胜利，体验更具策略性的育儿与训练玩法。",
+      "summary": "响应紧急求救信号，指挥官！《外面的世界 2》的首个大型剧情扩展包《副作用保证》于今日正式登陆 Xbox Series X|S、Windows PC 及 PlayStation 5，为玩家带来数小时的全新内容、特性与瑕疵系统。",
       "highlights": [
-        "“三女神”全新育成剧本正式开放，带来全新训练机制与策略",
-        "配合限定SSR支援卡与丰富庆典活动，助推玩家挑战更高星级赛程"
+        "首个剧情扩展包包含数小时全新内容",
+        "同步推出 2.1.0 基础游戏更新及重置功能"
       ],
-      "readingNote": "全新剧本重新定义了赛马娘的训练节奏，是训练员们提升实力与体验剧情的最佳时机。",
-      "verifiedAt": "2026.12.02",
+      "readingNote": "科幻RPG爱好者的周末开荒首选，丰富的扩展内容带来更深度的探索体验。",
+      "verifiedAt": "2026.12.03",
       "verificationUrls": [
-        "https://store.steampowered.com/news/app/3224770/view/678516304865394709"
+        "https://store.steampowered.com/news/app/1449110/view/684145804398563836"
       ],
-      "cover": "/images/briefing/2026-12-02-6.jpg"
+      "cover": "/images/briefing/2026-12-03-4.jpg"
+    },
+    {
+      "id": "brief-20261203-5-a3e77fce",
+      "category": "reading",
+      "title": "探索基于强化学习的开源视觉网页代理：MolmoWeb 2",
+      "originalTitle": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "source": "huggingface.co",
+      "sourceOrg": "Hugging Face",
+      "sourceDate": "2026.12.02",
+      "url": "https://huggingface.co/blog/allenai/molmoweb2",
+      "tags": [
+        "AI大模型",
+        "github开源热门"
+      ],
+      "summary": "Hugging Face 博客介绍了由 AllenAI 推出的 MolmoWeb 2，该模型通过强化学习技术进一步推进了开源视觉网页智能体的能力，为自动化与复杂交互任务提供了更强支持。",
+      "highlights": [
+        "基于强化学习推进视觉网页代理",
+        "提升开源视觉模型的自动化交互表现"
+      ],
+      "readingNote": "多模态与智能体领域的又一重要开源进展，极具研究与实操价值。",
+      "verifiedAt": "2026.12.03",
+      "verificationUrls": [
+        "https://huggingface.co/blog/allenai/molmoweb2"
+      ],
+      "cover": "/images/briefing/2026-12-03-5.jpg"
+    },
+    {
+      "id": "brief-20261203-6-71cfdf07",
+      "category": "reading",
+      "title": "Windows 平台的便携式 macOS 虚拟机启动器 Reims-Go",
+      "originalTitle": "Nwflower/Reims-Go (★1768)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.11.28",
+      "url": "https://github.com/Nwflower/Reims-Go",
+      "tags": [
+        "github开源热门",
+        "网络"
+      ],
+      "summary": "近期在 GitHub 上备受关注的开源项目 Reims-Go 是一款专为 X86 Windows 平台设计的便携式、具备 GPU 加速功能的 macOS 虚拟机启动器，让跨平台开发与体验变得更加便捷。",
+      "highlights": [
+        "在 X86 Windows 上实现 macOS 虚拟化",
+        "支持 GPU 加速，提升虚拟机运行流畅度"
+      ],
+      "readingNote": "极具极客精神的跨平台开源工具，打破了硬件生态的开发壁垒。",
+      "verifiedAt": "2026.12.03",
+      "verificationUrls": [
+        "https://github.com/Nwflower/Reims-Go"
+      ],
+      "cover": "/images/briefing/2026-12-03-6.jpg"
     }
   ]
 }
