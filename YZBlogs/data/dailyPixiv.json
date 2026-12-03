@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026.12.03",
   "rankingDate": "2026.12.02",
-  "count": 33,
+  "count": 30,
   "historyIds": [
     "152676101",
     "152689813",
@@ -271,7 +271,7 @@
       "width": 1948,
       "height": 1300,
       "date": "2026年11月30日 01:14",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152653203",
@@ -313,7 +313,7 @@
       "width": 1756,
       "height": 2279,
       "date": "2026年11月30日 22:56",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152726712",
@@ -334,7 +334,7 @@
       "width": 3974,
       "height": 6538,
       "date": "2026年12月01日 23:14",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152656751",
@@ -376,7 +376,7 @@
       "width": 3938,
       "height": 7000,
       "date": "2026年11月30日 20:00",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "131452711",
@@ -790,69 +790,7 @@
       "height": 1600,
       "date": "2026年12月01日 00:35",
       "isSensitive": false
-    },
-    {
-      "id": "152668255",
-      "rank": 31,
-      "title": "爆裂愛してる",
-      "artist": "KANOSE",
-      "artistId": "1460159",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/30/14/08/05/152668255_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/30/14/08/05/152668255_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152668255",
-      "tags": [
-        "緑仙",
-        "如月れん",
-        "鷹嶺ルイ",
-        "樋口楓",
-        "輪堂千速"
-      ],
-      "width": 1898,
-      "height": 1000,
-      "date": "2026年11月30日 14:08",
-      "isSensitive": false
-    },
-    {
-      "id": "152651162",
-      "rank": 32,
-      "title": "おい、校長の話が聞こえねーだろーが",
-      "artist": "はらけんし",
-      "artistId": "44869033",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/11/30/00/00/43/152651162_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/11/30/00/00/43/152651162_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152651162",
-      "tags": [
-        "オリジナル",
-        "セーラー服",
-        "制服",
-        "スケバン",
-        "朝礼"
-      ],
-      "width": 1254,
-      "height": 1771,
-      "date": "2026年11月30日 00:00",
-      "isSensitive": false
-    },
-    {
-      "id": "83581458",
-      "rank": 33,
-      "title": "ぶ・・無礼もの！！",
-      "artist": "アシュフィル",
-      "artistId": "11438275",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2020/08/10/18/39/00/83581458_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2020/08/10/18/39/00/83581458_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/83581458",
-      "tags": [
-        "R-18",
-        "アズールレーン",
-        "碧蓝航线",
-        "長門(アズールレーン)",
-        "长门（碧蓝航线）"
-      ],
-      "width": 993,
-      "height": 1404,
-      "date": "2026.12.03",
-      "isSensitive": true
     }
-  ]
+  ],
+  "curated": true
 }
