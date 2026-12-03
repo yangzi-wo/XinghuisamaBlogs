@@ -4,6 +4,33 @@ export interface Album { id: string; title: string; description: string; cover: 
 
 export const albums: Album[] = [
   {
+    "title": "到远方去",
+    "description": "到远方去，到远方去，我们唯余一颗真心，到那更远方去",
+    "cover": "/uploads/1796271581402_IMG_20261101_064157.jpg",
+    "id": "album_1796271583914",
+    "photos": [
+      {
+        "url": "/uploads/1796271876887_IMG_20261101_064755.jpg"
+      },
+      {
+        "url": "/uploads/1796271678381_IMG_20261101_065053.jpg"
+      },
+      {
+        "url": "/uploads/1796271639620_IMG_20261203_121903.jpg"
+      },
+      {
+        "url": "/uploads/1796271630521_IMG_20261101_072828.jpg"
+      },
+      {
+        "url": "/uploads/1796271609665_IMG_20261101_064726.jpg"
+      },
+      {
+        "url": "/uploads/1796271597020_IMG_20261101_064157.jpg"
+      }
+    ],
+    "date": "2026-12-03"
+  },
+  {
     "title": "存活千年",
     "description": "是生者对亡灵的思念",
     "cover": "/uploads/1795618257711_Cache_-2f7b346a0264c680.png",
