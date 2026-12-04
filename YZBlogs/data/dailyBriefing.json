@@ -1,154 +1,157 @@
 {
   "edition": {
-    "date": "2026.12.04",
-    "weekday": "星期五",
+    "date": "2026.12.05",
+    "weekday": "星期六",
     "label": "每日选刊",
-    "notice": "今日选刊带你聚焦AI与网络安全升级、千亿大模型端侧突破、柯南第30部剧场版以及最新开源与策略游戏盛宴。"
+    "notice": "今日选刊带你速览初音未来VRChat演唱会、Qwen4端侧突破、黄仁勋国会质询及黑科技开源WSM。"
   },
   "items": [
     {
-      "id": "brief-20261204-1-4bb99313",
-      "category": "focus",
-      "title": "科技巨头联合发声：面对AI威胁须紧急升级加密安全体系",
-      "originalTitle": "Tech companies issue urgent call for advanced security over AI threat",
-      "source": "BBC News",
-      "sourceOrg": "BBC",
-      "sourceDate": "2026.12.03",
-      "url": "https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss",
+      "id": "brief-20261205-1-efc098c1",
+      "category": "news",
+      "title": "初音未来 YOZORA PROGRAM 虚拟音乐会即将登陆 VRChat",
+      "originalTitle": "Hatsune Miku YOZORA PROGRAM is Coming to VRChat",
+      "source": "Steam",
+      "sourceOrg": "VRChat / Crypton Future Media",
+      "sourceDate": "2026.12.04",
+      "url": "https://store.steampowered.com/news/app/438100/view/680768739393668743",
       "tags": [
-        "时政",
-        "网络"
-      ],
-      "summary": "在美国国家安全局（NSA）发布严重警告后，全球多家顶级科技公司联合发布声明，呼吁行业加快密码学与加密技术的升级步伐。专家指出，随着AI技术的爆发式演进，传统安全防护面临巨大冲击，保障关键基础设施网络安全的紧迫性已提升至最高级别。",
-      "highlights": [
-        "NSA发布安全警告促使科技巨头联合行动",
-        "AI技术快速演进对传统加密体系构成前所未有的威胁"
-      ],
-      "readingNote": "AI时代网络防御难度骤升，后量子与新型加密升级已成当务之急。",
-      "verifiedAt": "2026.12.04",
-      "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss"
-      ],
-      "cover": "/images/briefing/2026-12-04-1.jpg"
-    },
-    {
-      "id": "brief-20261204-2-58b1deed",
-      "category": "focus",
-      "title": "《名侦探柯南》第30部剧场版预告发布：重回命运起点热带乐园",
-      "originalTitle": "30th Detective Conan Film's Teaser Hints Return to Fateful Tropical Land",
-      "source": "Anime News Network",
-      "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.03",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-03/30th-detective-conan-film-teaser-hints-return-to-fateful-tropical-land/.244445",
-      "tags": [
+        "游戏",
         "ACGN"
       ],
-      "summary": "《名侦探柯南》第30部纪念剧场版《名侦探柯南：两大侦探》今日释出首支预告片，预告强烈暗示故事将重返工藤新一变身体育乐园“热带乐园”。影片将同时聚焦柯南与新一两条线索，预示着剧情或将迎来里程碑式的重磅突破。",
+      "summary": "初音未来将重返 VRChat 平台举办多场免费线上全景音乐会。玩家无需购票即可自由入场观赏，体验高沉浸感的虚拟演唱会盛宴，错过场次亦可参加后续补场。",
       "highlights": [
-        "第30部剧场版正式公布，剧情致敬初代起点热带乐园",
-        "江户川柯南与工藤新一双线并进，引发粉丝热议"
+        "零门槛免费入场，无需购买演唱会门票",
+        "提供多场次循环演出，方便全球玩家随时参与"
       ],
-      "readingNote": "三十周年里程碑作品，重温初心的同时或将推动主线剧情重大进展。",
-      "verifiedAt": "2026.12.04",
+      "readingNote": "VRChat 玩家与虚拟歌手粉丝不容错过的线上音乐盛典。",
+      "verifiedAt": "2026.12.05",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-03/30th-detective-conan-film-teaser-hints-return-to-fateful-tropical-land/.244445"
+        "https://store.steampowered.com/news/app/438100/view/680768739393668743"
       ]
     },
     {
-      "id": "brief-20261204-3-8cd3cb44",
+      "id": "brief-20261205-2-7228f867",
       "category": "news",
-      "title": "Millie 2发布：手机端成功流畅运行1770亿参数大模型与百万长上下文",
-      "originalTitle": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
-      "source": "Hugging Face Papers",
-      "sourceOrg": "Hugging Face",
+      "title": "通义千问 Qwen 4 发布：前沿智能全面迈向端侧部署",
+      "originalTitle": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "source": "Hugging Face Blog",
+      "sourceOrg": "Qwen Team / Hugging Face",
       "sourceDate": "2026.12.04",
-      "url": "https://huggingface.co/papers/2611.41874",
+      "url": "https://huggingface.co/blog/qwen4",
       "tags": [
         "AI大模型"
       ],
-      "summary": "最新论文提出Millie 2架构，首次实现在12GB内存的移动智能手机上流畅流式运行1770亿参数超大语言模型，并支持高达百万Token的长上下文。在iPhone 18 Pro上测试显示，短上下文生成速度可达14.1 token/s，打破了端侧大模型的能力上限。",
+      "summary": "通义千问团队推出全新的 Qwen 4 模型系列，重点突破在端侧设备上的轻量化与高智能推理体验，让前沿 AI 能力直接在本地手机和电脑上高效顺畅运行。",
       "highlights": [
-        "突破端侧硬件瓶颈，12GB内存手机即可承载千亿级大模型",
-        "支持百万级上下文，短文本生成速率达14.1 token/s"
+        "专注于端侧轻量化架构与高吞吐推理优化",
+        "大幅降低端侧设备部署门槛并提升响应速度"
       ],
-      "readingNote": "端侧模型极速进化，未来手机本地离线大模型应用前景广阔。",
-      "verifiedAt": "2026.12.04",
+      "readingNote": "端侧 AI 算力与体验演进的重要里程碑，开发者必看。",
+      "verifiedAt": "2026.12.05",
       "verificationUrls": [
-        "https://huggingface.co/papers/2611.41874"
+        "https://huggingface.co/blog/qwen4"
       ],
-      "cover": "/images/briefing/2026-12-04-3.jpg"
+      "cover": "/images/briefing/2026-12-05-2.jpg"
     },
     {
-      "id": "brief-20261204-4-4bbc3d56",
-      "category": "news",
-      "title": "forma：仅1.2MB的纯Rust版无头Blender，专为AI Agent打造",
-      "originalTitle": "wrong-nebula/forma (★3985)",
+      "id": "brief-20261205-3-d5de12ad",
+      "category": "reading",
+      "title": "人工智能系统的过失该归咎于谁？深度解构 AI 归责与法律伦理",
+      "originalTitle": "Who Is Accountable for the Acts of AI Systems?",
+      "source": "Hacker News",
+      "sourceOrg": "Harvard Magazine / Hacker News",
+      "sourceDate": "2026.12.04",
+      "url": "https://www.harvardmagazine.com/ai/ai-legal-responsibility",
+      "tags": [
+        "AI大模型",
+        "网络"
+      ],
+      "summary": "文章深入剖析了自主 AI 系统产生误导或侵权行为时的责任认定困局，从开发者、使用者及法律主体等多个维度探讨现行法律框架的局限性与未来立法方向。",
+      "highlights": [
+        "剖析现行法律体系在面对自主 AI 决策时的空白与困境",
+        "探讨开发者免责边界与用户滥用责任的归责标准"
+      ],
+      "readingNote": "前沿科技落地过程中无法回避的法治与伦理关键参考。",
+      "verifiedAt": "2026.12.05",
+      "verificationUrls": [
+        "https://www.harvardmagazine.com/ai/ai-legal-responsibility"
+      ],
+      "cover": "/images/briefing/2026-12-05-3.jpg"
+    },
+    {
+      "id": "brief-20261205-4-0da4f13d",
+      "category": "reading",
+      "title": "OpenAI 详述对齐评估机制：如何精准测量与防控大模型风险",
+      "originalTitle": "How we measure alignment",
+      "source": "OpenAI Blog",
+      "sourceOrg": "OpenAI",
+      "sourceDate": "2026.12.03",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "tags": [
+        "AI大模型"
+      ],
+      "summary": "OpenAI 官方详述了评估模型对齐效果的核心手段，结合静态测试集、训练及部署期的实时监控，以及红队对抗性审计，并坦诚分享了各方法的优缺点与局限。",
+      "highlights": [
+        "结合静态基准测试与动态红队对抗演练的多重防御机制",
+        "透明化阐述现有 AI 评估工具的覆盖死角与改进路径"
+      ],
+      "readingNote": "了解大模型安全防护机制与对齐评估前沿方法的极佳指南。",
+      "verifiedAt": "2026.12.05",
+      "verificationUrls": [
+        "https://openai.com/index/how-we-measure-alignment"
+      ],
+      "cover": "/images/briefing/2026-12-05-4.jpg"
+    },
+    {
+      "id": "brief-20261205-5-d070bc98",
+      "category": "focus",
+      "title": "特朗普公开力挺黄仁勋：芯片是世界最强武器，英伟达须受保护",
+      "originalTitle": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+      "source": "BBC News",
+      "sourceOrg": "BBC",
+      "sourceDate": "2026.12.04",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "时政",
+        "AI大模型"
+      ],
+      "summary": "在英伟达 CEO 黄仁勋就芯片与 AI 竞争接受美国国会密集质询次日，特朗普公开称芯片是当今最强大的战略武器，强力声援黄仁勋并表示科技领袖应受国家保护。",
+      "highlights": [
+        "黄仁勋国会听证会引发地缘政治与产业政策高度关注",
+        "高层明确将半导体芯片定位为核心战略竞争资源"
+      ],
+      "readingNote": "半导体产业博弈与国际政治动向紧密交织的焦点观察。",
+      "verifiedAt": "2026.12.05",
+      "verificationUrls": [
+        "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss"
+      ],
+      "cover": "/images/briefing/2026-12-05-5.jpg"
+    },
+    {
+      "id": "brief-20261205-6-430bd874",
+      "category": "focus",
+      "title": "GitHub 热门开源项目 WSM：在 Windows 上原生运行 macOS 应用",
+      "originalTitle": "mxhm11cr/WSM (★3128)",
       "source": "GitHub Trending",
       "sourceOrg": "GitHub",
       "sourceDate": "2026.12.02",
-      "url": "https://github.com/wrong-nebula/forma",
+      "url": "https://github.com/mxhm11cr/WSM",
       "tags": [
-        "GitHub开源热门"
-      ],
-      "summary": "热门开源项目forma是一个仅1.2MB体积的纯Rust编写3D建模引擎。作为无头Blender的轻量化替代品，它集成了3D B-rep边界表示建模引擎、命令行工具及MCP服务器，专门为AI Agent进行自动化3D设计与空间建模提供高性能支撑。",
-      "highlights": [
-        "极简1.2MB体积，纯Rust实现无头3D建模引擎",
-        "内置MCP服务端与CLI，深度适配AI Agent工具链调用"
-      ],
-      "readingNote": "为AI智能体量身定制的轻量级3D渲染与建模基础设施，极其实用。",
-      "verifiedAt": "2026.12.04",
-      "verificationUrls": [
-        "https://github.com/wrong-nebula/forma"
-      ],
-      "cover": "/images/briefing/2026-12-04-4.jpg"
-    },
-    {
-      "id": "brief-20261204-5-844dc878",
-      "category": "reading",
-      "title": "量子跃迁计划：Cloudflare宣布全面实现后量子加密时间表提前至2027年",
-      "originalTitle": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
-      "source": "Cloudflare Blog",
-      "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.03",
-      "url": "https://blog.cloudflare.com/project-quantum-leap/",
-      "tags": [
+        "GitHub开源热门",
         "网络"
       ],
-      "summary": "鉴于AI算力加速提升了突破传统加密算法的风险，Cloudflare今日正式启动“量子跃迁计划”，决定将其全网完成“后量子加密”（PQC）改造的截止目标从原计划的2029年提前至2027年。此举将推动全球互联网传输安全迎来了向防量子威胁时代的全面转型。",
+      "summary": "GitHub 斩获超 3000 星的开源黑科技项目 WSM，通过后台轻量运行时与无缝窗口渲染技术，实现了在 Windows 桌面原生顺畅运行 macOS 应用的突破。",
       "highlights": [
-        "将全面完成后量子加密时间节点提前两年至2027年",
-        "AI算力跃升倒逼网络底层加固，防范量子计算破解风险"
+        "无需完整虚拟机，实现 macOS 应用的窗口化无缝融合",
+        "提供跨平台应用开发与日常使用体验的全新替代方案"
       ],
-      "readingNote": "互联网底层设施防御升级的重要一步，展示了网络安全的前瞻布局。",
-      "verifiedAt": "2026.12.04",
+      "readingNote": "极客开发者不容错过的跨平台系统黑科技工具。",
+      "verifiedAt": "2026.12.05",
       "verificationUrls": [
-        "https://blog.cloudflare.com/project-quantum-leap/"
+        "https://github.com/mxhm11cr/WSM"
       ],
-      "cover": "/images/briefing/2026-12-04-5.jpg"
-    },
-    {
-      "id": "brief-20261204-6-8344dbec",
-      "category": "reading",
-      "title": "Steam「深玩远略2026」策略游戏节启幕：谋略佳作集中登场",
-      "originalTitle": "「深玩远略2026」策略游戏节，现已开启！",
-      "source": "Steam",
-      "sourceOrg": "Valve",
-      "sourceDate": "2026.12.03",
-      "url": "https://store.steampowered.com/news/group/46258037/view/680761758839735343",
-      "tags": [
-        "游戏"
-      ],
-      "summary": "Steam正式拉开为期七天的「深玩远略2026」策略游戏节大幕。活动汇聚了涵盖回合制策略、模拟经营、自动化建造及城建等多门类的优质作品，并提供丰富的试玩体验与大幅折扣优惠，为硬核策略玩家打造专属的年末游戏盛宴。",
-      "highlights": [
-        "涵盖策略、模拟经营、自动化等多种玩法类型的专门游戏节",
-        "2026年12月4日至10日限时举办，提供海量折扣与试玩"
-      ],
-      "readingNote": "脑力型玩家的节日，适合淘一些耐玩度极高的硬核独立策略游戏。",
-      "verifiedAt": "2026.12.04",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/group/46258037/view/680761758839735343"
-      ],
-      "cover": "/images/briefing/2026-12-04-6.jpg"
+      "cover": "/images/briefing/2026-12-05-6.jpg"
     }
   ]
 }

@@ -80,6 +80,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "9d3495be255b5fd5a4ed5ffb0b51026c492197ba81629782045d89b6c66a072d",
       "sourceSha256": "9d3495be255b5fd5a4ed5ffb0b51026c492197ba81629782045d89b6c66a072d"
+    },
+    "2026.12.05": {
+      "src": "/images/briefing/2026-12-05-2.jpg",
+      "alt": "2026.12.05 每日选刊封面",
+      "theme": "modern computer office setup, smartphone displaying local AI code, coffee cup, floating digital node overlays",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "5bbfde9478a32f50349c98bf5e7e804f4d5b006ebb9c1939d05d4a9a0bb21197",
+      "sourceSha256": "5bbfde9478a32f50349c98bf5e7e804f4d5b006ebb9c1939d05d4a9a0bb21197"
     }
   }
 }
