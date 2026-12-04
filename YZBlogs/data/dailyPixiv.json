@@ -2,20 +2,17 @@
   "updatedAt": "2026.12.04",
   "rankingDate": "2026.12.02",
   "count": 30,
+  "curated": true,
   "historyIds": [
     "152716046",
-    "152730004",
     "152702152",
     "152727067",
     "152689838",
     "152718821",
-    "152760305",
-    "152718535",
     "152728845",
     "152756817",
     "152701698",
     "152728911",
-    "152744334",
     "152728826",
     "152731914",
     "152719882",
@@ -33,6 +30,14 @@
     "47622933",
     "98253737",
     "96646930",
+    "152713442",
+    "152691155",
+    "152708296",
+    "152715617",
+    "152730004",
+    "152760305",
+    "152718535",
+    "152744334",
     "152692771",
     "152676101",
     "152689813",
@@ -219,28 +224,8 @@
       "isSensitive": false
     },
     {
-      "id": "152730004",
-      "rank": 2,
-      "title": "ｽﾈ",
-      "artist": "葉山",
-      "artistId": "176200",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/02/00/19/36/152730004_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/02/00/19/36/152730004_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152730004",
-      "tags": [
-        "原神",
-        "GenshinImpact",
-        "ミティヤ",
-        "バレリー"
-      ],
-      "width": 2155,
-      "height": 1289,
-      "date": "2026年12月02日 00:19",
-      "isSensitive": false
-    },
-    {
       "id": "152702152",
-      "rank": 3,
+      "rank": 2,
       "title": "🐰",
       "artist": "yukino",
       "artistId": "87927477",
@@ -261,7 +246,7 @@
     },
     {
       "id": "152727067",
-      "rank": 4,
+      "rank": 3,
       "title": "ハムちゃん 改",
       "artist": "うえのみぎ",
       "artistId": "37886530",
@@ -278,7 +263,7 @@
     },
     {
       "id": "152689838",
-      "rank": 5,
+      "rank": 4,
       "title": "OC",
       "artist": "DANGERDROP",
       "artistId": "341407",
@@ -298,7 +283,7 @@
     },
     {
       "id": "152718821",
-      "rank": 6,
+      "rank": 5,
       "title": "Fragrance",
       "artist": "ときわた",
       "artistId": "5300811",
@@ -318,50 +303,8 @@
       "isSensitive": false
     },
     {
-      "id": "152760305",
-      "rank": 7,
-      "title": "ふぁて25",
-      "artist": "樹碧",
-      "artistId": "2403500",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/02/21/41/53/152760305_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/02/21/41/53/152760305_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152760305",
-      "tags": [
-        "Fate/GrandOrder",
-        "ぐだぐだぷにぷにウォーズ!",
-        "高杉晋作(Fate)",
-        "久坂玄瑞(Fate)",
-        "吉田松陰(Fate)"
-      ],
-      "width": 1700,
-      "height": 1173,
-      "date": "2026年12月02日 21:41",
-      "isSensitive": false
-    },
-    {
-      "id": "152718535",
-      "rank": 8,
-      "title": "💖cm💖",
-      "artist": "YHM",
-      "artistId": "55321046",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/01/20/26/22/152718535_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/01/20/26/22/152718535_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152718535",
-      "tags": [
-        "drawing",
-        "少女",
-        "painting",
-        "draw",
-        "創作"
-      ],
-      "width": 1303,
-      "height": 1000,
-      "date": "2026年12月01日 20:26",
-      "isSensitive": false
-    },
-    {
       "id": "152728845",
-      "rank": 9,
+      "rank": 6,
       "title": "GTA6",
       "artist": "Hood",
       "artistId": "15408136",
@@ -382,7 +325,7 @@
     },
     {
       "id": "152756817",
-      "rank": 10,
+      "rank": 7,
       "title": "Ganyu Birthday 2026",
       "artist": "Harukix",
       "artistId": "15004315",
@@ -403,7 +346,7 @@
     },
     {
       "id": "152701698",
-      "rank": 11,
+      "rank": 8,
       "title": "蕾米埃尔套图",
       "artist": "末班车",
       "artistId": "43734858",
@@ -424,7 +367,7 @@
     },
     {
       "id": "152728911",
-      "rank": 12,
+      "rank": 9,
       "title": "残花",
       "artist": "グリーンナイト",
       "artistId": "5134892",
@@ -443,25 +386,8 @@
       "isSensitive": false
     },
     {
-      "id": "152744334",
-      "rank": 13,
-      "title": "悪者さんちのハムスター 無料公開キャンペーン実施！",
-      "artist": "ヤシン/マンガ連載中",
-      "artistId": "23261250",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/02/12/43/41/152744334_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/02/12/43/41/152744334_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152744334",
-      "tags": [
-        "悪者さんちのハムスター"
-      ],
-      "width": 2894,
-      "height": 2894,
-      "date": "2026年12月02日 12:43",
-      "isSensitive": false
-    },
-    {
       "id": "152728826",
-      "rank": 14,
+      "rank": 10,
       "title": "無題",
       "artist": "ゆに＊",
       "artistId": "15794689",
@@ -479,7 +405,7 @@
     },
     {
       "id": "152731914",
-      "rank": 15,
+      "rank": 11,
       "title": "无题",
       "artist": "Yanagi",
       "artistId": "18795644",
@@ -500,7 +426,7 @@
     },
     {
       "id": "152719882",
-      "rank": 16,
+      "rank": 12,
       "title": "好きなものが変わる時",
       "artist": "526",
       "artistId": "61725040",
@@ -520,7 +446,7 @@
     },
     {
       "id": "152753962",
-      "rank": 17,
+      "rank": 13,
       "title": "サンドローネ",
       "artist": "SushiSpin",
       "artistId": "8423651",
@@ -541,7 +467,7 @@
     },
     {
       "id": "152715545",
-      "rank": 18,
+      "rank": 14,
       "title": "ななよよ？！",
       "artist": "めだ茶",
       "artistId": "102904679",
@@ -558,6 +484,338 @@
       "width": 1408,
       "height": 1400,
       "date": "2026年12月01日 19:13",
+      "isSensitive": false
+    },
+    {
+      "id": "69263618",
+      "rank": 15,
+      "title": "❥(^_-)",
+      "artist": "籽姜",
+      "artistId": "16461050",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2018/06/16/23/57/27/69263618_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2018/06/16/23/57/27/69263618_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/69263618",
+      "tags": [
+        "R-18",
+        "碧蓝航线",
+        "Azur Lane",
+        "アズールレーン",
+        "魅惑の谷間"
+      ],
+      "width": 1969,
+      "height": 2358,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "124207190",
+      "rank": 16,
+      "title": "무제",
+      "artist": "アランK",
+      "artistId": "18514610",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2024/11/11/22/00/04/124207190_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2024/11/11/22/00/04/124207190_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/124207190",
+      "tags": [
+        "R-18",
+        "韓服",
+        "hanbok",
+        "騎乗位",
+        "骑乘位"
+      ],
+      "width": 1186,
+      "height": 1575,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "91664239",
+      "rank": 17,
+      "title": "早く欲しくてお尻を突き出してる山風ちゃん♡【ラフ】",
+      "artist": "わたのん",
+      "artistId": "1202103",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2021/08/02/00/00/17/91664239_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2021/08/02/00/00/17/91664239_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/91664239",
+      "tags": [
+        "R-18",
+        "艦これ",
+        "舰C",
+        "艦隊これくしょん",
+        "舰队collection"
+      ],
+      "width": 900,
+      "height": 545,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "112929723",
+      "rank": 18,
+      "title": "0114",
+      "artist": "MerryTail",
+      "artistId": "54742795",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2023/10/29/00/05/41/112929723_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2023/10/29/00/05/41/112929723_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/112929723",
+      "tags": [
+        "R-18",
+        "この素晴らしい世界に祝福を!",
+        "为美好的世界献上祝福！",
+        "このすば",
+        "素晴"
+      ],
+      "width": 2560,
+      "height": 3840,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "118396224",
+      "rank": 19,
+      "title": "平日里酷酷的德狗背地里是这样的!",
+      "artist": "dccccc",
+      "artistId": "96933116",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2024/05/03/21/13/32/118396224_p2_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2024/05/03/21/13/32/118396224_p2_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/118396224",
+      "tags": [
+        "R-18",
+        "テキサス(アークナイツ)",
+        "德克萨斯（明日方舟）",
+        "アークナイツ",
+        "明日方舟"
+      ],
+      "width": 832,
+      "height": 1216,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "96617179",
+      "rank": 20,
+      "title": "ﾝｯ♥…ｯ♥.......ｯ！♥",
+      "artist": "葉",
+      "artistId": "69963558",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2022/03/02/00/30/53/96617179_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2022/03/02/00/30/53/96617179_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/96617179",
+      "tags": [
+        "R-18",
+        "常闇トワ",
+        "常暗永远",
+        "汗だく",
+        "满身大汗"
+      ],
+      "width": 2732,
+      "height": 2048,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "123971980",
+      "rank": 21,
+      "title": "キサキ",
+      "artist": "Deatheach",
+      "artistId": "7207254",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2024/11/04/00/08/54/123971980_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2024/11/04/00/08/54/123971980_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/123971980",
+      "tags": [
+        "R-18",
+        "ブルアカ",
+        "ブルーアーカイブ",
+        "碧蓝档案",
+        "杏山カズサ(ハロウィン)"
+      ],
+      "width": 1600,
+      "height": 2000,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "144810588",
+      "rank": 22,
+      "title": "🔞313 Acheron(黄泉) Full->Fanbox",
+      "artist": "ATypo🔞",
+      "artistId": "12812040",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/05/15/22/00/03/144810588_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2026/05/15/22/00/03/144810588_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/144810588",
+      "tags": [
+        "R-18",
+        "100日チャレンジ",
+        "100 Day Challenge",
+        "HonkaiStarRail",
+        "崩壊スターレイル"
+      ],
+      "width": 3400,
+      "height": 6000,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "134507078",
+      "rank": 23,
+      "title": "083025",
+      "artist": "rororo",
+      "artistId": "64101854",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2025/08/30/19/18/01/134507078_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2025/08/30/19/18/01/134507078_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/134507078",
+      "tags": [
+        "R-18",
+        "綱手",
+        "纲手",
+        "千手綱手",
+        "千手纲手"
+      ],
+      "width": 2894,
+      "height": 4575,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "47622933",
+      "rank": 24,
+      "title": "【Ｃ87】新刊表紙",
+      "artist": "魔太郎",
+      "artistId": "1864423",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2014/12/18/23/59/41/47622933_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2014/12/18/23/59/41/47622933_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/47622933",
+      "tags": [
+        "R-18",
+        "ラブライブ!",
+        "Love Live!",
+        "南ことり",
+        "南小鸟"
+      ],
+      "width": 1000,
+      "height": 1270,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "98253737",
+      "rank": 25,
+      "title": "そばかす碧眼黒髪ショートヘアロリ巨乳（ロリ爆乳）ちゃん",
+      "artist": "わおわおわおん",
+      "artistId": "1529908",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2022/05/10/20/39/43/98253737_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2022/05/10/20/39/43/98253737_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/98253737",
+      "tags": [
+        "R-18",
+        "おっぱい",
+        "欧派",
+        "ロリ巨乳",
+        "巨乳萝莉"
+      ],
+      "width": 1400,
+      "height": 1880,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "96646930",
+      "rank": 26,
+      "title": "クリ責めされて潮吹きするダイドーちゃん",
+      "artist": "なつのみかん",
+      "artistId": "3406093",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2022/03/03/14/26/33/96646930_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2022/03/03/14/26/33/96646930_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/96646930",
+      "tags": [
+        "R-18",
+        "アズールレーン",
+        "碧蓝航线",
+        "ダイドー(アズールレーン)",
+        "黛朵 (碧蓝航线)"
+      ],
+      "width": 707,
+      "height": 1000,
+      "date": "2026.12.04",
+      "isSensitive": true
+    },
+    {
+      "id": "152713442",
+      "rank": 27,
+      "title": "星核ハンターvsサンブリンガー",
+      "artist": "佐々",
+      "artistId": "66526024",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/01/18/16/28/152713442_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/01/18/16/28/152713442_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152713442",
+      "tags": [
+        "ゼンゼロ",
+        "サンブリンガー",
+        "ゼンゼロxスターレイル"
+      ],
+      "width": 2000,
+      "height": 1230,
+      "date": "2026年12月01日 18:16",
+      "isSensitive": false
+    },
+    {
+      "id": "152691155",
+      "rank": 28,
+      "title": "2026/12/1",
+      "artist": "44C",
+      "artistId": "19063155",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/01/00/18/58/152691155_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/01/00/18/58/152691155_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152691155",
+      "tags": [
+        "ロビン(スターレイル)",
+        "ゼンレスゾーンゼロ",
+        "ZenlessZoneZero",
+        "崩壊:スターレイル",
+        "zzzero"
+      ],
+      "width": 2826,
+      "height": 4000,
+      "date": "2026年12月01日 00:18",
+      "isSensitive": true
+    },
+    {
+      "id": "152708296",
+      "rank": 29,
+      "title": "スー",
+      "artist": "Hong",
+      "artistId": "306422",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/01/14/59/48/152708296_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/01/14/59/48/152708296_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152708296",
+      "tags": [
+        "スー",
+        "エンドフィールド",
+        "ArknightsEndfield",
+        "Si",
+        "スー(エンドフィールド)"
+      ],
+      "width": 720,
+      "height": 1350,
+      "date": "2026年12月01日 14:59",
+      "isSensitive": true
+    },
+    {
+      "id": "152715617",
+      "rank": 30,
+      "title": "お昼寝アイノ",
+      "artist": "めだ茶",
+      "artistId": "102904679",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/01/19/15/27/152715617_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/01/19/15/27/152715617_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152715617",
+      "tags": [
+        "原神",
+        "GenshinImpact",
+        "アイノ(原神)"
+      ],
+      "width": 3000,
+      "height": 1546,
+      "date": "2026年12月01日 19:15",
       "isSensitive": false
     },
     {
