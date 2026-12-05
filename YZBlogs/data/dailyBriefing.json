@@ -1,157 +1,157 @@
 {
   "edition": {
-    "date": "2026.12.05",
-    "weekday": "星期六",
+    "date": "2026.12.06",
+    "weekday": "星期日",
     "label": "每日选刊",
-    "notice": "今日选刊带你速览初音未来VRChat演唱会、Qwen4端侧突破、黄仁勋国会质询及黑科技开源WSM。"
+    "notice": "今日聚焦AI巨头联合推进后量子加密、开源游戏兼容层探索与前沿动漫动态。"
   },
   "items": [
     {
-      "id": "brief-20261205-1-efc098c1",
-      "category": "news",
-      "title": "初音未来 YOZORA PROGRAM 虚拟音乐会即将登陆 VRChat",
-      "originalTitle": "Hatsune Miku YOZORA PROGRAM is Coming to VRChat",
-      "source": "Steam",
-      "sourceOrg": "VRChat / Crypton Future Media",
-      "sourceDate": "2026.12.04",
-      "url": "https://store.steampowered.com/news/app/438100/view/680768739393668743",
-      "tags": [
-        "游戏",
-        "ACGN"
-      ],
-      "summary": "初音未来将重返 VRChat 平台举办多场免费线上全景音乐会。玩家无需购票即可自由入场观赏，体验高沉浸感的虚拟演唱会盛宴，错过场次亦可参加后续补场。",
-      "highlights": [
-        "零门槛免费入场，无需购买演唱会门票",
-        "提供多场次循环演出，方便全球玩家随时参与"
-      ],
-      "readingNote": "VRChat 玩家与虚拟歌手粉丝不容错过的线上音乐盛典。",
-      "verifiedAt": "2026.12.05",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/app/438100/view/680768739393668743"
-      ]
-    },
-    {
-      "id": "brief-20261205-2-7228f867",
-      "category": "news",
-      "title": "通义千问 Qwen 4 发布：前沿智能全面迈向端侧部署",
-      "originalTitle": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-      "source": "Hugging Face Blog",
-      "sourceOrg": "Qwen Team / Hugging Face",
-      "sourceDate": "2026.12.04",
-      "url": "https://huggingface.co/blog/qwen4",
-      "tags": [
-        "AI大模型"
-      ],
-      "summary": "通义千问团队推出全新的 Qwen 4 模型系列，重点突破在端侧设备上的轻量化与高智能推理体验，让前沿 AI 能力直接在本地手机和电脑上高效顺畅运行。",
-      "highlights": [
-        "专注于端侧轻量化架构与高吞吐推理优化",
-        "大幅降低端侧设备部署门槛并提升响应速度"
-      ],
-      "readingNote": "端侧 AI 算力与体验演进的重要里程碑，开发者必看。",
-      "verifiedAt": "2026.12.05",
-      "verificationUrls": [
-        "https://huggingface.co/blog/qwen4"
-      ],
-      "cover": "/images/briefing/2026-12-05-2.jpg"
-    },
-    {
-      "id": "brief-20261205-3-d5de12ad",
-      "category": "reading",
-      "title": "人工智能系统的过失该归咎于谁？深度解构 AI 归责与法律伦理",
-      "originalTitle": "Who Is Accountable for the Acts of AI Systems?",
-      "source": "Hacker News",
-      "sourceOrg": "Harvard Magazine / Hacker News",
-      "sourceDate": "2026.12.04",
-      "url": "https://www.harvardmagazine.com/ai/ai-legal-responsibility",
+      "id": "brief-20261206-1-9a0a3bf9",
+      "category": "focus",
+      "title": "OpenAI与Anthropic联合声明：警惕传统密码学薄弱环节并加速部署后量子加密",
+      "originalTitle": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "source": "OpenAI News",
+      "sourceOrg": "OpenAI",
+      "sourceDate": "2026.12.05",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
       "tags": [
         "AI大模型",
         "网络"
       ],
-      "summary": "文章深入剖析了自主 AI 系统产生误导或侵权行为时的责任认定困局，从开发者、使用者及法律主体等多个维度探讨现行法律框架的局限性与未来立法方向。",
+      "summary": "OpenAI与Anthropic罕见发布联合声明，指出当前互联网使用的部分加密体系存在潜在脆弱性，呼吁全球技术界加速采用不受影响的NIST后量子密码学标准，以保障长远网络安全。",
       "highlights": [
-        "剖析现行法律体系在面对自主 AI 决策时的空白与困境",
-        "探讨开发者免责边界与用户滥用责任的归责标准"
+        "两大AI巨头联合警告传统公开密钥加密算法在未来计算环境下的安全隐患",
+        "力挺NIST已发布的后量子加密（PQC）标准，呼吁行业尽快完成算法迁移与基础设施升级"
       ],
-      "readingNote": "前沿科技落地过程中无法回避的法治与伦理关键参考。",
-      "verifiedAt": "2026.12.05",
+      "readingNote": "顶尖大模型机构联手关注密码学底层安全，预示着量子级算力演进正倒逼全网安全防御体系重塑。",
+      "verifiedAt": "2026.12.06",
       "verificationUrls": [
-        "https://www.harvardmagazine.com/ai/ai-legal-responsibility"
+        "https://openai.com/index/joint-statement-recent-advances-cryptography"
       ],
-      "cover": "/images/briefing/2026-12-05-3.jpg"
+      "cover": "/images/briefing/2026-12-06-1.jpg"
     },
     {
-      "id": "brief-20261205-4-0da4f13d",
+      "id": "brief-20261206-2-9a73a1d2",
+      "category": "focus",
+      "title": "暗黑犯罪漫改动画《蝙蝠杀手 Murciélago》公开最新PV，定档2027年1月9日",
+      "originalTitle": "Murciélago Anime's New Video Unveils More Cast, Theme Songs, January 9 Debut",
+      "source": "Anime News Network",
+      "sourceOrg": "Anime News Network",
+      "sourceDate": "2026.12.05",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-05/murcielago-anime-new-video-unveils-more-cast-theme-songs-january-9-debut/.244502",
+      "tags": [
+        "ACGN"
+      ],
+      "summary": "由よしむらかな原著的邪道犯罪动作漫画《蝙蝠杀手 Murciélago》发布新预告与主题歌情报，大森日雅与大地叶加入配音阵容，动画将于1月9日正式开播。",
+      "highlights": [
+        "公开全新主视觉与实机预告片，揭示高燃动作分镜与片头片尾曲片段",
+        "大森日雅等实力声优强势加盟，进一步完善重度犯罪题材的世界观群像塑造"
+      ],
+      "readingNote": "反英雄与恶女题材在近年的漫改市场中独树一帜，期待其动画化展现出的独特动作张力。",
+      "verifiedAt": "2026.12.06",
+      "verificationUrls": [
+        "https://www.animenewsnetwork.com/news/2026-12-05/murcielago-anime-new-video-unveils-more-cast-theme-songs-january-9-debut/.244502"
+      ],
+      "cover": "/images/briefing/2026-12-06-2.jpg"
+    },
+    {
+      "id": "brief-20261206-3-9c4bfaba",
       "category": "reading",
-      "title": "OpenAI 详述对齐评估机制：如何精准测量与防控大模型风险",
-      "originalTitle": "How we measure alignment",
-      "source": "OpenAI Blog",
-      "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.03",
-      "url": "https://openai.com/index/how-we-measure-alignment",
+      "title": "环境变量安全工具Varlock并入Cloudflare，合力筑牢本地开发与AI工作流密钥防线",
+      "originalTitle": "Varlock is joining Cloudflare",
+      "source": "Cloudflare Blog",
+      "sourceOrg": "Cloudflare",
+      "sourceDate": "2026.12.02",
+      "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
       "tags": [
+        "网络",
         "AI大模型"
       ],
-      "summary": "OpenAI 官方详述了评估模型对齐效果的核心手段，结合静态测试集、训练及部署期的实时监控，以及红队对抗性审计，并坦诚分享了各方法的优缺点与局限。",
+      "summary": "专注于结构化Schema验证与环境机密防护的Varlock团队宣布加入Cloudflare。双方将共同推进开源标准，为本地开发、生产部署及新兴AI工作流提供坚固的敏感配置安全保障。",
       "highlights": [
-        "结合静态基准测试与动态红队对抗演练的多重防御机制",
-        "透明化阐述现有 AI 评估工具的覆盖死角与改进路径"
+        "通过结构化Schema验证机制防止敏感Token与环境变量意外泄露",
+        "深度融合云原生边缘计算生态，填补AI Agent与CI/CD链条中机密保护的短板"
       ],
-      "readingNote": "了解大模型安全防护机制与对齐评估前沿方法的极佳指南。",
-      "verifiedAt": "2026.12.05",
+      "readingNote": "随着AI驱动的自动化工作流普及，密钥泄露风险成倍增加，规范环境变量校验已成为云安全刚需。",
+      "verifiedAt": "2026.12.06",
       "verificationUrls": [
-        "https://openai.com/index/how-we-measure-alignment"
+        "https://blog.cloudflare.com/varlock-joins-cloudflare/"
       ],
-      "cover": "/images/briefing/2026-12-05-4.jpg"
+      "cover": "/images/briefing/2026-12-06-3.jpg"
     },
     {
-      "id": "brief-20261205-5-d070bc98",
-      "category": "focus",
-      "title": "特朗普公开力挺黄仁勋：芯片是世界最强武器，英伟达须受保护",
-      "originalTitle": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
-      "source": "BBC News",
-      "sourceOrg": "BBC",
-      "sourceDate": "2026.12.04",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "时政",
-        "AI大模型"
-      ],
-      "summary": "在英伟达 CEO 黄仁勋就芯片与 AI 竞争接受美国国会密集质询次日，特朗普公开称芯片是当今最强大的战略武器，强力声援黄仁勋并表示科技领袖应受国家保护。",
-      "highlights": [
-        "黄仁勋国会听证会引发地缘政治与产业政策高度关注",
-        "高层明确将半导体芯片定位为核心战略竞争资源"
-      ],
-      "readingNote": "半导体产业博弈与国际政治动向紧密交织的焦点观察。",
-      "verifiedAt": "2026.12.05",
-      "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss"
-      ],
-      "cover": "/images/briefing/2026-12-05-5.jpg"
-    },
-    {
-      "id": "brief-20261205-6-430bd874",
-      "category": "focus",
-      "title": "GitHub 热门开源项目 WSM：在 Windows 上原生运行 macOS 应用",
-      "originalTitle": "mxhm11cr/WSM (★3128)",
+      "id": "brief-20261206-4-0240a9a7",
+      "category": "reading",
+      "title": "开源项目larp引发关注：探索Xbox Series向Windows D3D12图形兼容新途径",
+      "originalTitle": "gamingwithhomie/larp (★1321)",
       "source": "GitHub Trending",
       "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.02",
-      "url": "https://github.com/mxhm11cr/WSM",
+      "sourceDate": "2026.12.05",
+      "url": "https://github.com/gamingwithhomie/larp",
       "tags": [
-        "GitHub开源热门",
-        "网络"
+        "github开源热门",
+        "游戏"
       ],
-      "summary": "GitHub 斩获超 3000 星的开源黑科技项目 WSM，通过后台轻量运行时与无缝窗口渲染技术，实现了在 Windows 桌面原生顺畅运行 macOS 应用的突破。",
+      "summary": "GitHub开源项目larp采用GPL-3.0协议，旨在实现Xbox Series到Windows D3D12的底层图形兼容层。项目不包含任何专有游戏文件与版权资源，专注于图形接口的桥接与指令转译。",
       "highlights": [
-        "无需完整虚拟机，实现 macOS 应用的窗口化无缝融合",
-        "提供跨平台应用开发与日常使用体验的全新替代方案"
+        "开源实现次世代主机底层图形API向通用Direct3D 12的兼容映射桥梁",
+        "严格遵循开源协议并剥离专有资产，为跨平台底层渲染模拟提供了重要研究范例"
       ],
-      "readingNote": "极客开发者不容错过的跨平台系统黑科技工具。",
-      "verifiedAt": "2026.12.05",
+      "readingNote": "当代主机架构高度靠近PC，社区通过纯净兼容层对图形API的逆向探索兼具学术与实践价值。",
+      "verifiedAt": "2026.12.06",
       "verificationUrls": [
-        "https://github.com/mxhm11cr/WSM"
+        "https://github.com/gamingwithhomie/larp"
       ],
-      "cover": "/images/briefing/2026-12-05-6.jpg"
+      "cover": "/images/briefing/2026-12-06-4.jpg"
+    },
+    {
+      "id": "brief-20261206-5-f3fa054f",
+      "category": "news",
+      "title": "美军一架战机在霍尔木兹海峡坠毁，飞行员获救但事故原因成谜",
+      "originalTitle": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+      "source": "BBC News",
+      "sourceOrg": "BBC",
+      "sourceDate": "2026.12.05",
+      "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "时政"
+      ],
+      "summary": "一架美军战机在霍尔木兹海峡关键航道上空坠毁，飞行员获救且身体状况良好。官方表示尚未完全厘清战机坠毁的确切原因，目前相关调查与搜寻工作仍在进行中。",
+      "highlights": [
+        "事发地点位于极其敏感的中东咽喉要道霍尔木兹海峡，迅速引发国际地缘关注",
+        "美军搜救部队已成功救出落水飞行员，官方称尚不能断定是否涉及外部火力敌对行动"
+      ],
+      "readingNote": "中东战略水道突发战机坠毁事件，在当前脆弱的地缘局势下任何突发细节都可能引发连锁反应。",
+      "verifiedAt": "2026.12.06",
+      "verificationUrls": [
+        "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss"
+      ],
+      "cover": "/images/briefing/2026-12-06-5.jpg"
+    },
+    {
+      "id": "brief-20261206-6-e1658a63",
+      "category": "news",
+      "title": "《侏罗纪世界：进化3》发布保护区DLC实机，带刺装甲龙Spicomellus亮相",
+      "originalTitle": "Jurassic World Evolution 3: Sanctuary Expansion | Spicomellus Gameplay",
+      "source": "Steam News",
+      "sourceOrg": "Steam",
+      "sourceDate": "2026.12.05",
+      "url": "https://store.steampowered.com/news/app/2958130/view/719048701512780988",
+      "tags": [
+        "游戏"
+      ],
+      "summary": "恐龙模拟经营游戏《侏罗纪世界：进化3》展示了“保护区”全新扩展包的实机演示，身披标志性尖刺骨板的甲龙类恐龙Spicomellus正式公布，扩展包定于12月8日上线。",
+      "highlights": [
+        "公布Spicomellus在生态园区内的行为习性、独特防御骨刺外观及互动动画",
+        "推出全新保护区建造机制与生态调节系统，进一步丰富恐龙乐园的沙盒管理深度"
+      ],
+      "readingNote": "恐龙模拟经营老牌力作持续扩容，新物种独特的骨骼防御机制为园区生态系统增添了新看点。",
+      "verifiedAt": "2026.12.06",
+      "verificationUrls": [
+        "https://store.steampowered.com/news/app/2958130/view/719048701512780988"
+      ],
+      "cover": "/images/briefing/2026-12-06-6.jpg"
     }
   ]
 }

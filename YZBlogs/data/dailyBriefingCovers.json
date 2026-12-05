@@ -88,6 +88,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "5bbfde9478a32f50349c98bf5e7e804f4d5b006ebb9c1939d05d4a9a0bb21197",
       "sourceSha256": "5bbfde9478a32f50349c98bf5e7e804f4d5b006ebb9c1939d05d4a9a0bb21197"
+    },
+    "2026.12.06": {
+      "src": "/images/briefing/2026-12-06-1.jpg",
+      "alt": "2026.12.06 每日选刊封面",
+      "theme": "modern server room, quantum computing mainframe background, analyzing encrypted code on laptop screen, glowing network c",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "22e1f5b3ed166d7747cc1eefee1fb128ef0c7e2ec8854899c23803b15e413f7d",
+      "sourceSha256": "22e1f5b3ed166d7747cc1eefee1fb128ef0c7e2ec8854899c23803b15e413f7d"
     }
   }
 }

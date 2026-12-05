@@ -1,7 +1,164 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.05",
+  "asOfDate": "2026.12.06",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.05",
+        "weekday": "星期六",
+        "label": "每日选刊",
+        "notice": "今日选刊带你速览初音未来VRChat演唱会、Qwen4端侧突破、黄仁勋国会质询及黑科技开源WSM。"
+      },
+      "items": [
+        {
+          "id": "brief-20261205-1-efc098c1",
+          "category": "news",
+          "title": "初音未来 YOZORA PROGRAM 虚拟音乐会即将登陆 VRChat",
+          "originalTitle": "Hatsune Miku YOZORA PROGRAM is Coming to VRChat",
+          "source": "Steam",
+          "sourceOrg": "VRChat / Crypton Future Media",
+          "sourceDate": "2026.12.04",
+          "url": "https://store.steampowered.com/news/app/438100/view/680768739393668743",
+          "tags": [
+            "游戏",
+            "ACGN"
+          ],
+          "summary": "初音未来将重返 VRChat 平台举办多场免费线上全景音乐会。玩家无需购票即可自由入场观赏，体验高沉浸感的虚拟演唱会盛宴，错过场次亦可参加后续补场。",
+          "highlights": [
+            "零门槛免费入场，无需购买演唱会门票",
+            "提供多场次循环演出，方便全球玩家随时参与"
+          ],
+          "readingNote": "VRChat 玩家与虚拟歌手粉丝不容错过的线上音乐盛典。",
+          "verifiedAt": "2026.12.05",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/438100/view/680768739393668743"
+          ]
+        },
+        {
+          "id": "brief-20261205-2-7228f867",
+          "category": "news",
+          "title": "通义千问 Qwen 4 发布：前沿智能全面迈向端侧部署",
+          "originalTitle": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "source": "Hugging Face Blog",
+          "sourceOrg": "Qwen Team / Hugging Face",
+          "sourceDate": "2026.12.04",
+          "url": "https://huggingface.co/blog/qwen4",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "通义千问团队推出全新的 Qwen 4 模型系列，重点突破在端侧设备上的轻量化与高智能推理体验，让前沿 AI 能力直接在本地手机和电脑上高效顺畅运行。",
+          "highlights": [
+            "专注于端侧轻量化架构与高吞吐推理优化",
+            "大幅降低端侧设备部署门槛并提升响应速度"
+          ],
+          "readingNote": "端侧 AI 算力与体验演进的重要里程碑，开发者必看。",
+          "verifiedAt": "2026.12.05",
+          "verificationUrls": [
+            "https://huggingface.co/blog/qwen4"
+          ],
+          "cover": "/images/briefing/2026-12-05-2.jpg"
+        },
+        {
+          "id": "brief-20261205-3-d5de12ad",
+          "category": "reading",
+          "title": "人工智能系统的过失该归咎于谁？深度解构 AI 归责与法律伦理",
+          "originalTitle": "Who Is Accountable for the Acts of AI Systems?",
+          "source": "Hacker News",
+          "sourceOrg": "Harvard Magazine / Hacker News",
+          "sourceDate": "2026.12.04",
+          "url": "https://www.harvardmagazine.com/ai/ai-legal-responsibility",
+          "tags": [
+            "AI大模型",
+            "网络"
+          ],
+          "summary": "文章深入剖析了自主 AI 系统产生误导或侵权行为时的责任认定困局，从开发者、使用者及法律主体等多个维度探讨现行法律框架的局限性与未来立法方向。",
+          "highlights": [
+            "剖析现行法律体系在面对自主 AI 决策时的空白与困境",
+            "探讨开发者免责边界与用户滥用责任的归责标准"
+          ],
+          "readingNote": "前沿科技落地过程中无法回避的法治与伦理关键参考。",
+          "verifiedAt": "2026.12.05",
+          "verificationUrls": [
+            "https://www.harvardmagazine.com/ai/ai-legal-responsibility"
+          ],
+          "cover": "/images/briefing/2026-12-05-3.jpg"
+        },
+        {
+          "id": "brief-20261205-4-0da4f13d",
+          "category": "reading",
+          "title": "OpenAI 详述对齐评估机制：如何精准测量与防控大模型风险",
+          "originalTitle": "How we measure alignment",
+          "source": "OpenAI Blog",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.03",
+          "url": "https://openai.com/index/how-we-measure-alignment",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "OpenAI 官方详述了评估模型对齐效果的核心手段，结合静态测试集、训练及部署期的实时监控，以及红队对抗性审计，并坦诚分享了各方法的优缺点与局限。",
+          "highlights": [
+            "结合静态基准测试与动态红队对抗演练的多重防御机制",
+            "透明化阐述现有 AI 评估工具的覆盖死角与改进路径"
+          ],
+          "readingNote": "了解大模型安全防护机制与对齐评估前沿方法的极佳指南。",
+          "verifiedAt": "2026.12.05",
+          "verificationUrls": [
+            "https://openai.com/index/how-we-measure-alignment"
+          ],
+          "cover": "/images/briefing/2026-12-05-4.jpg"
+        },
+        {
+          "id": "brief-20261205-5-d070bc98",
+          "category": "focus",
+          "title": "特朗普公开力挺黄仁勋：芯片是世界最强武器，英伟达须受保护",
+          "originalTitle": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+          "source": "BBC News",
+          "sourceOrg": "BBC",
+          "sourceDate": "2026.12.04",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政",
+            "AI大模型"
+          ],
+          "summary": "在英伟达 CEO 黄仁勋就芯片与 AI 竞争接受美国国会密集质询次日，特朗普公开称芯片是当今最强大的战略武器，强力声援黄仁勋并表示科技领袖应受国家保护。",
+          "highlights": [
+            "黄仁勋国会听证会引发地缘政治与产业政策高度关注",
+            "高层明确将半导体芯片定位为核心战略竞争资源"
+          ],
+          "readingNote": "半导体产业博弈与国际政治动向紧密交织的焦点观察。",
+          "verifiedAt": "2026.12.05",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-05-5.jpg"
+        },
+        {
+          "id": "brief-20261205-6-430bd874",
+          "category": "focus",
+          "title": "GitHub 热门开源项目 WSM：在 Windows 上原生运行 macOS 应用",
+          "originalTitle": "mxhm11cr/WSM (★3128)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.12.02",
+          "url": "https://github.com/mxhm11cr/WSM",
+          "tags": [
+            "GitHub开源热门",
+            "网络"
+          ],
+          "summary": "GitHub 斩获超 3000 星的开源黑科技项目 WSM，通过后台轻量运行时与无缝窗口渲染技术，实现了在 Windows 桌面原生顺畅运行 macOS 应用的突破。",
+          "highlights": [
+            "无需完整虚拟机，实现 macOS 应用的窗口化无缝融合",
+            "提供跨平台应用开发与日常使用体验的全新替代方案"
+          ],
+          "readingNote": "极客开发者不容错过的跨平台系统黑科技工具。",
+          "verifiedAt": "2026.12.05",
+          "verificationUrls": [
+            "https://github.com/mxhm11cr/WSM"
+          ],
+          "cover": "/images/briefing/2026-12-05-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.04",
