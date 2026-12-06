@@ -96,6 +96,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "22e1f5b3ed166d7747cc1eefee1fb128ef0c7e2ec8854899c23803b15e413f7d",
       "sourceSha256": "22e1f5b3ed166d7747cc1eefee1fb128ef0c7e2ec8854899c23803b15e413f7d"
+    },
+    "2026.12.07": {
+      "src": "/images/briefing/2026-12-07-1.jpg",
+      "alt": "2026.12.07 每日选刊封面",
+      "theme": "modern tech lab, typing on laptop, dual monitor setup with code terminal, glowing computer desk",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "d2f8c6f7a1e56e10fbed41e0b192eb3743cfb1b6d7cf417ee57331e58a8ae9de",
+      "sourceSha256": "d2f8c6f7a1e56e10fbed41e0b192eb3743cfb1b6d7cf417ee57331e58a8ae9de"
     }
   }
 }

@@ -1,157 +1,157 @@
 {
   "edition": {
-    "date": "2026.12.06",
-    "weekday": "星期日",
+    "date": "2026.12.07",
+    "weekday": "星期一",
     "label": "每日选刊",
-    "notice": "今日聚焦AI巨头联合推进后量子加密、开源游戏兼容层探索与前沿动漫动态。"
+    "notice": "今日选刊为您带来轻量大模型开源、加州政府接入AI、美政坛变动与热门动漫游戏最新动态。"
   },
   "items": [
     {
-      "id": "brief-20261206-1-9a0a3bf9",
-      "category": "focus",
-      "title": "OpenAI与Anthropic联合声明：警惕传统密码学薄弱环节并加速部署后量子加密",
-      "originalTitle": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-      "source": "OpenAI News",
-      "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.05",
-      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "id": "brief-20261207-1-c9837527",
+      "category": "news",
+      "title": "单卡即可训练！开源轻量级Transformer模型Lyra亮相",
+      "originalTitle": "luka0x12/Lyra (★1710)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.02",
+      "url": "https://github.com/luka0x12/Lyra",
       "tags": [
-        "AI大模型",
-        "网络"
+        "github开源热门",
+        "AI大模型"
       ],
-      "summary": "OpenAI与Anthropic罕见发布联合声明，指出当前互联网使用的部分加密体系存在潜在脆弱性，呼吁全球技术界加速采用不受影响的NIST后量子密码学标准，以保障长远网络安全。",
+      "summary": "开源项目Lyra发布了一个参数量仅为3.26亿（326M）的Decoder-only Transformer模型。该模型仅使用单张消费级显卡RTX 3060 Ti，在64亿Token上完成了从零预训练，并开源了从预训练到SFT及推理的全套pipeline。",
       "highlights": [
-        "两大AI巨头联合警告传统公开密钥加密算法在未来计算环境下的安全隐患",
-        "力挺NIST已发布的后量子加密（PQC）标准，呼吁行业尽快完成算法迁移与基础设施升级"
+        "仅需消费级显卡RTX 3060 Ti即可完成从零预训练与微调全流程",
+        "完整开源训练、SFT与推理全套代码，降低大模型实验门槛"
       ],
-      "readingNote": "顶尖大模型机构联手关注密码学底层安全，预示着量子级算力演进正倒逼全网安全防御体系重塑。",
-      "verifiedAt": "2026.12.06",
+      "readingNote": "极低算力成本下的个人模型训练典范，适合大模型初学者与边缘计算研究者实践。",
+      "verifiedAt": "2026.12.07",
       "verificationUrls": [
-        "https://openai.com/index/joint-statement-recent-advances-cryptography"
+        "https://github.com/luka0x12/Lyra"
       ],
-      "cover": "/images/briefing/2026-12-06-1.jpg"
+      "cover": "/images/briefing/2026-12-07-1.jpg"
     },
     {
-      "id": "brief-20261206-2-9a73a1d2",
+      "id": "brief-20261207-2-29fff56f",
+      "category": "news",
+      "title": "《侏罗纪世界：进化3》公布“保护区”扩展包",
+      "originalTitle": "Jurassic World Evolution 3: Sanctuary Expansion | Archelon & Nothosaurus",
+      "source": "store.steampowered.com",
+      "sourceOrg": "Steam",
+      "sourceDate": "2026.12.06",
+      "url": "https://store.steampowered.com/news/app/2958130/view/719048701512781082",
+      "tags": [
+        "游戏"
+      ],
+      "summary": "模拟经营游戏《侏罗纪世界：进化3》正式官宣全新扩展包“保护区”，并将于12月8日上线。本次扩展包带来了史上最大海龟古巨龟（Archelon）与幻龙（Nothosaurus）等经典古生物，进一步丰富了水生公园生态与建置体验。",
+      "highlights": [
+        "确定于12月8日推出全新“保护区”扩展包内容",
+        "引入史上最大海龟古巨龟和幻龙等全新远古水生生物"
+      ],
+      "readingNote": "水生古生物爱好者不可错过的更新，海洋公园经营玩法更加丰富。",
+      "verifiedAt": "2026.12.07",
+      "verificationUrls": [
+        "https://store.steampowered.com/news/app/2958130/view/719048701512781082"
+      ],
+      "cover": "/images/briefing/2026-12-07-2.jpg"
+    },
+    {
+      "id": "brief-20261207-3-69eb25c7",
       "category": "focus",
-      "title": "暗黑犯罪漫改动画《蝙蝠杀手 Murciélago》公开最新PV，定档2027年1月9日",
-      "originalTitle": "Murciélago Anime's New Video Unveils More Cast, Theme Songs, January 9 Debut",
-      "source": "Anime News Network",
+      "title": "OpenAI扩展加州公职人员AI使用权限 降低使用门槛",
+      "originalTitle": "Expanding AI access for California’s public servants",
+      "source": "openai.com",
+      "sourceOrg": "OpenAI",
+      "sourceDate": "2026.12.04",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "tags": [
+        "AI大模型",
+        "时政"
+      ],
+      "summary": "OpenAI宣布针对符合条件的加州及地方政府机构推出扩展AI计划。符合条件的公职人员不仅可免去ChatGPT Enterprise的每月基础平台费，还能享受50%的用量折扣，旨在协助公共部门高效化并推广AI场景应用。",
+      "highlights": [
+        "免除加州政府机构ChatGPT Enterprise每月平台基础费用",
+        "提供额外50%的用量折扣，加速公共服务智能化普及"
+      ],
+      "readingNote": "前沿生成式AI加速切入政务场景，政企合作模式迎来新探索。",
+      "verifiedAt": "2026.12.07",
+      "verificationUrls": [
+        "https://openai.com/index/expanding-ai-access-california-government"
+      ],
+      "cover": "/images/briefing/2026-12-07-3.jpg"
+    },
+    {
+      "id": "brief-20261207-4-b8cf18f6",
+      "category": "focus",
+      "title": "热血漫改动画《不死不幸》宣布第二季将于2028年播出",
+      "originalTitle": "Undead Unluck Anime Season 2 to Air in 2028",
+      "source": "www.animenewsnetwork.com",
       "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.05",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-05/murcielago-anime-new-video-unveils-more-cast-theme-songs-january-9-debut/.244502",
+      "sourceDate": "2026.12.06",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-06/undead-unluck-anime-season-2-to-air-in-2028/.244524",
       "tags": [
         "ACGN"
       ],
-      "summary": "由よしむらかな原著的邪道犯罪动作漫画《蝙蝠杀手 Murciélago》发布新预告与主题歌情报，大森日雅与大地叶加入配音阵容，动画将于1月9日正式开播。",
+      "summary": "改编自户塚庆文同名漫画的TV动画《不死不幸》官方网站发布了第二季先行预告视觉图，并正式确认第二季动画将于2028年开播。粉丝将跟随否定者们再次开启充满奇幻战斗的热血物语。",
       "highlights": [
-        "公开全新主视觉与实机预告片，揭示高燃动作分镜与片头片尾曲片段",
-        "大森日雅等实力声优强势加盟，进一步完善重度犯罪题材的世界观群像塑造"
+        "官方发布第二季首张预告视觉图",
+        "确认续作动画将于2028年正式开播"
       ],
-      "readingNote": "反英雄与恶女题材在近年的漫改市场中独树一帜，期待其动画化展现出的独特动作张力。",
-      "verifiedAt": "2026.12.06",
+      "readingNote": "虽然仍需漫长等待，但第一季出色的制作质量让观众对续集充满期待。",
+      "verifiedAt": "2026.12.07",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-05/murcielago-anime-new-video-unveils-more-cast-theme-songs-january-9-debut/.244502"
+        "https://www.animenewsnetwork.com/news/2026-12-06/undead-unluck-anime-season-2-to-air-in-2028/.244524"
       ],
-      "cover": "/images/briefing/2026-12-06-2.jpg"
+      "cover": "/images/briefing/2026-12-07-4.jpg"
     },
     {
-      "id": "brief-20261206-3-9c4bfaba",
+      "id": "brief-20261207-5-9ca860c9",
       "category": "reading",
-      "title": "环境变量安全工具Varlock并入Cloudflare，合力筑牢本地开发与AI工作流密钥防线",
-      "originalTitle": "Varlock is joining Cloudflare",
-      "source": "Cloudflare Blog",
-      "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.02",
-      "url": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
+      "title": "实操剖析：部署大语言模型诱捕网络的安全实践",
+      "originalTitle": "Learnings from running an LLM honeypot network",
+      "source": "Hacker News",
+      "sourceOrg": "Vectoral Blog",
+      "sourceDate": "2026.12.06",
+      "url": "https://vectoral.com/blog/llm-honeypot-network",
       "tags": [
         "网络",
         "AI大模型"
       ],
-      "summary": "专注于结构化Schema验证与环境机密防护的Varlock团队宣布加入Cloudflare。双方将共同推进开源标准，为本地开发、生产部署及新兴AI工作流提供坚固的敏感配置安全保障。",
+      "summary": "安全研究人员通过部署专门针对大语言模型（LLM）的蜜罐网络，捕获并分析了攻击者对AI接口与智能体的攻击行为。文章梳理了提示词注入、未授权API调用等最新攻防动态，为AI基础设施安全提供了宝贵实战经验。",
       "highlights": [
-        "通过结构化Schema验证机制防止敏感Token与环境变量意外泄露",
-        "深度融合云原生边缘计算生态，填补AI Agent与CI/CD链条中机密保护的短板"
+        "分析了网络攻击者针对LLM API及 Prompt 注入的新型攻击手法",
+        "总结了针对AI基础设施进行安全防护与蜜罐监测的具体工程实践"
       ],
-      "readingNote": "随着AI驱动的自动化工作流普及，密钥泄露风险成倍增加，规范环境变量校验已成为云安全刚需。",
-      "verifiedAt": "2026.12.06",
+      "readingNote": "深入了解AI时代网络安全威胁与防御实战的优质技术文章。",
+      "verifiedAt": "2026.12.07",
       "verificationUrls": [
-        "https://blog.cloudflare.com/varlock-joins-cloudflare/"
+        "https://vectoral.com/blog/llm-honeypot-network"
       ],
-      "cover": "/images/briefing/2026-12-06-3.jpg"
+      "cover": "/images/briefing/2026-12-07-5.jpg"
     },
     {
-      "id": "brief-20261206-4-0240a9a7",
+      "id": "brief-20261207-6-00de8d5a",
       "category": "reading",
-      "title": "开源项目larp引发关注：探索Xbox Series向Windows D3D12图形兼容新途径",
-      "originalTitle": "gamingwithhomie/larp (★1321)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.05",
-      "url": "https://github.com/gamingwithhomie/larp",
-      "tags": [
-        "github开源热门",
-        "游戏"
-      ],
-      "summary": "GitHub开源项目larp采用GPL-3.0协议，旨在实现Xbox Series到Windows D3D12的底层图形兼容层。项目不包含任何专有游戏文件与版权资源，专注于图形接口的桥接与指令转译。",
-      "highlights": [
-        "开源实现次世代主机底层图形API向通用Direct3D 12的兼容映射桥梁",
-        "严格遵循开源协议并剥离专有资产，为跨平台底层渲染模拟提供了重要研究范例"
-      ],
-      "readingNote": "当代主机架构高度靠近PC，社区通过纯净兼容层对图形API的逆向探索兼具学术与实践价值。",
-      "verifiedAt": "2026.12.06",
-      "verificationUrls": [
-        "https://github.com/gamingwithhomie/larp"
-      ],
-      "cover": "/images/briefing/2026-12-06-4.jpg"
-    },
-    {
-      "id": "brief-20261206-5-f3fa054f",
-      "category": "news",
-      "title": "美军一架战机在霍尔木兹海峡坠毁，飞行员获救但事故原因成谜",
-      "originalTitle": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
-      "source": "BBC News",
-      "sourceOrg": "BBC",
-      "sourceDate": "2026.12.05",
-      "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
+      "title": "美参议院民主党领袖舒默宣布2028年放弃竞选连任",
+      "originalTitle": "Democratic Senate leader Chuck Schumer will not seek re-election in 2028",
+      "source": "feeds.bbci.co.uk",
+      "sourceOrg": "BBC News",
+      "sourceDate": "2026.12.06",
+      "url": "https://www.bbc.co.uk/news/articles/c804w3w6el56o?at_medium=RSS&at_campaign=rss",
       "tags": [
         "时政"
       ],
-      "summary": "一架美军战机在霍尔木兹海峡关键航道上空坠毁，飞行员获救且身体状况良好。官方表示尚未完全厘清战机坠毁的确切原因，目前相关调查与搜寻工作仍在进行中。",
+      "summary": "自1974年首次赢得公职以来长年活跃于美政坛的参议院民主党领袖查克·舒默宣布，他将在2028年任期届满后不再寻求连任，并表示“这是交接接力棒的时刻”。此举标志着美政坛老派领袖交接序幕的开启。",
       "highlights": [
-        "事发地点位于极其敏感的中东咽喉要道霍尔木兹海峡，迅速引发国际地缘关注",
-        "美军搜救部队已成功救出落水飞行员，官方称尚不能断定是否涉及外部火力敌对行动"
+        "资深民主党参议员舒默确认2028年任期结束后退休",
+        "美参议院领导层未来政治格局与新旧交接引发广泛关注"
       ],
-      "readingNote": "中东战略水道突发战机坠毁事件，在当前脆弱的地缘局势下任何突发细节都可能引发连锁反应。",
-      "verifiedAt": "2026.12.06",
+      "readingNote": "解读美国国会政治生态演变与民主党未来领导层重组的关键新闻。",
+      "verifiedAt": "2026.12.07",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss"
+        "https://www.bbc.co.uk/news/articles/c804w3w6el56o?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-06-5.jpg"
-    },
-    {
-      "id": "brief-20261206-6-e1658a63",
-      "category": "news",
-      "title": "《侏罗纪世界：进化3》发布保护区DLC实机，带刺装甲龙Spicomellus亮相",
-      "originalTitle": "Jurassic World Evolution 3: Sanctuary Expansion | Spicomellus Gameplay",
-      "source": "Steam News",
-      "sourceOrg": "Steam",
-      "sourceDate": "2026.12.05",
-      "url": "https://store.steampowered.com/news/app/2958130/view/719048701512780988",
-      "tags": [
-        "游戏"
-      ],
-      "summary": "恐龙模拟经营游戏《侏罗纪世界：进化3》展示了“保护区”全新扩展包的实机演示，身披标志性尖刺骨板的甲龙类恐龙Spicomellus正式公布，扩展包定于12月8日上线。",
-      "highlights": [
-        "公布Spicomellus在生态园区内的行为习性、独特防御骨刺外观及互动动画",
-        "推出全新保护区建造机制与生态调节系统，进一步丰富恐龙乐园的沙盒管理深度"
-      ],
-      "readingNote": "恐龙模拟经营老牌力作持续扩容，新物种独特的骨骼防御机制为园区生态系统增添了新看点。",
-      "verifiedAt": "2026.12.06",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/app/2958130/view/719048701512780988"
-      ],
-      "cover": "/images/briefing/2026-12-06-6.jpg"
+      "cover": "/images/briefing/2026-12-07-6.jpg"
     }
   ]
 }
