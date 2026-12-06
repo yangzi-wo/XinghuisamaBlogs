@@ -2,26 +2,17 @@
   "updatedAt": "2026.12.06",
   "rankingDate": "2026.12.04",
   "count": 30,
+  "curated": true,
   "historyIds": [
-    "152819242",
     "152776165",
-    "152775009",
     "152766549",
-    "152841780",
-    "152829458",
     "152766485",
     "152789314",
     "152831178",
-    "152774805",
-    "152805907",
-    "152824928",
     "152804673",
-    "152766522",
-    "152814115",
     "152776399",
     "152781832",
     "152792737",
-    "107632699",
     "152107983",
     "102079815",
     "137316738",
@@ -30,8 +21,34 @@
     "98495821",
     "92594201",
     "76039222",
-    "149826040",
     "65783035",
+    "152801348",
+    "152806301",
+    "152791951",
+    "152791485",
+    "152766765",
+    "152806157",
+    "115598202",
+    "71889504",
+    "152767367",
+    "152795059",
+    "152841102",
+    "152784182",
+    "152775954",
+    "152794218",
+    "152834668",
+    "142014902",
+    "152819242",
+    "152775009",
+    "152841780",
+    "152829458",
+    "152774805",
+    "152805907",
+    "152824928",
+    "152766522",
+    "152814115",
+    "107632699",
+    "149826040",
     "60482763",
     "152787717",
     "152787700",
@@ -272,28 +289,8 @@
   ],
   "items": [
     {
-      "id": "152819242",
-      "rank": 1,
-      "title": "どちたの〜？",
-      "artist": "遊ハち",
-      "artistId": "72177771",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/04/12/07/27/152819242_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/04/12/07/27/152819242_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152819242",
-      "tags": [
-        "猫",
-        "ハムスター",
-        "じわじわくる",
-        "どちたの〜?"
-      ],
-      "width": 3000,
-      "height": 4250,
-      "date": "2026年12月04日 12:07",
-      "isSensitive": false
-    },
-    {
       "id": "152776165",
-      "rank": 2,
+      "rank": 1,
       "title": "Sunbringer",
       "artist": "MyungYi",
       "artistId": "38444677",
@@ -313,29 +310,8 @@
       "isSensitive": false
     },
     {
-      "id": "152775009",
-      "rank": 3,
-      "title": "時のオカリナSwitch2",
-      "artist": "氷室ゆきちこ",
-      "artistId": "15588021",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/03/06/59/07/152775009_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/03/06/59/07/152775009_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152775009",
-      "tags": [
-        "ゼルダの伝説",
-        "時のオカリナ",
-        "リンク",
-        "ゼルダ姫",
-        "ナビィ"
-      ],
-      "width": 4549,
-      "height": 3387,
-      "date": "2026年12月03日 06:59",
-      "isSensitive": false
-    },
-    {
       "id": "152766549",
-      "rank": 4,
+      "rank": 2,
       "title": "🐱💤",
       "artist": "桃豆こまもち🍡3日目東ア16",
       "artistId": "42658805",
@@ -355,50 +331,8 @@
       "isSensitive": false
     },
     {
-      "id": "152841780",
-      "rank": 5,
-      "title": "ミセス・チョロブリンガー",
-      "artist": "あんぢい",
-      "artistId": "123845284",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/04/23/35/00/152841780_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/04/23/35/00/152841780_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152841780",
-      "tags": [
-        "ゼンゼロ",
-        "サンブリンガー",
-        "アキラ(ゼンゼロ)",
-        "ゼンレスゾーンゼロ",
-        "エルダ・サンブリンガー"
-      ],
-      "width": 2894,
-      "height": 3856,
-      "date": "2026年12月04日 23:35",
-      "isSensitive": false
-    },
-    {
-      "id": "152829458",
-      "rank": 6,
-      "title": "イエーイ✌️",
-      "artist": "犬好 晶(あきら)",
-      "artistId": "1504388",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/04/19/00/39/152829458_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/04/19/00/39/152829458_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152829458",
-      "tags": [
-        "クマとウサギは友達ではいられない",
-        "やったか!?",
-        "ついに!?",
-        "叙述トリック",
-        "美女が野獣"
-      ],
-      "width": 2480,
-      "height": 3508,
-      "date": "2026年12月04日 19:00",
-      "isSensitive": false
-    },
-    {
       "id": "152766485",
-      "rank": 7,
+      "rank": 3,
       "title": "リオ🐈‍⬛",
       "artist": "Mellozzo",
       "artistId": "25892105",
@@ -413,11 +347,11 @@
       "width": 1700,
       "height": 2405,
       "date": "2026年12月03日 00:00",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152789314",
-      "rank": 8,
+      "rank": 4,
       "title": "とっておきの一撃",
       "artist": "あきぺこコミケ受かりました",
       "artistId": "65882780",
@@ -438,7 +372,7 @@
     },
     {
       "id": "152831178",
-      "rank": 9,
+      "rank": 5,
       "title": "Ronova",
       "artist": "Yolanda",
       "artistId": "8349252",
@@ -458,71 +392,8 @@
       "isSensitive": false
     },
     {
-      "id": "152774805",
-      "rank": 10,
-      "title": "やる気は十分",
-      "artist": "天原",
-      "artistId": "12304",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/03/06/46/12/152774805_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/03/06/46/12/152774805_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152774805",
-      "tags": [
-        "オリジナル",
-        "セックスしないと出られない部屋",
-        "初めて以前のペア",
-        "無知シチュ",
-        "ガチ無知"
-      ],
-      "width": 972,
-      "height": 845,
-      "date": "2026年12月03日 06:46",
-      "isSensitive": true
-    },
-    {
-      "id": "152805907",
-      "rank": 11,
-      "title": "特殊幻覚ifトレーナー",
-      "artist": "駄陽",
-      "artistId": "41707274",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/04/00/20/57/152805907_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/04/00/20/57/152805907_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152805907",
-      "tags": [
-        "ステイゴールド(ウマ娘)",
-        "キンイロリョテイ(ウマ娘)",
-        "マスクド三冠バ",
-        "ステアト",
-        "オルフェーヴル(ウマ娘)"
-      ],
-      "width": 1116,
-      "height": 1550,
-      "date": "2026年12月04日 00:20",
-      "isSensitive": false
-    },
-    {
-      "id": "152824928",
-      "rank": 12,
-      "title": "「大丈夫だよ、彼女はすぐに自白するから」",
-      "artist": "翼@Tsubasachyan",
-      "artistId": "2874136",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/04/16/43/10/152824928_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/04/16/43/10/152824928_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152824928",
-      "tags": [
-        "白タイツ",
-        "シグウィン",
-        "メリュジーヌ(原神)",
-        "原神",
-        "蛍(原神)"
-      ],
-      "width": 2560,
-      "height": 1440,
-      "date": "2026年12月04日 16:43",
-      "isSensitive": true
-    },
-    {
       "id": "152804673",
-      "rank": 13,
+      "rank": 6,
       "title": "カンナ　らくがき",
       "artist": "スコッティ",
       "artistId": "103410",
@@ -541,45 +412,8 @@
       "isSensitive": false
     },
     {
-      "id": "152766522",
-      "rank": 14,
-      "title": "童顔顔モデルをアップデートしたので配布します。",
-      "artist": "スコッティ",
-      "artistId": "103410",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/03/00/00/16/152766522_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/03/00/00/16/152766522_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152766522",
-      "tags": [
-        "オリジナル",
-        "素材"
-      ],
-      "width": 4213,
-      "height": 3000,
-      "date": "2026年12月03日 00:00",
-      "isSensitive": false
-    },
-    {
-      "id": "152814115",
-      "rank": 15,
-      "title": "棘刺リベッター",
-      "artist": "Toy(e)",
-      "artistId": "423251",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/04/07/29/55/152814115_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/04/07/29/55/152814115_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152814115",
-      "tags": [
-        "電柱",
-        "棘刺",
-        "巨人"
-      ],
-      "width": 970,
-      "height": 1180,
-      "date": "2026年12月04日 07:29",
-      "isSensitive": false
-    },
-    {
       "id": "152776399",
-      "rank": 16,
+      "rank": 7,
       "title": "ʚ🩷ɞ",
       "artist": "ぷぅ",
       "artistId": "114344",
@@ -600,7 +434,7 @@
     },
     {
       "id": "152781832",
-      "rank": 17,
+      "rank": 8,
       "title": "😾",
       "artist": "tunyaoisi",
       "artistId": "96536284",
@@ -618,7 +452,7 @@
     },
     {
       "id": "152792737",
-      "rank": 18,
+      "rank": 9,
       "title": "ず～っとなかよし♡",
       "artist": "桃稚ちあ🎀3日目東ウ23ab",
       "artistId": "46994695",
@@ -638,29 +472,8 @@
       "isSensitive": false
     },
     {
-      "id": "107632699",
-      "rank": 19,
-      "title": "当番の日のユズ",
-      "artist": "荒居栂美",
-      "artistId": "2464368",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2023/04/29/18/33/55/107632699_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2023/04/29/18/33/55/107632699_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/107632699",
-      "tags": [
-        "R-18",
-        "ブルアカ",
-        "ブルーアーカイブ",
-        "碧蓝档案",
-        "ユズ"
-      ],
-      "width": 1036,
-      "height": 1450,
-      "date": "2026.12.06",
-      "isSensitive": true
-    },
-    {
       "id": "152107983",
-      "rank": 20,
+      "rank": 10,
       "title": "「CUFFS 晩秋のグッズ通販 2026」",
       "artist": "あらた",
       "artistId": "7724185",
@@ -679,7 +492,7 @@
     },
     {
       "id": "102079815",
-      "rank": 21,
+      "rank": 11,
       "title": "OC【差分28枚】",
       "artist": "Machi",
       "artistId": "4632856",
@@ -700,7 +513,7 @@
     },
     {
       "id": "137316738",
-      "rank": 22,
+      "rank": 12,
       "title": "ロリ天使とロリ悪魔がクリニックで甘々看病♡",
       "artist": "緑風マルト🌿",
       "artistId": "29164302",
@@ -721,7 +534,7 @@
     },
     {
       "id": "123029026",
-      "rank": 23,
+      "rank": 13,
       "title": "I字バランスFBK",
       "artist": "ぽめらっぷ",
       "artistId": "15273142",
@@ -742,7 +555,7 @@
     },
     {
       "id": "141311896",
-      "rank": 24,
+      "rank": 14,
       "title": "卡芙卡的红包 | カフカ",
       "artist": "Shinkualtt",
       "artistId": "105355526",
@@ -763,7 +576,7 @@
     },
     {
       "id": "98495821",
-      "rank": 25,
+      "rank": 15,
       "title": "-",
       "artist": "Budesonide",
       "artistId": "12656814",
@@ -784,7 +597,7 @@
     },
     {
       "id": "92594201",
-      "rank": 26,
+      "rank": 16,
       "title": "210908",
       "artist": "悪逆無道ナナちゃん",
       "artistId": "9368614",
@@ -805,7 +618,7 @@
     },
     {
       "id": "76039222",
-      "rank": 27,
+      "rank": 17,
       "title": "夏JK剥いちゃいました",
       "artist": "魔太郎",
       "artistId": "1864423",
@@ -825,29 +638,8 @@
       "isSensitive": true
     },
     {
-      "id": "149826040",
-      "rank": 28,
-      "title": "原神のナヴィアさん",
-      "artist": "モニカノ",
-      "artistId": "242010",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/09/19/02/39/32/149826040_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2026/09/19/02/39/32/149826040_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/149826040",
-      "tags": [
-        "R-18",
-        "ナヴィア(原神)",
-        "娜维娅（原神）",
-        "原神",
-        "Genshin Impact"
-      ],
-      "width": 2222,
-      "height": 2222,
-      "date": "2026.12.06",
-      "isSensitive": true
-    },
-    {
       "id": "65783035",
-      "rank": 29,
+      "rank": 18,
       "title": "【R-18新刊】日常幻想 Ⅰ-➈",
       "artist": "Dan·Evan",
       "artistId": "142066",
@@ -867,25 +659,255 @@
       "isSensitive": true
     },
     {
-      "id": "60482763",
-      "rank": 30,
-      "title": "【C91告知】鹿島さん、犯されます",
-      "artist": "あびすぐる",
-      "artistId": "5653510",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2016/12/22/01/56/46/60482763_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2016/12/22/01/56/46/60482763_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/60482763",
+      "id": "152801348",
+      "rank": 19,
+      "title": "ずっとおママの足を揉んであげるって言ってるのは？",
+      "artist": "翼@Tsubasachyan",
+      "artistId": "2874136",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/04/16/51/44/152801348-d1832e0f9277144fcbc570c6214d1a9d_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/04/16/51/44/152801348-d1832e0f9277144fcbc570c6214d1a9d_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152801348",
+      "tags": [
+        "白タイツ",
+        "ゼンレスゾーンゼロ",
+        "サンブリンガー",
+        "ドラキナ・サンブリンガー"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "date": "2026年12月03日 22:47",
+      "isSensitive": false
+    },
+    {
+      "id": "152806301",
+      "rank": 20,
+      "title": "お散歩",
+      "artist": "逆流茶会",
+      "artistId": "50258193",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/04/00/30/26/152806301_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/04/00/30/26/152806301_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152806301",
+      "tags": [
+        "魔物娘茶会",
+        "女の子",
+        "露出",
+        "マイクロビキニ",
+        "big"
+      ],
+      "width": 3333,
+      "height": 5000,
+      "date": "2026年12月04日 00:30",
+      "isSensitive": true
+    },
+    {
+      "id": "152791951",
+      "rank": 21,
+      "title": "♡CM♡",
+      "artist": "YHM",
+      "artistId": "55321046",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/03/19/25/17/152791951_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/03/19/25/17/152791951_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152791951",
+      "tags": [
+        "drawing",
+        "少女",
+        "painting",
+        "draw",
+        "創作"
+      ],
+      "width": 1310,
+      "height": 1000,
+      "date": "2026年12月03日 19:25",
+      "isSensitive": false
+    },
+    {
+      "id": "152791485",
+      "rank": 22,
+      "title": "boom🪄💥",
+      "artist": "霖晴Phosphorus",
+      "artistId": "105995704",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/03/19/10/55/152791485_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/03/19/10/55/152791485_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152791485",
+      "tags": [
+        "アークナイツ",
+        "明日方舟",
+        "Arknights",
+        "w",
+        "W(アークナイツ)"
+      ],
+      "width": 5000,
+      "height": 10000,
+      "date": "2026年12月03日 19:10",
+      "isSensitive": false
+    },
+    {
+      "id": "152766765",
+      "rank": 23,
+      "title": "C109新刊「OMNIBUS」予約開始！",
+      "artist": "B.V.",
+      "artistId": "13167207",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/03/00/01/17/152766765_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/03/00/01/17/152766765_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152766765",
+      "tags": [
+        "オリジナル",
+        "創作",
+        "C109",
+        "新刊",
+        "コミケ"
+      ],
+      "width": 1000,
+      "height": 1397,
+      "date": "2026年12月03日 00:01",
+      "isSensitive": false
+    },
+    {
+      "id": "152806157",
+      "rank": 24,
+      "title": "いろいろまとめ",
+      "artist": "ハジッコネコ",
+      "artistId": "23756379",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/04/00/27/01/152806157_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/04/00/27/01/152806157_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152806157",
+      "tags": [
+        "逃げ上手の若君",
+        "おそ松さん",
+        "アスカ",
+        "初音ミク",
+        "100users入り"
+      ],
+      "width": 2081,
+      "height": 1942,
+      "date": "2026年12月04日 00:27",
+      "isSensitive": false
+    },
+    {
+      "id": "115598202",
+      "rank": 25,
+      "title": "ユーベル",
+      "artist": "電磁砲二期",
+      "artistId": "3193378",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2024/01/30/00/04/49/115598202_p1_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2024/01/30/00/04/49/115598202_p1_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/115598202",
       "tags": [
         "R-18",
-        "艦これ",
-        "舰C",
-        "鹿島",
-        "鹿岛"
+        "葬送のフリーレン",
+        "葬送的芙莉莲",
+        "ユーベル",
+        "尤贝尔"
       ],
-      "width": 745,
-      "height": 1059,
+      "width": 853,
+      "height": 1200,
       "date": "2026.12.06",
       "isSensitive": true
+    },
+    {
+      "id": "71889504",
+      "rank": 26,
+      "title": "エウリュアレ",
+      "artist": "とけとう９/６活動終了",
+      "artistId": "17775569",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2018/11/30/00/24/39/71889504_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2018/11/30/00/24/39/71889504_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/71889504",
+      "tags": [
+        "R-18",
+        "エウリュアレ",
+        "尤瑞艾莉",
+        "FGO",
+        "Fate/Grand Order"
+      ],
+      "width": 1032,
+      "height": 1457,
+      "date": "2026.12.06",
+      "isSensitive": true
+    },
+    {
+      "id": "152767367",
+      "rank": 27,
+      "title": "アヒシャちゃん rkgk",
+      "artist": "DI LE TO | ディレト",
+      "artistId": "72384494",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/03/00/11/50/152767367_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/03/00/11/50/152767367_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152767367",
+      "tags": [
+        "女の子",
+        "オリジナル",
+        "うちの子",
+        "original",
+        "ボトムレス"
+      ],
+      "width": 4978,
+      "height": 7078,
+      "date": "2026年12月03日 00:11",
+      "isSensitive": false
+    },
+    {
+      "id": "152795059",
+      "rank": 28,
+      "title": "Reina",
+      "artist": "Dioretsa",
+      "artistId": "128194022",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/03/20/37/21/152795059_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/03/20/37/21/152795059_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152795059",
+      "tags": [
+        "女の子",
+        "少女",
+        "オリジナル",
+        "創作",
+        "oc"
+      ],
+      "width": 2377,
+      "height": 3328,
+      "date": "2026年12月03日 20:37",
+      "isSensitive": false
+    },
+    {
+      "id": "152841102",
+      "rank": 29,
+      "title": "【お仕事】Underwears10 -Precious-",
+      "artist": "秋乃える",
+      "artistId": "15440727",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/04/23/19/23/152841102_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/04/23/19/23/152841102_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152841102",
+      "tags": [
+        "オリジナル",
+        "仕事絵",
+        "狐娘",
+        "ぱんつ",
+        "パンツ"
+      ],
+      "width": 1000,
+      "height": 1465,
+      "date": "2026年12月04日 23:19",
+      "isSensitive": false
+    },
+    {
+      "id": "152784182",
+      "rank": 30,
+      "title": "蕾米埃尔x大挽昼！",
+      "artist": "彗星-C",
+      "artistId": "22398886",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/03/14/58/07/152784182_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/03/14/58/07/152784182_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152784182",
+      "tags": [
+        "女孩子",
+        "太美了",
+        "绝区零",
+        "蕾米埃尔",
+        "挽昼"
+      ],
+      "width": 6024,
+      "height": 3000,
+      "date": "2026年12月03日 14:58",
+      "isSensitive": false
     }
   ]
 }
