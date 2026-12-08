@@ -1,7 +1,164 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.07",
+  "asOfDate": "2026.12.08",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.07",
+        "weekday": "星期一",
+        "label": "每日选刊",
+        "notice": "今日选刊为您带来轻量大模型开源、加州政府接入AI、美政坛变动与热门动漫游戏最新动态。"
+      },
+      "items": [
+        {
+          "id": "brief-20261207-1-c9837527",
+          "category": "news",
+          "title": "单卡即可训练！开源轻量级Transformer模型Lyra亮相",
+          "originalTitle": "luka0x12/Lyra (★1710)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.12.02",
+          "url": "https://github.com/luka0x12/Lyra",
+          "tags": [
+            "github开源热门",
+            "AI大模型"
+          ],
+          "summary": "开源项目Lyra发布了一个参数量仅为3.26亿（326M）的Decoder-only Transformer模型。该模型仅使用单张消费级显卡RTX 3060 Ti，在64亿Token上完成了从零预训练，并开源了从预训练到SFT及推理的全套pipeline。",
+          "highlights": [
+            "仅需消费级显卡RTX 3060 Ti即可完成从零预训练与微调全流程",
+            "完整开源训练、SFT与推理全套代码，降低大模型实验门槛"
+          ],
+          "readingNote": "极低算力成本下的个人模型训练典范，适合大模型初学者与边缘计算研究者实践。",
+          "verifiedAt": "2026.12.07",
+          "verificationUrls": [
+            "https://github.com/luka0x12/Lyra"
+          ],
+          "cover": "/images/briefing/2026-12-07-1.jpg"
+        },
+        {
+          "id": "brief-20261207-2-29fff56f",
+          "category": "news",
+          "title": "《侏罗纪世界：进化3》公布“保护区”扩展包",
+          "originalTitle": "Jurassic World Evolution 3: Sanctuary Expansion | Archelon & Nothosaurus",
+          "source": "store.steampowered.com",
+          "sourceOrg": "Steam",
+          "sourceDate": "2026.12.06",
+          "url": "https://store.steampowered.com/news/app/2958130/view/719048701512781082",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "模拟经营游戏《侏罗纪世界：进化3》正式官宣全新扩展包“保护区”，并将于12月8日上线。本次扩展包带来了史上最大海龟古巨龟（Archelon）与幻龙（Nothosaurus）等经典古生物，进一步丰富了水生公园生态与建置体验。",
+          "highlights": [
+            "确定于12月8日推出全新“保护区”扩展包内容",
+            "引入史上最大海龟古巨龟和幻龙等全新远古水生生物"
+          ],
+          "readingNote": "水生古生物爱好者不可错过的更新，海洋公园经营玩法更加丰富。",
+          "verifiedAt": "2026.12.07",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/2958130/view/719048701512781082"
+          ],
+          "cover": "/images/briefing/2026-12-07-2.jpg"
+        },
+        {
+          "id": "brief-20261207-3-69eb25c7",
+          "category": "focus",
+          "title": "OpenAI扩展加州公职人员AI使用权限 降低使用门槛",
+          "originalTitle": "Expanding AI access for California’s public servants",
+          "source": "openai.com",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.04",
+          "url": "https://openai.com/index/expanding-ai-access-california-government",
+          "tags": [
+            "AI大模型",
+            "时政"
+          ],
+          "summary": "OpenAI宣布针对符合条件的加州及地方政府机构推出扩展AI计划。符合条件的公职人员不仅可免去ChatGPT Enterprise的每月基础平台费，还能享受50%的用量折扣，旨在协助公共部门高效化并推广AI场景应用。",
+          "highlights": [
+            "免除加州政府机构ChatGPT Enterprise每月平台基础费用",
+            "提供额外50%的用量折扣，加速公共服务智能化普及"
+          ],
+          "readingNote": "前沿生成式AI加速切入政务场景，政企合作模式迎来新探索。",
+          "verifiedAt": "2026.12.07",
+          "verificationUrls": [
+            "https://openai.com/index/expanding-ai-access-california-government"
+          ],
+          "cover": "/images/briefing/2026-12-07-3.jpg"
+        },
+        {
+          "id": "brief-20261207-4-b8cf18f6",
+          "category": "focus",
+          "title": "热血漫改动画《不死不幸》宣布第二季将于2028年播出",
+          "originalTitle": "Undead Unluck Anime Season 2 to Air in 2028",
+          "source": "www.animenewsnetwork.com",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.12.06",
+          "url": "https://www.animenewsnetwork.com/news/2026-12-06/undead-unluck-anime-season-2-to-air-in-2028/.244524",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "改编自户塚庆文同名漫画的TV动画《不死不幸》官方网站发布了第二季先行预告视觉图，并正式确认第二季动画将于2028年开播。粉丝将跟随否定者们再次开启充满奇幻战斗的热血物语。",
+          "highlights": [
+            "官方发布第二季首张预告视觉图",
+            "确认续作动画将于2028年正式开播"
+          ],
+          "readingNote": "虽然仍需漫长等待，但第一季出色的制作质量让观众对续集充满期待。",
+          "verifiedAt": "2026.12.07",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/news/2026-12-06/undead-unluck-anime-season-2-to-air-in-2028/.244524"
+          ],
+          "cover": "/images/briefing/2026-12-07-4.jpg"
+        },
+        {
+          "id": "brief-20261207-5-9ca860c9",
+          "category": "reading",
+          "title": "实操剖析：部署大语言模型诱捕网络的安全实践",
+          "originalTitle": "Learnings from running an LLM honeypot network",
+          "source": "Hacker News",
+          "sourceOrg": "Vectoral Blog",
+          "sourceDate": "2026.12.06",
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "tags": [
+            "网络",
+            "AI大模型"
+          ],
+          "summary": "安全研究人员通过部署专门针对大语言模型（LLM）的蜜罐网络，捕获并分析了攻击者对AI接口与智能体的攻击行为。文章梳理了提示词注入、未授权API调用等最新攻防动态，为AI基础设施安全提供了宝贵实战经验。",
+          "highlights": [
+            "分析了网络攻击者针对LLM API及 Prompt 注入的新型攻击手法",
+            "总结了针对AI基础设施进行安全防护与蜜罐监测的具体工程实践"
+          ],
+          "readingNote": "深入了解AI时代网络安全威胁与防御实战的优质技术文章。",
+          "verifiedAt": "2026.12.07",
+          "verificationUrls": [
+            "https://vectoral.com/blog/llm-honeypot-network"
+          ],
+          "cover": "/images/briefing/2026-12-07-5.jpg"
+        },
+        {
+          "id": "brief-20261207-6-00de8d5a",
+          "category": "reading",
+          "title": "美参议院民主党领袖舒默宣布2028年放弃竞选连任",
+          "originalTitle": "Democratic Senate leader Chuck Schumer will not seek re-election in 2028",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC News",
+          "sourceDate": "2026.12.06",
+          "url": "https://www.bbc.co.uk/news/articles/c804w3w6el56o?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "自1974年首次赢得公职以来长年活跃于美政坛的参议院民主党领袖查克·舒默宣布，他将在2028年任期届满后不再寻求连任，并表示“这是交接接力棒的时刻”。此举标志着美政坛老派领袖交接序幕的开启。",
+          "highlights": [
+            "资深民主党参议员舒默确认2028年任期结束后退休",
+            "美参议院领导层未来政治格局与新旧交接引发广泛关注"
+          ],
+          "readingNote": "解读美国国会政治生态演变与民主党未来领导层重组的关键新闻。",
+          "verifiedAt": "2026.12.07",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/c804w3w6el56o?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-07-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.06",
