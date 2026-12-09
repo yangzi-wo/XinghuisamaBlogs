@@ -120,6 +120,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "a846269a46266686cbe58540781133d3a26c904e7976217f3b193009d828ff8e",
       "sourceSha256": "a846269a46266686cbe58540781133d3a26c904e7976217f3b193009d828ff8e"
+    },
+    "2026.12.10": {
+      "src": "/images/briefing/2026-12-10-1.jpg",
+      "alt": "2026.12.10 每日选刊封面",
+      "theme": "cyber security monitoring room, dark office with blue glowing screens, typing on modern laptop keyboard, glowing server ",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "b590dc6035c725d399c265ef409b93673c86690086e1a3e5134b520b6f0fd34e",
+      "sourceSha256": "b590dc6035c725d399c265ef409b93673c86690086e1a3e5134b520b6f0fd34e"
     }
   }
 }

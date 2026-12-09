@@ -1,156 +1,156 @@
 {
   "edition": {
-    "date": "2026.12.09",
-    "weekday": "星期三",
+    "date": "2026.12.10",
+    "weekday": "星期四",
     "label": "每日选刊",
-    "notice": "科技巨头云集算力与网络博弈，开源兼容与安全智能齐头并进。"
+    "notice": "今日聚焦AI安全防御、工业智能应用、重磅游戏发售与国际局势变动，为您梳理最核心的资讯精粹。"
   },
   "items": [
     {
-      "id": "brief-20261209-1-519c1a59",
-      "category": "focus",
-      "title": "德国二战后首见：极右翼选择党在萨克森-安哈尔特州掌权",
-      "originalTitle": "Far right takes power in German state for first time since World War Two",
+      "id": "brief-20261210-1-3e9b96cf",
+      "category": "news",
+      "title": "Anthropic采取新限制 阻止Claude模型被用于网络攻防破解",
+      "originalTitle": "Anthropic tries to block Claude AI from being used to crack security systems",
       "source": "BBC News",
       "sourceOrg": "BBC",
-      "sourceDate": "2026.12.08",
-      "url": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "时政"
-      ],
-      "summary": "德国选择党（AfD）政客乌尔里希·齐格蒙德正式当选萨克森-安哈尔特州州长，标志着二战后极右翼势力首次在德国联邦州执政。德国总理对此发出警示，称这是德国现代政治格局的重大转折点，引发国际社会对欧洲政治右倾的深切关注。",
-      "highlights": [
-        "二战后极右翼政党首次在德国联邦州层面取得执政地位",
-        "德国总理警告此事件标志着深刻政治转折点并引发广泛社会抗议"
-      ],
-      "readingNote": "欧洲政治版图加速重构的标志性事件，后续对欧盟联合政策的影响值得持续观察。",
-      "verifiedAt": "2026.12.09",
-      "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss"
-      ],
-      "cover": "/images/briefing/2026-12-09-1.jpg"
-    },
-    {
-      "id": "brief-20261209-2-fee91937",
-      "category": "focus",
-      "title": "《失落星船：马拉松》“共生”更新上线并开启公开试玩周",
-      "originalTitle": "《失落星船：马拉松》共生公开试玩",
-      "source": "Steam 新闻",
-      "sourceOrg": "Valve / Bungie",
-      "sourceDate": "2026.12.08",
-      "url": "https://store.steampowered.com/news/app/3065800/view/710042136972625477",
-      "tags": [
-        "游戏"
-      ],
-      "summary": "《失落星船：马拉松》于12月9日至16日开启公开试玩周。本次“共生”重大更新引入了全新PvE远征模式以及PvP死斗测试版，新增角色毕肖与配套武器库，并开放多重协作组队挑战与独占外观奖励活动。",
-      "highlights": [
-        "引入永久PvE连续疾行“远征”模式与全新PvP死斗测试",
-        "12月9日至16日面向全体玩家开放试玩并同步开启组队活动"
-      ],
-      "readingNote": "撤离类射击机制与PvE玩法的深度融合，试玩期间是检验玩法改造成效的关键窗口。",
-      "verifiedAt": "2026.12.09",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/app/3065800/view/710042136972625477"
-      ],
-      "cover": "/images/briefing/2026-12-09-2.jpg"
-    },
-    {
-      "id": "brief-20261209-3-bc2c575c",
-      "category": "news",
-      "title": "OpenAI详解利用Codex协同应对关键软件漏洞",
-      "originalTitle": "Scaling a coordinated response to critical vulnerabilities",
-      "source": "OpenAI Blog",
-      "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.08",
-      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "sourceDate": "2026.12.09",
+      "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
       "tags": [
         "AI大模型",
         "网络"
       ],
-      "summary": "OpenAI发布案例展示其如何利用Codex模型构建自动化安全响应工作流。团队借助AI在各大软件生态中快速协同定位零日与高危漏洞、评估波及风险，并在补丁正式发布前自动生成并验证临时防护与修补方案。",
+      "summary": "Anthropic正在采取防范措施，阻止旗下Claude AI模型被黑客滥用于破解安全系统。随着AI模型在漏洞挖掘方面的能力持续增强，各大科技巨头与安全机构警示，企业与政府必须尽快提升自身网络防御水平。",
       "highlights": [
-        "使用Codex自动化排查多软件环境下的关键漏洞攻击面",
-        "在补丁出炉前完成防御模拟与防御规则的自动化快速生成"
+        "Anthropic加强Claude模型在网络攻防方面的安全限制",
+        "安全机构呼吁防范生成式AI工具被滥用造成的网络威胁"
       ],
-      "readingNote": "展示了大语言模型从‘辅助写代码’演进为‘自动化网络攻防与应急响应中枢’的应用范例。",
-      "verifiedAt": "2026.12.09",
+      "readingNote": "大模型攻防能力演进带来双刃剑效应，网络安全防御边界亟待全面重塑。",
+      "verifiedAt": "2026.12.10",
       "verificationUrls": [
-        "https://openai.com/index/vulnerability-response-with-ai"
+        "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-09-3.jpg"
+      "cover": "/images/briefing/2026-12-10-1.jpg"
     },
     {
-      "id": "brief-20261209-4-f23d480d",
+      "id": "brief-20261210-2-7af6183e",
       "category": "news",
-      "title": "《对马岛之魂：奇谭》衍生动画公布先行预告与新声优阵容",
-      "originalTitle": "Ghost of Tsushima: Legends Anime Reveals Teaser Trailer, New Cast Member",
-      "source": "Anime News Network",
-      "sourceOrg": "ANN",
-      "sourceDate": "2026.12.08",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-08/ghost-of-tsushima-legends-anime-reveals-teaser-trailer-new-cast-member/.244584",
+      "title": "《Warframe：Tau》免费大更新上线 开启双日星系新时代",
+      "originalTitle": "《Warframe：Tau》 - 免费更新现已推出",
+      "source": "Steam",
+      "sourceOrg": "Digital Extremes",
+      "sourceDate": "2026.12.09",
+      "url": "https://store.steampowered.com/news/app/230410/view/689775938650505402",
       "tags": [
-        "ACGN"
+        "游戏"
       ],
-      "summary": "改编自知名主机游戏多人模式的动画剧集《对马岛之魂：奇谭》正式公开最新预告影像，并宣布资深声优山口胜平加盟演出阵容。该动画预定于2028年上映，将深入探索奇谭模式中神秘的日式神鬼世界观与战鬼传奇。",
+      "summary": "《星际战甲》（Warframe）最新免费年度大更新《Tau》已正式上线。本次更新开放了全新的双日Tau星系与多张星图，并引入了第67款具有黑色侦探电影风格的新战甲Brysko，开启游戏下一个时代的宏大冒险。",
       "highlights": [
-        "公开最新先行预告片并确认山口胜平加盟配音团队",
-        "由同名动作游戏衍生，以奇幻和神鬼传说为核心叙事基调"
+        "开放全新双日星系Tau及多张全新星图与天体",
+        "推出第67款黑色侦探主题战甲Brysko"
       ],
-      "readingNote": "经典3A游戏IP向二次元动画化扩展的新一步，预告片视觉风格非常贴合神话和水墨意境。",
-      "verifiedAt": "2026.12.09",
+      "readingNote": "老牌刷宝射击游戏迎来历史级体量更新，老玩家回归的好时机。",
+      "verifiedAt": "2026.12.10",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-08/ghost-of-tsushima-legends-anime-reveals-teaser-trailer-new-cast-member/.244584"
+        "https://store.steampowered.com/news/app/230410/view/689775938650505402"
       ],
-      "cover": "/images/briefing/2026-12-09-4.jpg"
+      "cover": "/images/briefing/2026-12-10-2.jpg"
     },
     {
-      "id": "brief-20261209-5-b4e6d32a",
+      "id": "brief-20261210-3-d7c5cc7f",
       "category": "reading",
-      "title": "互联网版图变迁：三大科技巨头持有的IPv4地址总量首超美军",
-      "originalTitle": "Amazon, Microsoft and Google now hold more IPv4 addresses than the US military",
-      "source": "Hacker News",
-      "sourceOrg": "IPinfo",
+      "title": "马自达携手OpenAI 探索AI Agent在汽车设计与气动优化中的应用",
+      "originalTitle": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "source": "OpenAI",
+      "sourceOrg": "OpenAI",
       "sourceDate": "2026.12.09",
-      "url": "https://ipinfo.io/blog/state-of-the-internet-2026",
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "tags": [
+        "AI大模型"
+      ],
+      "summary": "马自达与OpenAI展开前沿合作，利用GPT-6 Astra等AI Agent推动汽车设计变革。双方通过智能仿真测试车辆碰撞部件、改善空气动力学性能，旨在将AI融入实体工业制造全流程。",
+      "highlights": [
+        "利用GPT-6 Astra等模型进行复杂物理碰撞与气动仿真",
+        "探索AI Agent在传统工业制造与汽车工程中的实用落地"
+      ],
+      "readingNote": "深度展示生成式AI与实体工程设计结合的成功落地方案。",
+      "verifiedAt": "2026.12.10",
+      "verificationUrls": [
+        "https://openai.com/index/mazda-openai-automotive-design-astra"
+      ],
+      "cover": "/images/briefing/2026-12-10-3.jpg"
+    },
+    {
+      "id": "brief-20261210-4-7e0c5525",
+      "category": "reading",
+      "title": "Cloudflare推出支持用户同意机制的实时性能监控功能 Zaraz RUM",
+      "originalTitle": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "source": "Cloudflare Blog",
+      "sourceOrg": "Cloudflare",
+      "sourceDate": "2026.12.09",
+      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
       "tags": [
         "网络"
       ],
-      "summary": "根据IPinfo最新发布的2026互联网现状报告，亚马逊、微软与谷歌三家云计算巨头持有的IPv4地址资源储备已正式超过美国军方。由于IPv4资源枯竭且价格高涨，云服务商通过持续收购形成了对全球关键底层网络资产的集中控制。",
+      "summary": "Cloudflare将其真实用户监控（RUM）集成至标签管理工具Zaraz，使网站能够在严格遵守EEA、英国及瑞士等地区隐私法规的前提下，基于访客授权合规收集页面性能数据。",
       "highlights": [
-        "亚马逊、微软和谷歌的IPv4地址总持有量首次突破历史临界点超越美军",
-        "反映出全球公网路由基础设施控制权进一步向超大规模云服务商倾斜"
+        "实现基于访客合规授权的真实用户页面性能数据采集",
+        "全面兼容欧洲及英国等地区严苛的隐私数据合规标准"
       ],
-      "readingNote": "深刻揭示了底层网络关键资源的‘寡头化’趋势，对理解全球公网云化格局具有高度参考价值。",
-      "verifiedAt": "2026.12.09",
+      "readingNote": "兼顾性能分析与数据隐私合规的网络边缘技术新实践。",
+      "verifiedAt": "2026.12.10",
       "verificationUrls": [
-        "https://ipinfo.io/blog/state-of-the-internet-2026"
+        "https://blog.cloudflare.com/consent-aware-rum-zaraz/"
       ],
-      "cover": "/images/briefing/2026-12-09-5.jpg"
+      "cover": "/images/briefing/2026-12-10-4.jpg"
     },
     {
-      "id": "brief-20261209-6-46bd9af5",
-      "category": "reading",
-      "title": "Xbox Series转Windows D3D12兼容层larp开源引发热潮",
-      "originalTitle": "larpcity/larp (★12050)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.05",
-      "url": "https://github.com/larpcity/larp",
+      "id": "brief-20261210-5-9cc402ca",
+      "category": "focus",
+      "title": "《雷顿教授与蒸汽新世界》正式发售 开启全新解谜之旅",
+      "originalTitle": "Professor Layton and the New World of Steam Out Now! 🎩",
+      "source": "Steam",
+      "sourceOrg": "Level-5",
+      "sourceDate": "2026.12.09",
+      "url": "https://store.steampowered.com/news/app/3384600/view/686398872497422436",
       "tags": [
-        "github开源热门",
-        "游戏"
+        "游戏",
+        "ACGN"
       ],
-      "summary": "GitHub热门项目larp采用GPL-3.0协议开源，该项目旨在构建从Xbox Series架构到Windows DirectX 12的指令与图形兼容层。项目本身不含任何专有游戏文件或素材，完全依靠纯净的API转译实现系统对接，在开源社区引起轰动。",
+      "summary": "LEVEL-5推理解谜系列新作《雷顿教授与蒸汽新世界》正式发售。本作收录了系列史上最丰富的解谜关卡，雷顿教授与路克将在蒸汽朋克风的新世界中展开全新冒险，适合单人挑战或与亲友同乐。",
       "highlights": [
-        "基于Direct3D 12实现Xbox Series图形架构到PC端的高效兼容转换",
-        "采用严格干净室逆向与接口映射设计，Star数迅速突破1.2万"
+        "收录雷顿教授系列史上数量最多的全新谜题关卡",
+        "全新蒸汽朋克美学设定与扣人心弦的侦探剧情线"
       ],
-      "readingNote": "系统底层转译与图形API映射的绝佳学习案例，为主机与PC跨平台技术探索提供了新思路。",
-      "verifiedAt": "2026.12.09",
+      "readingNote": "经典解谜IP重磅回归，推荐给所有喜爱推理解谜与蒸汽朋克风格的玩家。",
+      "verifiedAt": "2026.12.10",
       "verificationUrls": [
-        "https://github.com/larpcity/larp"
+        "https://store.steampowered.com/news/app/3384600/view/686398872497422436"
       ],
-      "cover": "/images/briefing/2026-12-09-6.jpg"
+      "cover": "/images/briefing/2026-12-10-5.jpg"
+    },
+    {
+      "id": "brief-20261210-6-dd32b509",
+      "category": "focus",
+      "title": "德国极右翼在东部州取得掌控权 默茨领导地位遭受猛烈批评",
+      "originalTitle": "Germany's Merz heavily criticised as far-right AfD takes charge in eastern state",
+      "source": "BBC News",
+      "sourceOrg": "BBC",
+      "sourceDate": "2026.12.09",
+      "url": "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "时政"
+      ],
+      "summary": "在极右翼的选择党（AfD）赢得表决并接管德国东部的萨克森-安哈尔特州后，基民盟（CDU）领导人弗里德里希·默茨面临来自政治对手的严重质问，被指责在关键政坛变局中遭遇领导力危机。",
+      "highlights": [
+        "极右翼AfD在萨克森-安哈尔特州表决胜利并取得主导权",
+        "默茨及基民盟面临应对极右翼崛起策略的广泛质疑"
+      ],
+      "readingNote": "欧洲政治格局深度调整的代表事件，反映出德国国内政坛分化加剧。",
+      "verifiedAt": "2026.12.10",
+      "verificationUrls": [
+        "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss"
+      ],
+      "cover": "/images/briefing/2026-12-10-6.jpg"
     }
   ]
 }
