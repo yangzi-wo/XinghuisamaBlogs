@@ -112,6 +112,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "62157f732e7f94ea26c5ab36520150ebe97069961689b3ac40b0eb09f293336c",
       "sourceSha256": "62157f732e7f94ea26c5ab36520150ebe97069961689b3ac40b0eb09f293336c"
+    },
+    "2026.12.09": {
+      "src": "/images/briefing/2026-12-09-1.jpg",
+      "alt": "2026.12.09 每日选刊封面",
+      "theme": "press conference room, microphones on podium, bustling political correspondents, broadcast cameras",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "a846269a46266686cbe58540781133d3a26c904e7976217f3b193009d828ff8e",
+      "sourceSha256": "a846269a46266686cbe58540781133d3a26c904e7976217f3b193009d828ff8e"
     }
   }
 }

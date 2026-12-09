@@ -1,7 +1,163 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.08",
+  "asOfDate": "2026.12.09",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.08",
+        "weekday": "星期二",
+        "label": "每日选刊",
+        "notice": "今日选刊涵盖 AI 代码生成革命、21年网络高秘漏洞、日本酷日本基金退场及最新游戏时政资讯。"
+      },
+      "items": [
+        {
+          "id": "brief-20261208-1-5387a4f4",
+          "category": "news",
+          "title": "Sierra 借助 OpenAI Codex 在 2 天内完成 3 个月开发工作",
+          "originalTitle": "Sierra completes 3 months of work in 2 days with Codex",
+          "source": "openai.com",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.04",
+          "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "Sierra 采用 OpenAI Codex 构建并扩展其内部 AI 平台，协助员工查找解答、准备会议与编写代码。原本需要 3 个月的软件研发流程，在 AI 编程助手的加持下压缩至仅需 2 天完成。",
+          "highlights": [
+            "Codex 助推企业内部 AI 平台快速迭代",
+            "软件研发效率大幅提升，显著缩短项目交付周期"
+          ],
+          "readingNote": "AI 驱动的代码生成工具正在重塑企业软件开发的生产力边界。",
+          "verifiedAt": "2026.12.08",
+          "verificationUrls": [
+            "https://openai.com/business/customer-stories/sierra-internal-ai-codex"
+          ],
+          "cover": "/images/briefing/2026-12-08-1.jpg"
+        },
+        {
+          "id": "brief-20261208-2-4ea347f7",
+          "category": "news",
+          "title": "Linux 内核存在 21 年久漏洞：可被特定 IPv6 数据包绕过防火墙",
+          "originalTitle": "21-Year-Old Linux Kernel Flaw Enables Firewall Bypass via Crafted IPv6 Packets",
+          "source": "Hacker News",
+          "sourceOrg": "Orca Security",
+          "sourceDate": "2026.12.07",
+          "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+          "tags": [
+            "网络"
+          ],
+          "summary": "安全研究人员揭示了 Linux 内核中隐藏长达 21 年的安全漏洞。攻击者通过构造特定的 IPv6 数据包，能够绕过防火墙过滤规则，对内部服务造成潜在的安全威胁。",
+          "highlights": [
+            "漏洞潜伏期长达 21 年，影响绝大多数 Linux 内核版本",
+            "特定构造的 IPv6 报文可直接越过防火墙拦截"
+          ],
+          "readingNote": "再次提醒我们基础底层网络协议栈与开源代码安全审计的重要性。",
+          "verifiedAt": "2026.12.08",
+          "verificationUrls": [
+            "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/"
+          ],
+          "cover": "/images/briefing/2026-12-08-2.jpg"
+        },
+        {
+          "id": "brief-20261208-3-c96acc96",
+          "category": "reading",
+          "title": "日本政府确认将在 2028 年前解散“酷日本基金”",
+          "originalTitle": "Japan Times: Japanese Government Confirms Dissolution of Cool Japan Fund by 2028",
+          "source": "www.animenewsnetwork.com",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.12.07",
+          "url": "https://www.animenewsnetwork.com/news/2026-12-07/japan-times-japanese-government-confirms-dissolution-of-cool-japan-fund-by-2028/.244533",
+          "tags": [
+            "ACGN",
+            "时政"
+          ],
+          "summary": "日本政府证实，用于向海外推广日本文化与动漫产业的“酷日本基金”（Cool Japan Fund）将于 2028 年前彻底解散。该基金自 2013 年成立以来已累计出现高达 540 亿日元的亏损。",
+          "highlights": [
+            "成立十余载出资效益欠佳，累计亏损额高达 540 亿日元",
+            "官办海外文化推广战略迎来重大调整与清算"
+          ],
+          "readingNote": "官僚机制与文化出海的碰撞典范，对 ACGN 文化商业化发展具有深刻启示。",
+          "verifiedAt": "2026.12.08",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/news/2026-12-07/japan-times-japanese-government-confirms-dissolution-of-cool-japan-fund-by-2028/.244533"
+          ],
+          "cover": "/images/briefing/2026-12-08-3.jpg"
+        },
+        {
+          "id": "brief-20261208-4-6a6d56d4",
+          "category": "reading",
+          "title": "埃森科特博弈组阁：或将成为以色列下一任总理",
+          "originalTitle": "Eisenkot's plan could make him Israel's next PM - but it's a gamble",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC News",
+          "sourceDate": "2026.12.07",
+          "url": "https://www.bbc.co.uk/news/articles/c6n839em4570o?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "随着以色列政局剧烈变动，前总参谋长加迪·埃森科特正在与各派系展开密集谈判。他计划在未来七天内的议会信任投票中建立新政府，以取代内塔尼亚胡，但这依然是一场充满悬念的博弈。",
+          "highlights": [
+            "未来七天议会投票成关键，决定新政府能否建立",
+            "政坛分歧加剧，内塔尼亚胡面临重大政治挑战"
+          ],
+          "readingNote": "中东政局又一重要节点，信任投票将决定以色列政权的走向。",
+          "verifiedAt": "2026.12.08",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/c6n839em4570o?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-08-4.jpg"
+        },
+        {
+          "id": "brief-20261208-5-0c49805b",
+          "category": "focus",
+          "title": "Sculta：仅 1.2MB 的纯 Rust 无头 Blender 引擎，专为 AI Agent 设计",
+          "originalTitle": "wrong-nebula/sculta (★12777)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.12.02",
+          "url": "https://github.com/wrong-nebula/sculta",
+          "tags": [
+            "github开源热门",
+            "AI大模型"
+          ],
+          "summary": "Sculta 是一个使用纯 Rust 重写的无头 3D B-rep 建模引擎，体积仅为 1.2MB。它提供了命令行工具与 MCP 服务器接口，专为 AI 智能体（AI Agent）直接操作与生成 3D 建模而打造。",
+          "highlights": [
+            "超轻量级 1.2MB 纯 Rust 实现，摆脱传统软件臃肿体量",
+            "集成 MCP 服务器与 CLI，方便 AI Agent 直接调用 3D 建模能力"
+          ],
+          "readingNote": "针对智能体生态打造的极简 3D 基础设施，展现了 Rust 与 AI 结合的巨大潜力。",
+          "verifiedAt": "2026.12.08",
+          "verificationUrls": [
+            "https://github.com/wrong-nebula/sculta"
+          ],
+          "cover": "/images/briefing/2026-12-08-5.jpg"
+        },
+        {
+          "id": "brief-20261208-6-54943260",
+          "category": "focus",
+          "title": "Steam 开启“暗黑学院风”特卖：汇聚神秘诡异题材与禁忌解谜游戏",
+          "originalTitle": "Dark Academia Fair",
+          "source": "store.steampowered.com",
+          "sourceOrg": "Steam",
+          "sourceDate": "2026.12.07",
+          "url": "https://store.steampowered.com/news/group/46231982/view/701026055100564244",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "Steam 举办 Dark Academia Fair 主题游戏特展与折扣活动，主打结合文学、艺术、神秘学与诡异解谜的“暗黑学院风格”游戏。玩家可以深入隐藏秘辛的档案馆，开启独特颠覆性的探索之旅。",
+          "highlights": [
+            "精选暗黑文学与诡异解谜风格独立游戏",
+            "打造氛围感满满的秘密档案馆式互动体验"
+          ],
+          "readingNote": "小众叙事与美学风格的盛宴，非常适合喜爱解谜与古怪文学氛围的游戏玩家。",
+          "verifiedAt": "2026.12.08",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/group/46231982/view/701026055100564244"
+          ],
+          "cover": "/images/briefing/2026-12-08-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.07",

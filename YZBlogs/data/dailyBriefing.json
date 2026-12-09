@@ -1,156 +1,156 @@
 {
   "edition": {
-    "date": "2026.12.08",
-    "weekday": "星期二",
+    "date": "2026.12.09",
+    "weekday": "星期三",
     "label": "每日选刊",
-    "notice": "今日选刊涵盖 AI 代码生成革命、21年网络高秘漏洞、日本酷日本基金退场及最新游戏时政资讯。"
+    "notice": "科技巨头云集算力与网络博弈，开源兼容与安全智能齐头并进。"
   },
   "items": [
     {
-      "id": "brief-20261208-1-5387a4f4",
-      "category": "news",
-      "title": "Sierra 借助 OpenAI Codex 在 2 天内完成 3 个月开发工作",
-      "originalTitle": "Sierra completes 3 months of work in 2 days with Codex",
-      "source": "openai.com",
-      "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.04",
-      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
-      "tags": [
-        "AI大模型"
-      ],
-      "summary": "Sierra 采用 OpenAI Codex 构建并扩展其内部 AI 平台，协助员工查找解答、准备会议与编写代码。原本需要 3 个月的软件研发流程，在 AI 编程助手的加持下压缩至仅需 2 天完成。",
-      "highlights": [
-        "Codex 助推企业内部 AI 平台快速迭代",
-        "软件研发效率大幅提升，显著缩短项目交付周期"
-      ],
-      "readingNote": "AI 驱动的代码生成工具正在重塑企业软件开发的生产力边界。",
-      "verifiedAt": "2026.12.08",
-      "verificationUrls": [
-        "https://openai.com/business/customer-stories/sierra-internal-ai-codex"
-      ],
-      "cover": "/images/briefing/2026-12-08-1.jpg"
-    },
-    {
-      "id": "brief-20261208-2-4ea347f7",
-      "category": "news",
-      "title": "Linux 内核存在 21 年久漏洞：可被特定 IPv6 数据包绕过防火墙",
-      "originalTitle": "21-Year-Old Linux Kernel Flaw Enables Firewall Bypass via Crafted IPv6 Packets",
-      "source": "Hacker News",
-      "sourceOrg": "Orca Security",
-      "sourceDate": "2026.12.07",
-      "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
-      "tags": [
-        "网络"
-      ],
-      "summary": "安全研究人员揭示了 Linux 内核中隐藏长达 21 年的安全漏洞。攻击者通过构造特定的 IPv6 数据包，能够绕过防火墙过滤规则，对内部服务造成潜在的安全威胁。",
-      "highlights": [
-        "漏洞潜伏期长达 21 年，影响绝大多数 Linux 内核版本",
-        "特定构造的 IPv6 报文可直接越过防火墙拦截"
-      ],
-      "readingNote": "再次提醒我们基础底层网络协议栈与开源代码安全审计的重要性。",
-      "verifiedAt": "2026.12.08",
-      "verificationUrls": [
-        "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/"
-      ],
-      "cover": "/images/briefing/2026-12-08-2.jpg"
-    },
-    {
-      "id": "brief-20261208-3-c96acc96",
-      "category": "reading",
-      "title": "日本政府确认将在 2028 年前解散“酷日本基金”",
-      "originalTitle": "Japan Times: Japanese Government Confirms Dissolution of Cool Japan Fund by 2028",
-      "source": "www.animenewsnetwork.com",
-      "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.07",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-07/japan-times-japanese-government-confirms-dissolution-of-cool-japan-fund-by-2028/.244533",
-      "tags": [
-        "ACGN",
-        "时政"
-      ],
-      "summary": "日本政府证实，用于向海外推广日本文化与动漫产业的“酷日本基金”（Cool Japan Fund）将于 2028 年前彻底解散。该基金自 2013 年成立以来已累计出现高达 540 亿日元的亏损。",
-      "highlights": [
-        "成立十余载出资效益欠佳，累计亏损额高达 540 亿日元",
-        "官办海外文化推广战略迎来重大调整与清算"
-      ],
-      "readingNote": "官僚机制与文化出海的碰撞典范，对 ACGN 文化商业化发展具有深刻启示。",
-      "verifiedAt": "2026.12.08",
-      "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-07/japan-times-japanese-government-confirms-dissolution-of-cool-japan-fund-by-2028/.244533"
-      ],
-      "cover": "/images/briefing/2026-12-08-3.jpg"
-    },
-    {
-      "id": "brief-20261208-4-6a6d56d4",
-      "category": "reading",
-      "title": "埃森科特博弈组阁：或将成为以色列下一任总理",
-      "originalTitle": "Eisenkot's plan could make him Israel's next PM - but it's a gamble",
-      "source": "feeds.bbci.co.uk",
-      "sourceOrg": "BBC News",
-      "sourceDate": "2026.12.07",
-      "url": "https://www.bbc.co.uk/news/articles/c6n839em4570o?at_medium=RSS&at_campaign=rss",
+      "id": "brief-20261209-1-519c1a59",
+      "category": "focus",
+      "title": "德国二战后首见：极右翼选择党在萨克森-安哈尔特州掌权",
+      "originalTitle": "Far right takes power in German state for first time since World War Two",
+      "source": "BBC News",
+      "sourceOrg": "BBC",
+      "sourceDate": "2026.12.08",
+      "url": "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss",
       "tags": [
         "时政"
       ],
-      "summary": "随着以色列政局剧烈变动，前总参谋长加迪·埃森科特正在与各派系展开密集谈判。他计划在未来七天内的议会信任投票中建立新政府，以取代内塔尼亚胡，但这依然是一场充满悬念的博弈。",
+      "summary": "德国选择党（AfD）政客乌尔里希·齐格蒙德正式当选萨克森-安哈尔特州州长，标志着二战后极右翼势力首次在德国联邦州执政。德国总理对此发出警示，称这是德国现代政治格局的重大转折点，引发国际社会对欧洲政治右倾的深切关注。",
       "highlights": [
-        "未来七天议会投票成关键，决定新政府能否建立",
-        "政坛分歧加剧，内塔尼亚胡面临重大政治挑战"
+        "二战后极右翼政党首次在德国联邦州层面取得执政地位",
+        "德国总理警告此事件标志着深刻政治转折点并引发广泛社会抗议"
       ],
-      "readingNote": "中东政局又一重要节点，信任投票将决定以色列政权的走向。",
-      "verifiedAt": "2026.12.08",
+      "readingNote": "欧洲政治版图加速重构的标志性事件，后续对欧盟联合政策的影响值得持续观察。",
+      "verifiedAt": "2026.12.09",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/c6n839em4570o?at_medium=RSS&at_campaign=rss"
+        "https://www.bbc.co.uk/news/articles/cj5y177legd0o?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-08-4.jpg"
+      "cover": "/images/briefing/2026-12-09-1.jpg"
     },
     {
-      "id": "brief-20261208-5-0c49805b",
+      "id": "brief-20261209-2-fee91937",
       "category": "focus",
-      "title": "Sculta：仅 1.2MB 的纯 Rust 无头 Blender 引擎，专为 AI Agent 设计",
-      "originalTitle": "wrong-nebula/sculta (★12777)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.02",
-      "url": "https://github.com/wrong-nebula/sculta",
-      "tags": [
-        "github开源热门",
-        "AI大模型"
-      ],
-      "summary": "Sculta 是一个使用纯 Rust 重写的无头 3D B-rep 建模引擎，体积仅为 1.2MB。它提供了命令行工具与 MCP 服务器接口，专为 AI 智能体（AI Agent）直接操作与生成 3D 建模而打造。",
-      "highlights": [
-        "超轻量级 1.2MB 纯 Rust 实现，摆脱传统软件臃肿体量",
-        "集成 MCP 服务器与 CLI，方便 AI Agent 直接调用 3D 建模能力"
-      ],
-      "readingNote": "针对智能体生态打造的极简 3D 基础设施，展现了 Rust 与 AI 结合的巨大潜力。",
-      "verifiedAt": "2026.12.08",
-      "verificationUrls": [
-        "https://github.com/wrong-nebula/sculta"
-      ],
-      "cover": "/images/briefing/2026-12-08-5.jpg"
-    },
-    {
-      "id": "brief-20261208-6-54943260",
-      "category": "focus",
-      "title": "Steam 开启“暗黑学院风”特卖：汇聚神秘诡异题材与禁忌解谜游戏",
-      "originalTitle": "Dark Academia Fair",
-      "source": "store.steampowered.com",
-      "sourceOrg": "Steam",
-      "sourceDate": "2026.12.07",
-      "url": "https://store.steampowered.com/news/group/46231982/view/701026055100564244",
+      "title": "《失落星船：马拉松》“共生”更新上线并开启公开试玩周",
+      "originalTitle": "《失落星船：马拉松》共生公开试玩",
+      "source": "Steam 新闻",
+      "sourceOrg": "Valve / Bungie",
+      "sourceDate": "2026.12.08",
+      "url": "https://store.steampowered.com/news/app/3065800/view/710042136972625477",
       "tags": [
         "游戏"
       ],
-      "summary": "Steam 举办 Dark Academia Fair 主题游戏特展与折扣活动，主打结合文学、艺术、神秘学与诡异解谜的“暗黑学院风格”游戏。玩家可以深入隐藏秘辛的档案馆，开启独特颠覆性的探索之旅。",
+      "summary": "《失落星船：马拉松》于12月9日至16日开启公开试玩周。本次“共生”重大更新引入了全新PvE远征模式以及PvP死斗测试版，新增角色毕肖与配套武器库，并开放多重协作组队挑战与独占外观奖励活动。",
       "highlights": [
-        "精选暗黑文学与诡异解谜风格独立游戏",
-        "打造氛围感满满的秘密档案馆式互动体验"
+        "引入永久PvE连续疾行“远征”模式与全新PvP死斗测试",
+        "12月9日至16日面向全体玩家开放试玩并同步开启组队活动"
       ],
-      "readingNote": "小众叙事与美学风格的盛宴，非常适合喜爱解谜与古怪文学氛围的游戏玩家。",
-      "verifiedAt": "2026.12.08",
+      "readingNote": "撤离类射击机制与PvE玩法的深度融合，试玩期间是检验玩法改造成效的关键窗口。",
+      "verifiedAt": "2026.12.09",
       "verificationUrls": [
-        "https://store.steampowered.com/news/group/46231982/view/701026055100564244"
+        "https://store.steampowered.com/news/app/3065800/view/710042136972625477"
       ],
-      "cover": "/images/briefing/2026-12-08-6.jpg"
+      "cover": "/images/briefing/2026-12-09-2.jpg"
+    },
+    {
+      "id": "brief-20261209-3-bc2c575c",
+      "category": "news",
+      "title": "OpenAI详解利用Codex协同应对关键软件漏洞",
+      "originalTitle": "Scaling a coordinated response to critical vulnerabilities",
+      "source": "OpenAI Blog",
+      "sourceOrg": "OpenAI",
+      "sourceDate": "2026.12.08",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "tags": [
+        "AI大模型",
+        "网络"
+      ],
+      "summary": "OpenAI发布案例展示其如何利用Codex模型构建自动化安全响应工作流。团队借助AI在各大软件生态中快速协同定位零日与高危漏洞、评估波及风险，并在补丁正式发布前自动生成并验证临时防护与修补方案。",
+      "highlights": [
+        "使用Codex自动化排查多软件环境下的关键漏洞攻击面",
+        "在补丁出炉前完成防御模拟与防御规则的自动化快速生成"
+      ],
+      "readingNote": "展示了大语言模型从‘辅助写代码’演进为‘自动化网络攻防与应急响应中枢’的应用范例。",
+      "verifiedAt": "2026.12.09",
+      "verificationUrls": [
+        "https://openai.com/index/vulnerability-response-with-ai"
+      ],
+      "cover": "/images/briefing/2026-12-09-3.jpg"
+    },
+    {
+      "id": "brief-20261209-4-f23d480d",
+      "category": "news",
+      "title": "《对马岛之魂：奇谭》衍生动画公布先行预告与新声优阵容",
+      "originalTitle": "Ghost of Tsushima: Legends Anime Reveals Teaser Trailer, New Cast Member",
+      "source": "Anime News Network",
+      "sourceOrg": "ANN",
+      "sourceDate": "2026.12.08",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-08/ghost-of-tsushima-legends-anime-reveals-teaser-trailer-new-cast-member/.244584",
+      "tags": [
+        "ACGN"
+      ],
+      "summary": "改编自知名主机游戏多人模式的动画剧集《对马岛之魂：奇谭》正式公开最新预告影像，并宣布资深声优山口胜平加盟演出阵容。该动画预定于2028年上映，将深入探索奇谭模式中神秘的日式神鬼世界观与战鬼传奇。",
+      "highlights": [
+        "公开最新先行预告片并确认山口胜平加盟配音团队",
+        "由同名动作游戏衍生，以奇幻和神鬼传说为核心叙事基调"
+      ],
+      "readingNote": "经典3A游戏IP向二次元动画化扩展的新一步，预告片视觉风格非常贴合神话和水墨意境。",
+      "verifiedAt": "2026.12.09",
+      "verificationUrls": [
+        "https://www.animenewsnetwork.com/news/2026-12-08/ghost-of-tsushima-legends-anime-reveals-teaser-trailer-new-cast-member/.244584"
+      ],
+      "cover": "/images/briefing/2026-12-09-4.jpg"
+    },
+    {
+      "id": "brief-20261209-5-b4e6d32a",
+      "category": "reading",
+      "title": "互联网版图变迁：三大科技巨头持有的IPv4地址总量首超美军",
+      "originalTitle": "Amazon, Microsoft and Google now hold more IPv4 addresses than the US military",
+      "source": "Hacker News",
+      "sourceOrg": "IPinfo",
+      "sourceDate": "2026.12.09",
+      "url": "https://ipinfo.io/blog/state-of-the-internet-2026",
+      "tags": [
+        "网络"
+      ],
+      "summary": "根据IPinfo最新发布的2026互联网现状报告，亚马逊、微软与谷歌三家云计算巨头持有的IPv4地址资源储备已正式超过美国军方。由于IPv4资源枯竭且价格高涨，云服务商通过持续收购形成了对全球关键底层网络资产的集中控制。",
+      "highlights": [
+        "亚马逊、微软和谷歌的IPv4地址总持有量首次突破历史临界点超越美军",
+        "反映出全球公网路由基础设施控制权进一步向超大规模云服务商倾斜"
+      ],
+      "readingNote": "深刻揭示了底层网络关键资源的‘寡头化’趋势，对理解全球公网云化格局具有高度参考价值。",
+      "verifiedAt": "2026.12.09",
+      "verificationUrls": [
+        "https://ipinfo.io/blog/state-of-the-internet-2026"
+      ],
+      "cover": "/images/briefing/2026-12-09-5.jpg"
+    },
+    {
+      "id": "brief-20261209-6-46bd9af5",
+      "category": "reading",
+      "title": "Xbox Series转Windows D3D12兼容层larp开源引发热潮",
+      "originalTitle": "larpcity/larp (★12050)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.05",
+      "url": "https://github.com/larpcity/larp",
+      "tags": [
+        "github开源热门",
+        "游戏"
+      ],
+      "summary": "GitHub热门项目larp采用GPL-3.0协议开源，该项目旨在构建从Xbox Series架构到Windows DirectX 12的指令与图形兼容层。项目本身不含任何专有游戏文件或素材，完全依靠纯净的API转译实现系统对接，在开源社区引起轰动。",
+      "highlights": [
+        "基于Direct3D 12实现Xbox Series图形架构到PC端的高效兼容转换",
+        "采用严格干净室逆向与接口映射设计，Star数迅速突破1.2万"
+      ],
+      "readingNote": "系统底层转译与图形API映射的绝佳学习案例，为主机与PC跨平台技术探索提供了新思路。",
+      "verifiedAt": "2026.12.09",
+      "verificationUrls": [
+        "https://github.com/larpcity/larp"
+      ],
+      "cover": "/images/briefing/2026-12-09-6.jpg"
     }
   ]
 }
