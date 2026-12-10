@@ -1,30 +1,24 @@
 {
   "updatedAt": "2026.12.10",
-  "rankingDate": "2026.12.08",
+  "rankingDate": "2026.12.09",
   "count": 30,
+  "curated": true,
   "historyIds": [
     "152969111",
-    "153005201",
     "152932870",
     "152979090",
     "152979104",
     "152937655",
-    "152965064",
     "152930857",
     "152944710",
-    "152947240",
     "152969087",
     "152969112",
     "152933616",
     "152979108",
     "152957917",
-    "152960805",
     "152934011",
-    "152934897",
     "153005835",
     "152954331",
-    "152963622",
-    "153002105",
     "151092955",
     "93675894",
     "102163546",
@@ -33,6 +27,23 @@
     "152498684",
     "102614598",
     "98735690",
+    "152969837",
+    "152991877",
+    "120679050",
+    "137067707",
+    "153008220",
+    "120215767",
+    "145246829",
+    "152984077",
+    "105536337",
+    "103563706",
+    "153005201",
+    "152965064",
+    "152947240",
+    "152960805",
+    "152934897",
+    "152963622",
+    "153002105",
     "152884851",
     "152956013",
     "152899715",
@@ -467,27 +478,8 @@
       "isSensitive": false
     },
     {
-      "id": "153005201",
-      "rank": 2,
-      "title": "白ストッキングの描き方はこちら！",
-      "artist": "翼@Tsubasachyan",
-      "artistId": "2874136",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/08/23/29/29/153005201_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/08/23/29/29/153005201_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/153005201",
-      "tags": [
-        "白タイツ",
-        "描き方",
-        "ストッキング"
-      ],
-      "width": 2560,
-      "height": 1791,
-      "date": "2026年12月08日 23:29",
-      "isSensitive": false
-    },
-    {
       "id": "152932870",
-      "rank": 3,
+      "rank": 2,
       "title": "2026069",
       "artist": "LOWRISE",
       "artistId": "4810960",
@@ -505,7 +497,7 @@
     },
     {
       "id": "152979090",
-      "rank": 4,
+      "rank": 3,
       "title": "FA",
       "artist": "soresaki",
       "artistId": "29187116",
@@ -524,7 +516,7 @@
     },
     {
       "id": "152979104",
-      "rank": 5,
+      "rank": 4,
       "title": "OC",
       "artist": "soresaki",
       "artistId": "29187116",
@@ -541,7 +533,7 @@
     },
     {
       "id": "152937655",
-      "rank": 6,
+      "rank": 5,
       "title": "🤍💙✨",
       "artist": "壱珂",
       "artistId": "40462352",
@@ -561,29 +553,8 @@
       "isSensitive": false
     },
     {
-      "id": "152965064",
-      "rank": 7,
-      "title": "発売がたのしみ",
-      "artist": "あんぢい",
-      "artistId": "123845284",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/07/22/28/22/152965064_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/07/22/28/22/152965064_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152965064",
-      "tags": [
-        "ファム・スール",
-        "空条承太郎",
-        "花京院の「魂」も賭けよう",
-        "PUKEY_GODDESS_SHOT_TRICK",
-        "とばっちり"
-      ],
-      "width": 2894,
-      "height": 3895,
-      "date": "2026年12月07日 22:28",
-      "isSensitive": false
-    },
-    {
       "id": "152930857",
-      "rank": 8,
+      "rank": 6,
       "title": "デート2",
       "artist": "Sab_",
       "artistId": "78590572",
@@ -600,11 +571,11 @@
       "width": 4441,
       "height": 6213,
       "date": "2026年12月07日 00:00",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152944710",
-      "rank": 9,
+      "rank": 7,
       "title": ".",
       "artist": "Homutan",
       "artistId": "58914348",
@@ -624,25 +595,8 @@
       "isSensitive": false
     },
     {
-      "id": "152947240",
-      "rank": 10,
-      "title": "おお〜♡",
-      "artist": "ヨーチ",
-      "artistId": "20672616",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/07/13/08/37/152947240_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/07/13/08/37/152947240_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152947240",
-      "tags": [
-        "ウマ娘百合ティーダービー"
-      ],
-      "width": 927,
-      "height": 927,
-      "date": "2026年12月07日 13:08",
-      "isSensitive": false
-    },
-    {
       "id": "152969087",
-      "rank": 11,
+      "rank": 8,
       "title": "ドスケベナースまゆちゃん💉💜",
       "artist": "カット",
       "artistId": "3428351",
@@ -659,11 +613,11 @@
       "width": 1791,
       "height": 2574,
       "date": "2026年12月08日 00:00",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152969112",
-      "rank": 12,
+      "rank": 9,
       "title": "パヒャヒャッ！",
       "artist": "ミルクセーキ＠冬コミ火ア35a",
       "artistId": "569672",
@@ -680,11 +634,11 @@
       "width": 1003,
       "height": 1416,
       "date": "2026年12月08日 00:00",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152933616",
-      "rank": 13,
+      "rank": 10,
       "title": "猫耳メイドいちる",
       "artist": "お徳用",
       "artistId": "7609394",
@@ -701,11 +655,11 @@
       "width": 945,
       "height": 1300,
       "date": "2026年12月07日 00:54",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152979108",
-      "rank": 14,
+      "rank": 11,
       "title": "ローソンコラボ【お仕事】",
       "artist": "我藤がなは/ Gatoh",
       "artistId": "13023",
@@ -726,7 +680,7 @@
     },
     {
       "id": "152957917",
-      "rank": 15,
+      "rank": 12,
       "title": "Soft Cherry Blossom Pink🌸",
       "artist": "イコモチ",
       "artistId": "801146",
@@ -746,26 +700,8 @@
       "isSensitive": false
     },
     {
-      "id": "152960805",
-      "rank": 16,
-      "title": "ひぐらしが鳴く間だけ、君とふたり",
-      "artist": "ヤスタツ",
-      "artistId": "5955801",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/07/21/00/28/152960805_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/07/21/00/28/152960805_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152960805",
-      "tags": [
-        "オリジナル",
-        "創作"
-      ],
-      "width": 2794,
-      "height": 3869,
-      "date": "2026年12月07日 21:00",
-      "isSensitive": false
-    },
-    {
       "id": "152934011",
-      "rank": 17,
+      "rank": 13,
       "title": "ダニカ",
       "artist": "ウラ",
       "artistId": "71432148",
@@ -785,28 +721,8 @@
       "isSensitive": false
     },
     {
-      "id": "152934897",
-      "rank": 18,
-      "title": "鬼龙院皋月（3p",
-      "artist": "冰冰子（澄澈之冰）",
-      "artistId": "46811099",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/07/01/31/44/152934897_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/07/01/31/44/152934897_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152934897",
-      "tags": [
-        "女の子",
-        "むちむち",
-        "鬼龍院皐月",
-        "ぴっちりスーツ"
-      ],
-      "width": 3000,
-      "height": 3600,
-      "date": "2026年12月07日 01:31",
-      "isSensitive": false
-    },
-    {
       "id": "153005835",
-      "rank": 19,
+      "rank": 14,
       "title": "Napoli",
       "artist": "Liaowen",
       "artistId": "30091333",
@@ -823,11 +739,11 @@
       "width": 3300,
       "height": 4272,
       "date": "2026年12月08日 23:43",
-      "isSensitive": true
+      "isSensitive": false
     },
     {
       "id": "152954331",
-      "rank": 20,
+      "rank": 15,
       "title": "🖤💜🐾",
       "artist": "さんご。",
       "artistId": "40365831",
@@ -847,50 +763,8 @@
       "isSensitive": false
     },
     {
-      "id": "152963622",
-      "rank": 21,
-      "title": "赤い",
-      "artist": "Yurika-R",
-      "artistId": "15131268",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/07/21/58/50/152963622_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/07/21/58/50/152963622_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152963622",
-      "tags": [
-        "オリジナル",
-        "創作",
-        "イラスト",
-        "背景",
-        "赤い"
-      ],
-      "width": 5000,
-      "height": 2094,
-      "date": "2026年12月07日 21:58",
-      "isSensitive": false
-    },
-    {
-      "id": "153002105",
-      "rank": 22,
-      "title": "スタレまとめ⑤",
-      "artist": "反町豆腐",
-      "artistId": "2914055",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/08/22/17/45/153002105_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/08/22/17/45/153002105_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/153002105",
-      "tags": [
-        "百合",
-        "崩壊スターレイル",
-        "マダム・ヘルタ",
-        "ルアン・メェイ",
-        "パール(スターレイル)"
-      ],
-      "width": 1395,
-      "height": 2055,
-      "date": "2026年12月08日 22:17",
-      "isSensitive": true
-    },
-    {
       "id": "151092955",
-      "rank": 23,
+      "rank": 16,
       "title": "Nikke Ade R18",
       "artist": "bright sky",
       "artistId": "35688828",
@@ -911,7 +785,7 @@
     },
     {
       "id": "93675894",
-      "rank": 24,
+      "rank": 17,
       "title": "ロリキャロル",
       "artist": "てんてこまい",
       "artistId": "2601736",
@@ -932,7 +806,7 @@
     },
     {
       "id": "102163546",
-      "rank": 25,
+      "rank": 18,
       "title": "Meteor",
       "artist": "Eπ",
       "artistId": "33955881",
@@ -953,7 +827,7 @@
     },
     {
       "id": "59879726",
-      "rank": 26,
+      "rank": 19,
       "title": "♡マシュちゃん♡",
       "artist": "芝士糖",
       "artistId": "3004090",
@@ -974,7 +848,7 @@
     },
     {
       "id": "106682027",
-      "rank": 27,
+      "rank": 20,
       "title": "优菈~#2",
       "artist": "离为火火",
       "artistId": "26418909",
@@ -995,7 +869,7 @@
     },
     {
       "id": "152498684",
-      "rank": 28,
+      "rank": 21,
       "title": "タイツいちる２",
       "artist": "お徳用",
       "artistId": "7609394",
@@ -1016,7 +890,7 @@
     },
     {
       "id": "102614598",
-      "rank": 29,
+      "rank": 22,
       "title": "音声作品・オナホ風紀委員長『勃起おちんぽの持ち込みは禁止します』",
       "artist": "Oni-noboru",
       "artistId": "660275",
@@ -1037,7 +911,7 @@
     },
     {
       "id": "98735690",
-      "rank": 30,
+      "rank": 23,
       "title": "無○転生　ロキシー抱き枕　表面進捗",
       "artist": "萌木雄太",
       "artistId": "359433",
@@ -1053,6 +927,153 @@
       ],
       "width": 326,
       "height": 1000,
+      "date": "2026.12.10",
+      "isSensitive": true
+    },
+    {
+      "id": "152969837",
+      "rank": 24,
+      "title": "レモンブルーハワイ",
+      "artist": "takimi",
+      "artistId": "16772922",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/08/00/09/08/152969837_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/08/00/09/08/152969837_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152969837",
+      "tags": [
+        "初音ミク",
+        "VOCALOID",
+        "Miku",
+        "女の子",
+        "ボーカロイド"
+      ],
+      "width": 1467,
+      "height": 2534,
+      "date": "2026年12月08日 00:09",
+      "isSensitive": false
+    },
+    {
+      "id": "152991877",
+      "rank": 25,
+      "title": "波とミク",
+      "artist": "omo",
+      "artistId": "127989567",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/08/18/21/52/152991877_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/08/18/21/52/152991877_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/152991877",
+      "tags": [
+        "VOCALOID",
+        "UTAU",
+        "初音ミク",
+        "HatsuneMiku",
+        "ミク"
+      ],
+      "width": 1500,
+      "height": 2102,
+      "date": "2026年12月08日 18:21",
+      "isSensitive": false
+    },
+    {
+      "id": "120679050",
+      "rank": 26,
+      "title": "水着ホタルの漫画 Part.1",
+      "artist": "Xinとobiwan",
+      "artistId": "258003",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2024/07/20/00/04/34/120679050_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2024/07/20/00/04/34/120679050_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/120679050",
+      "tags": [
+        "R-18",
+        "ホタル(スターレイル)",
+        "流萤（星穹铁道）",
+        "崩壊スターレイル",
+        "崩坏：星穹铁道"
+      ],
+      "width": 1000,
+      "height": 1378,
+      "date": "2026.12.10",
+      "isSensitive": true
+    },
+    {
+      "id": "137067707",
+      "rank": 27,
+      "title": "プ●ヤ豚さん便器×３",
+      "artist": "冬蟲夏草",
+      "artistId": "1599160",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2025/11/04/00/00/09/137067707_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2025/11/04/00/00/09/137067707_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/137067707",
+      "tags": [
+        "R-18",
+        "調教",
+        "调教",
+        "凌辱",
+        "sexual assault"
+      ],
+      "width": 1203,
+      "height": 910,
+      "date": "2026.12.10",
+      "isSensitive": true
+    },
+    {
+      "id": "153008220",
+      "rank": 28,
+      "title": "フランちゃん！",
+      "artist": "EO@2日目東7 B-32ab",
+      "artistId": "3261838",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/09/00/30/16/153008220_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/09/00/30/16/153008220_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/153008220",
+      "tags": [
+        "東方Project",
+        "東方",
+        "フランドール・スカーレット",
+        "フランちゃんウフフ",
+        "東方Project500users入り"
+      ],
+      "width": 2591,
+      "height": 3624,
+      "date": "2026年12月09日 00:30",
+      "isSensitive": false
+    },
+    {
+      "id": "120215767",
+      "rank": 29,
+      "title": "肛虐フェアリードロップ",
+      "artist": "ビンスキー",
+      "artistId": "14253294",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2024/07/03/23/52/26/120215767_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2024/07/03/23/52/26/120215767_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/120215767",
+      "tags": [
+        "R-18",
+        "フェアリードロップ",
+        "アナル",
+        "肛门",
+        "長乳首"
+      ],
+      "width": 2577,
+      "height": 3793,
+      "date": "2026.12.10",
+      "isSensitive": true
+    },
+    {
+      "id": "145246829",
+      "rank": 30,
+      "title": "🔞320 Robin(ロビン) Full->Fanbox",
+      "artist": "ATypo🔞",
+      "artistId": "12812040",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/05/26/22/00/05/145246829_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/540x540_70/img-master/img/2026/05/26/22/00/05/145246829_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/145246829",
+      "tags": [
+        "R-18",
+        "HonkaiStarRail",
+        "崩壊スターレイル",
+        "崩坏：星穹铁道",
+        "NSFW"
+      ],
+      "width": 3400,
+      "height": 6000,
       "date": "2026.12.10",
       "isSensitive": true
     }
