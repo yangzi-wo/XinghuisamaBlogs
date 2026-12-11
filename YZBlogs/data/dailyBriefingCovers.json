@@ -136,6 +136,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "d591fcc0d4f15ed3338fa2b7dbe93790a6bd1a61acce15b5ba5e1f00c6e69828",
       "sourceSha256": "d591fcc0d4f15ed3338fa2b7dbe93790a6bd1a61acce15b5ba5e1f00c6e69828"
+    },
+    "2026.12.12": {
+      "src": "/images/briefing/2026-12-12-1.jpg",
+      "alt": "2026.12.12 每日选刊封面",
+      "theme": "aquarium glass tunnel, holding a penguin plushie, blue underwater lighting, looking at swimming penguins",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "ba613781fa1bcabdf93f14b2c1118b69110ea34659463594ac92622386a2d824",
+      "sourceSha256": "ba613781fa1bcabdf93f14b2c1118b69110ea34659463594ac92622386a2d824"
     }
   }
 }

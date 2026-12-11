@@ -1,156 +1,157 @@
 {
   "edition": {
-    "date": "2026.12.11",
-    "weekday": "星期五",
+    "date": "2026.12.12",
+    "weekday": "星期六",
     "label": "每日选刊",
-    "notice": "今日焦点：以色列总理更迭引政坛剧变，生化奇兵新作与AI分子建模齐亮相。"
+    "notice": "今日看点涵盖GPT-6漏洞挖掘实战、生化奇兵新作官宣、Cloudflare开源Rust推理引擎及企鹅恋爱动画等重磅资讯。"
   },
   "items": [
     {
-      "id": "brief-20261211-1-7e1d1357",
+      "id": "brief-20261212-1-c3782804",
       "category": "news",
-      "title": "遭遇服务商安全事件，Cygames宣布将《赛马娘》等5款游戏迁移至AWS",
-      "originalTitle": "Cygames to Migrate 5 Games to Amazon Web Services After Unauthorized Access Incident at Current Server Provider NHN Techorus",
+      "title": "基于真实企鹅观察改编！《墨田企鹅恋爱白书》宣布TV动画化",
+      "originalTitle": "Sumida Penguin Renai Hakusho TV Anime Announced Based on Observed Love Lives of Real Penguins",
       "source": "Anime News Network",
-      "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.10",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-10/cygames-to-migrate-5-games-to-amazon-web-services-after-unauthorized-access-incident-at-current-/.244657",
+      "sourceOrg": "ANN",
+      "sourceDate": "2026.12.11",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-11/sumida-penguin-renai-hakusho-tv-anime-announced-based-on-observed-love-lives-of-real-penguins/.244703",
       "tags": [
-        "ACGN",
-        "网络"
+        "ACGN"
       ],
-      "summary": "因现有服务器托管商NHN Techorus发生未授权访问安全事件，知名游戏厂商Cygames宣布将其旗下的《碧蓝幻想》、日服《赛马娘 Pretty Derby》等5款主力游戏的基础设施全量迁移至亚马逊云科技（AWS），以保障用户数据安全与运营稳定。",
+      "summary": "官方宣布将推出电视动画《墨田企鹅恋爱白书》，预定于2027年4月开播。该作最大特色在于灵感源自墨田水族馆中真实观察记录到的企鹅复杂社交与恋爱关系网。首支预告片、主视觉图以及声优与制作团队阵容已同步公开。",
       "highlights": [
-        "受影响游戏包括日服《赛马娘》及《碧蓝幻想》等多款热门作品",
-        "事件源于第三方托管服务商的安全漏洞，Cygames迅速启动云端迁移规避风险"
+        "根据水族馆真实企鹅社交观察记录改编",
+        "公布宣传预告与声优阵容，定档2027年4月首播"
       ],
-      "readingNote": "大型二次元手游基础设施迁移成本高昂，此举凸显企业对数据安全与服务可用性的极高重视。",
-      "verifiedAt": "2026.12.11",
+      "readingNote": "独特而硬核的选题，现实企鹅比戏剧更抓马的爱恨情仇即将搬上荧幕。",
+      "verifiedAt": "2026.12.12",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-10/cygames-to-migrate-5-games-to-amazon-web-services-after-unauthorized-access-incident-at-current-/.244657"
+        "https://www.animenewsnetwork.com/news/2026-12-11/sumida-penguin-renai-hakusho-tv-anime-announced-based-on-observed-love-lives-of-real-penguins/.244703"
       ],
-      "cover": "/images/briefing/2026-12-11-1.jpg"
+      "cover": "/images/briefing/2026-12-12-1.jpg"
     },
     {
-      "id": "brief-20261211-2-8e497451",
+      "id": "brief-20261212-2-a3d3c1d7",
       "category": "news",
-      "title": "开源项目 Game-Anything 走红：通过智能交互玩转任何游戏",
-      "originalTitle": "HKUDS/Game-Anything (★5835)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.06",
-      "url": "https://github.com/HKUDS/Game-Anything",
-      "tags": [
-        "GitHub开源热门",
-        "AI大模型"
-      ],
-      "summary": "由香港大学团队开源的项目 Game-Anything 近期热度飙升。该项目旨在探索跨游戏的通用智能体技术，通过统一的多模态学习与环境交互框架，让AI能够理解、操作并自主学习各类复杂游戏，在开源社区获得超5800星标。",
-      "highlights": [
-        "构建面向多类型游戏的通用自主学习智能体框架",
-        "GitHub收获超过5800颗星标，为AI具身交互研究提供全新思路"
-      ],
-      "readingNote": "多模态与游戏环境结合正成为验证通用智能体决策能力的热门试验场。",
-      "verifiedAt": "2026.12.11",
-      "verificationUrls": [
-        "https://github.com/HKUDS/Game-Anything"
-      ],
-      "cover": "/images/briefing/2026-12-11-2.jpg"
-    },
-    {
-      "id": "brief-20261211-3-02987800",
-      "category": "reading",
-      "title": "OpenAI 探索 AI 重建分子结构：GPT-6.2 Astra 评测冷冻电镜任务",
-      "originalTitle": "Reconstructing molecular structures with AI",
-      "source": "OpenAI News",
-      "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.10",
-      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
-      "tags": [
-        "AI大模型"
-      ],
-      "summary": "OpenAI 与 Ligo Biosciences 联合构建了涵盖100项冷冻电镜任务的基准测试集 CryoAnalysisBench。实验显示，最新模型 GPT-6.2 Astra 在多项简单分子结构的重建与解析任务中，表现已媲美专业生物学专家水平，展现出AI在结构生物学中的巨大潜力。",
-      "highlights": [
-        "发布 CryoAnalysisBench 基准，包含100项高难度冷冻电镜结构解析任务",
-        "前沿模型在分子建模部分环节达到人类专家级解析水准"
-      ],
-      "readingNote": "大模型正从纯语言推理走向尖端微观结构解析，对新药研发与结构生物学具有重要参考价值。",
-      "verifiedAt": "2026.12.11",
-      "verificationUrls": [
-        "https://openai.com/index/reconstructing-molecular-structures-with-ai"
-      ],
-      "cover": "/images/briefing/2026-12-11-3.jpg"
-    },
-    {
-      "id": "brief-20261211-4-a68f1867",
-      "category": "reading",
-      "title": "Cloudflare 技术实录：3个月内支撑4000万代码仓库的 Git 扩展架构",
-      "originalTitle": "What we learned from scaling Git to 40 million repos in 3 months",
-      "source": "Cloudflare Blog",
-      "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.10",
-      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
-      "tags": [
-        "网络"
-      ],
-      "summary": "Cloudflare 宣布 Artifacts 服务正式商用并面向免费层开放。官方博文深入剖析了团队如何在短短3个月内应对规模爆炸，成功将后端 Git 存储与处理能力扩展至支持超过4000万个代码仓库，分享了高并发读写与分布式版本控制的核心架构经验。",
-      "highlights": [
-        "揭秘面对4000万代码仓库时底层存储与访问层面的瓶颈破解方案",
-        "Artifacts 全面进入通用可用阶段并开放免费层级使用"
-      ],
-      "readingNote": "极具含金量的分布式系统实战经验，推荐对高吞吐版本控制与云存储架构感兴趣的工程师细读。",
-      "verifiedAt": "2026.12.11",
-      "verificationUrls": [
-        "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/"
-      ],
-      "cover": "/images/briefing/2026-12-11-4.jpg"
-    },
-    {
-      "id": "brief-20261211-5-bcf5f59d",
-      "category": "focus",
-      "title": "以色列政坛巨震：埃森科特赢得信任投票，内塔尼亚胡下台",
-      "originalTitle": "Netanyahu ousted as Israel's PM after Gadi Eisenkot wins confidence vote",
+      "title": "乌克兰基辅市中心发生汽车炸弹袭击，三名军方高级人物身亡",
+      "originalTitle": "Car bomb kills three senior Ukrainian military figures in centre of Kyiv",
       "source": "BBC News",
       "sourceOrg": "BBC",
       "sourceDate": "2026.12.11",
-      "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&at_campaign=rss",
+      "url": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
       "tags": [
         "时政"
       ],
-      "summary": "以色列前军方总参谋长加迪·埃森科特在议会信任投票中获胜，正式接替在位时间最长的总理内塔尼亚胡。埃森科特在胜选演说中誓言将彻底改变国家的发展轨道。这一政权更迭标志着以色列政治格局迎来历史性重组，对中东局势影响深远。",
+      "summary": "乌克兰首都基辅市中心发生致命汽车炸弹爆炸事件，导致三名乌克兰军方高层军官丧生，其中包括准将谢尔盖·希尔琴科（Serhiy Sirchenko）。他是近12年来被杀害的最高级别乌克兰军官，乌有关部门已展开紧急调查并强化了防范措施。",
       "highlights": [
-        "内塔尼亚胡结束其漫长执政生涯，埃森科特组阁成功",
-        "新总理表态将调整国家政策航向，中东地缘政治迎来新变局"
+        "基辅市中心爆炸致三名高阶军官身亡，含近12年遇害最高军阶准将",
+        "乌克兰官方提升安全警戒并展开专项调查"
       ],
-      "readingNote": "中东核心地缘格局突发重大转向，后续内政调整与停火谈判走向备受全球瞩目。",
-      "verifiedAt": "2026.12.11",
+      "readingNote": "地缘政治与战局持续严峻，高阶人员遇袭击事件对区域局势带来重大影响。",
+      "verifiedAt": "2026.12.12",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&at_campaign=rss"
+        "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-11-5.jpg"
+      "cover": "/images/briefing/2026-12-12-2.jpg"
     },
     {
-      "id": "brief-20261211-6-37e89b44",
-      "category": "focus",
-      "title": "TGA 2026 盛会揭晓：《生化奇兵：永昼》及系列初代完全重制版公开",
-      "originalTitle": "《生化奇兵：永昼》和《生化奇兵（2028）》已揭晓",
-      "source": "Steam News",
-      "sourceOrg": "2K / Lightkeeper",
+      "id": "brief-20261212-3-c6696e10",
+      "category": "reading",
+      "title": "Mozilla借助GPT-6 Cyber在三周内发现Firefox的146个安全漏洞",
+      "originalTitle": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "source": "OpenAI Blog",
+      "sourceOrg": "OpenAI",
       "sourceDate": "2026.12.11",
-      "url": "https://store.steampowered.com/news/app/8870/view/717924069889016615",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "tags": [
+        "AI大模型",
+        "网络"
+      ],
+      "summary": "Mozilla公布了使用OpenAI新型GPT-6 Cyber安全模型对Firefox浏览器进行自动化漏洞挖掘的实战成果。在短短三周的测试中，AI协助团队发现了多达146个安全漏洞。浏览器安全工程师对这些发现进行了全面评估与修复验证，展示了前沿大模型在软件安全工程中的应用前景。",
+      "highlights": [
+        "GPT-6 Cyber在3周内协助挖掘出146个Firefox漏洞",
+        "安全工程师严格把控AI提出的修补方案后再上线"
+      ],
+      "readingNote": "AI与自动化安全审查的深度结合，正在重塑传统软件漏洞挖掘与修复的流程。",
+      "verifiedAt": "2026.12.12",
+      "verificationUrls": [
+        "https://openai.com/business/customer-stories/mozilla-firefox-security"
+      ],
+      "cover": "/images/briefing/2026-12-12-3.jpg"
+    },
+    {
+      "id": "brief-20261212-4-7de6ab19",
+      "category": "reading",
+      "title": "Cloudflare开源Rust推理引擎Infire：基于RDMA与解耦Prefill的技术实践",
+      "originalTitle": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "source": "Cloudflare Blog",
+      "sourceOrg": "Cloudflare",
+      "sourceDate": "2026.12.11",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "tags": [
+        "网络",
+        "AI大模型"
+      ],
+      "summary": "Cloudflare宣布开源其采用Rust编写的高性能大模型推理引擎Infire。该引擎采用基于RDMA的解耦Prefill架构，最大限度挖掘GPU效率。在Kimi K2.7 Code测试集中，Infire的预填充速度比SGLang提升高达44%。官方将其作为参考实现开源并分享了系统设计经验。",
+      "highlights": [
+        "Rust编写的推理引擎开源，预填充性能超SGLang高达44%",
+        "采用基于RDMA的解耦Prefill设计，大幅优化硬件效能"
+      ],
+      "readingNote": "底层架构创新与硬件深度结合，正在极大提升大模型推理算力的利用率。",
+      "verifiedAt": "2026.12.12",
+      "verificationUrls": [
+        "https://blog.cloudflare.com/open-sourcing-infire/"
+      ],
+      "cover": "/images/briefing/2026-12-12-4.jpg"
+    },
+    {
+      "id": "brief-20261212-5-2691fb87",
+      "category": "focus",
+      "title": "all-uncensored-ai：一键在本地部署无审查大语言模型",
+      "originalTitle": "51bodila/all-uncensored-ai (★4568)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.10",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "tags": [
+        "github开源热门",
+        "AI大模型"
+      ],
+      "summary": "GitHub热门开源项目all-uncensored-ai旨在帮助用户在电脑或手机上极简部署私有无审查AI。只需一条命令，工具即可自动检测设备硬件性能，挑选并优化最适合的本地模型，基于Ollama进行一键安装调优，全过程免费、离线且保障隐私。",
+      "highlights": [
+        "单条命令完成硬件检测、模型选型与Ollama本地调优",
+        "完全离线且保护隐私，提供无限制的本地AI体验"
+      ],
+      "readingNote": "降低私有大模型部署门槛的优秀工具，适合对数据隐私有高要求的开发者。",
+      "verifiedAt": "2026.12.12",
+      "verificationUrls": [
+        "https://github.com/51bodila/all-uncensored-ai"
+      ],
+      "cover": "/images/briefing/2026-12-12-5.jpg"
+    },
+    {
+      "id": "brief-20261212-6-06728f47",
+      "category": "focus",
+      "title": "TGA现场重磅官宣：《生化奇兵》全新作品正式揭晓",
+      "originalTitle": "《生化奇兵》回归",
+      "source": "Steam News",
+      "sourceOrg": "Valve / 2K Games",
+      "sourceDate": "2026.12.11",
+      "url": "https://store.steampowered.com/news/app/8870/view/717924069889016889",
       "tags": [
         "游戏"
       ],
-      "summary": "在 12 月 10 日举办的 The Game Awards 典礼上，《生化奇兵》系列未来双作震撼揭晓。全新篇章《生化奇兵：永昼》由 Rod Fergusson 领衔打造，玩家将直面生命与野心的终极代价；同时，从零开始打造的初代重制版《生化奇兵》也正式定档2028年。",
+      "summary": "为迎接明年《生化奇兵》系列迎来的20周年节点，官方在TGA颁奖礼上首次公布了新作《生化奇兵：永昼》与后续规划。团队负责人与艺术主管通过社区视频展示了首批研发画面与世界观细节，标志着这一经典沉浸式模拟FPS系列的全新篇章。",
       "highlights": [
-        "系列新作《生化奇兵：永昼》首支先导预告释出，由资深制作人操刀",
-        "初代《生化奇兵》宣布彻底重制，预定于2028年发售"
+        "TGA隆重揭晓《生化奇兵：永昼》首批研发进展",
+        "官方团队发布视频探讨20周年纪念与未来规划"
       ],
-      "readingNote": "时隔多年沉寂，沉浸式模拟神作双弹齐发，堪称今年 TGA 最震撼的行业惊喜之一。",
-      "verifiedAt": "2026.12.11",
+      "readingNote": "经典神作焕发新生，独特的叙事风格与沉浸感令人十分期待。",
+      "verifiedAt": "2026.12.12",
       "verificationUrls": [
-        "https://store.steampowered.com/news/app/8870/view/717924069889016615"
+        "https://store.steampowered.com/news/app/8870/view/717924069889016889"
       ],
-      "cover": "/images/briefing/2026-12-11-6.jpg"
+      "cover": "/images/briefing/2026-12-12-6.jpg"
     }
   ]
 }
