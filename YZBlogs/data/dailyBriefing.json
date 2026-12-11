@@ -1,156 +1,156 @@
 {
   "edition": {
-    "date": "2026.12.10",
-    "weekday": "星期四",
+    "date": "2026.12.11",
+    "weekday": "星期五",
     "label": "每日选刊",
-    "notice": "今日聚焦AI安全防御、工业智能应用、重磅游戏发售与国际局势变动，为您梳理最核心的资讯精粹。"
+    "notice": "今日焦点：以色列总理更迭引政坛剧变，生化奇兵新作与AI分子建模齐亮相。"
   },
   "items": [
     {
-      "id": "brief-20261210-1-3e9b96cf",
+      "id": "brief-20261211-1-7e1d1357",
       "category": "news",
-      "title": "Anthropic采取新限制 阻止Claude模型被用于网络攻防破解",
-      "originalTitle": "Anthropic tries to block Claude AI from being used to crack security systems",
-      "source": "BBC News",
-      "sourceOrg": "BBC",
-      "sourceDate": "2026.12.09",
-      "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
+      "title": "遭遇服务商安全事件，Cygames宣布将《赛马娘》等5款游戏迁移至AWS",
+      "originalTitle": "Cygames to Migrate 5 Games to Amazon Web Services After Unauthorized Access Incident at Current Server Provider NHN Techorus",
+      "source": "Anime News Network",
+      "sourceOrg": "Anime News Network",
+      "sourceDate": "2026.12.10",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-10/cygames-to-migrate-5-games-to-amazon-web-services-after-unauthorized-access-incident-at-current-/.244657",
       "tags": [
-        "AI大模型",
+        "ACGN",
         "网络"
       ],
-      "summary": "Anthropic正在采取防范措施，阻止旗下Claude AI模型被黑客滥用于破解安全系统。随着AI模型在漏洞挖掘方面的能力持续增强，各大科技巨头与安全机构警示，企业与政府必须尽快提升自身网络防御水平。",
+      "summary": "因现有服务器托管商NHN Techorus发生未授权访问安全事件，知名游戏厂商Cygames宣布将其旗下的《碧蓝幻想》、日服《赛马娘 Pretty Derby》等5款主力游戏的基础设施全量迁移至亚马逊云科技（AWS），以保障用户数据安全与运营稳定。",
       "highlights": [
-        "Anthropic加强Claude模型在网络攻防方面的安全限制",
-        "安全机构呼吁防范生成式AI工具被滥用造成的网络威胁"
+        "受影响游戏包括日服《赛马娘》及《碧蓝幻想》等多款热门作品",
+        "事件源于第三方托管服务商的安全漏洞，Cygames迅速启动云端迁移规避风险"
       ],
-      "readingNote": "大模型攻防能力演进带来双刃剑效应，网络安全防御边界亟待全面重塑。",
-      "verifiedAt": "2026.12.10",
+      "readingNote": "大型二次元手游基础设施迁移成本高昂，此举凸显企业对数据安全与服务可用性的极高重视。",
+      "verifiedAt": "2026.12.11",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss"
+        "https://www.animenewsnetwork.com/news/2026-12-10/cygames-to-migrate-5-games-to-amazon-web-services-after-unauthorized-access-incident-at-current-/.244657"
       ],
-      "cover": "/images/briefing/2026-12-10-1.jpg"
+      "cover": "/images/briefing/2026-12-11-1.jpg"
     },
     {
-      "id": "brief-20261210-2-7af6183e",
+      "id": "brief-20261211-2-8e497451",
       "category": "news",
-      "title": "《Warframe：Tau》免费大更新上线 开启双日星系新时代",
-      "originalTitle": "《Warframe：Tau》 - 免费更新现已推出",
-      "source": "Steam",
-      "sourceOrg": "Digital Extremes",
-      "sourceDate": "2026.12.09",
-      "url": "https://store.steampowered.com/news/app/230410/view/689775938650505402",
+      "title": "开源项目 Game-Anything 走红：通过智能交互玩转任何游戏",
+      "originalTitle": "HKUDS/Game-Anything (★5835)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.06",
+      "url": "https://github.com/HKUDS/Game-Anything",
       "tags": [
-        "游戏"
+        "GitHub开源热门",
+        "AI大模型"
       ],
-      "summary": "《星际战甲》（Warframe）最新免费年度大更新《Tau》已正式上线。本次更新开放了全新的双日Tau星系与多张星图，并引入了第67款具有黑色侦探电影风格的新战甲Brysko，开启游戏下一个时代的宏大冒险。",
+      "summary": "由香港大学团队开源的项目 Game-Anything 近期热度飙升。该项目旨在探索跨游戏的通用智能体技术，通过统一的多模态学习与环境交互框架，让AI能够理解、操作并自主学习各类复杂游戏，在开源社区获得超5800星标。",
       "highlights": [
-        "开放全新双日星系Tau及多张全新星图与天体",
-        "推出第67款黑色侦探主题战甲Brysko"
+        "构建面向多类型游戏的通用自主学习智能体框架",
+        "GitHub收获超过5800颗星标，为AI具身交互研究提供全新思路"
       ],
-      "readingNote": "老牌刷宝射击游戏迎来历史级体量更新，老玩家回归的好时机。",
-      "verifiedAt": "2026.12.10",
+      "readingNote": "多模态与游戏环境结合正成为验证通用智能体决策能力的热门试验场。",
+      "verifiedAt": "2026.12.11",
       "verificationUrls": [
-        "https://store.steampowered.com/news/app/230410/view/689775938650505402"
+        "https://github.com/HKUDS/Game-Anything"
       ],
-      "cover": "/images/briefing/2026-12-10-2.jpg"
+      "cover": "/images/briefing/2026-12-11-2.jpg"
     },
     {
-      "id": "brief-20261210-3-d7c5cc7f",
+      "id": "brief-20261211-3-02987800",
       "category": "reading",
-      "title": "马自达携手OpenAI 探索AI Agent在汽车设计与气动优化中的应用",
-      "originalTitle": "How Mazda and OpenAI are rethinking automotive design with Astra",
-      "source": "OpenAI",
+      "title": "OpenAI 探索 AI 重建分子结构：GPT-6.2 Astra 评测冷冻电镜任务",
+      "originalTitle": "Reconstructing molecular structures with AI",
+      "source": "OpenAI News",
       "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.09",
-      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "sourceDate": "2026.12.10",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
       "tags": [
         "AI大模型"
       ],
-      "summary": "马自达与OpenAI展开前沿合作，利用GPT-6 Astra等AI Agent推动汽车设计变革。双方通过智能仿真测试车辆碰撞部件、改善空气动力学性能，旨在将AI融入实体工业制造全流程。",
+      "summary": "OpenAI 与 Ligo Biosciences 联合构建了涵盖100项冷冻电镜任务的基准测试集 CryoAnalysisBench。实验显示，最新模型 GPT-6.2 Astra 在多项简单分子结构的重建与解析任务中，表现已媲美专业生物学专家水平，展现出AI在结构生物学中的巨大潜力。",
       "highlights": [
-        "利用GPT-6 Astra等模型进行复杂物理碰撞与气动仿真",
-        "探索AI Agent在传统工业制造与汽车工程中的实用落地"
+        "发布 CryoAnalysisBench 基准，包含100项高难度冷冻电镜结构解析任务",
+        "前沿模型在分子建模部分环节达到人类专家级解析水准"
       ],
-      "readingNote": "深度展示生成式AI与实体工程设计结合的成功落地方案。",
-      "verifiedAt": "2026.12.10",
+      "readingNote": "大模型正从纯语言推理走向尖端微观结构解析，对新药研发与结构生物学具有重要参考价值。",
+      "verifiedAt": "2026.12.11",
       "verificationUrls": [
-        "https://openai.com/index/mazda-openai-automotive-design-astra"
+        "https://openai.com/index/reconstructing-molecular-structures-with-ai"
       ],
-      "cover": "/images/briefing/2026-12-10-3.jpg"
+      "cover": "/images/briefing/2026-12-11-3.jpg"
     },
     {
-      "id": "brief-20261210-4-7e0c5525",
+      "id": "brief-20261211-4-a68f1867",
       "category": "reading",
-      "title": "Cloudflare推出支持用户同意机制的实时性能监控功能 Zaraz RUM",
-      "originalTitle": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "title": "Cloudflare 技术实录：3个月内支撑4000万代码仓库的 Git 扩展架构",
+      "originalTitle": "What we learned from scaling Git to 40 million repos in 3 months",
       "source": "Cloudflare Blog",
       "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.09",
-      "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "sourceDate": "2026.12.10",
+      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
       "tags": [
         "网络"
       ],
-      "summary": "Cloudflare将其真实用户监控（RUM）集成至标签管理工具Zaraz，使网站能够在严格遵守EEA、英国及瑞士等地区隐私法规的前提下，基于访客授权合规收集页面性能数据。",
+      "summary": "Cloudflare 宣布 Artifacts 服务正式商用并面向免费层开放。官方博文深入剖析了团队如何在短短3个月内应对规模爆炸，成功将后端 Git 存储与处理能力扩展至支持超过4000万个代码仓库，分享了高并发读写与分布式版本控制的核心架构经验。",
       "highlights": [
-        "实现基于访客合规授权的真实用户页面性能数据采集",
-        "全面兼容欧洲及英国等地区严苛的隐私数据合规标准"
+        "揭秘面对4000万代码仓库时底层存储与访问层面的瓶颈破解方案",
+        "Artifacts 全面进入通用可用阶段并开放免费层级使用"
       ],
-      "readingNote": "兼顾性能分析与数据隐私合规的网络边缘技术新实践。",
-      "verifiedAt": "2026.12.10",
+      "readingNote": "极具含金量的分布式系统实战经验，推荐对高吞吐版本控制与云存储架构感兴趣的工程师细读。",
+      "verifiedAt": "2026.12.11",
       "verificationUrls": [
-        "https://blog.cloudflare.com/consent-aware-rum-zaraz/"
+        "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/"
       ],
-      "cover": "/images/briefing/2026-12-10-4.jpg"
+      "cover": "/images/briefing/2026-12-11-4.jpg"
     },
     {
-      "id": "brief-20261210-5-9cc402ca",
+      "id": "brief-20261211-5-bcf5f59d",
       "category": "focus",
-      "title": "《雷顿教授与蒸汽新世界》正式发售 开启全新解谜之旅",
-      "originalTitle": "Professor Layton and the New World of Steam Out Now! 🎩",
-      "source": "Steam",
-      "sourceOrg": "Level-5",
-      "sourceDate": "2026.12.09",
-      "url": "https://store.steampowered.com/news/app/3384600/view/686398872497422436",
-      "tags": [
-        "游戏",
-        "ACGN"
-      ],
-      "summary": "LEVEL-5推理解谜系列新作《雷顿教授与蒸汽新世界》正式发售。本作收录了系列史上最丰富的解谜关卡，雷顿教授与路克将在蒸汽朋克风的新世界中展开全新冒险，适合单人挑战或与亲友同乐。",
-      "highlights": [
-        "收录雷顿教授系列史上数量最多的全新谜题关卡",
-        "全新蒸汽朋克美学设定与扣人心弦的侦探剧情线"
-      ],
-      "readingNote": "经典解谜IP重磅回归，推荐给所有喜爱推理解谜与蒸汽朋克风格的玩家。",
-      "verifiedAt": "2026.12.10",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/app/3384600/view/686398872497422436"
-      ],
-      "cover": "/images/briefing/2026-12-10-5.jpg"
-    },
-    {
-      "id": "brief-20261210-6-dd32b509",
-      "category": "focus",
-      "title": "德国极右翼在东部州取得掌控权 默茨领导地位遭受猛烈批评",
-      "originalTitle": "Germany's Merz heavily criticised as far-right AfD takes charge in eastern state",
+      "title": "以色列政坛巨震：埃森科特赢得信任投票，内塔尼亚胡下台",
+      "originalTitle": "Netanyahu ousted as Israel's PM after Gadi Eisenkot wins confidence vote",
       "source": "BBC News",
       "sourceOrg": "BBC",
-      "sourceDate": "2026.12.09",
-      "url": "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss",
+      "sourceDate": "2026.12.11",
+      "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&at_campaign=rss",
       "tags": [
         "时政"
       ],
-      "summary": "在极右翼的选择党（AfD）赢得表决并接管德国东部的萨克森-安哈尔特州后，基民盟（CDU）领导人弗里德里希·默茨面临来自政治对手的严重质问，被指责在关键政坛变局中遭遇领导力危机。",
+      "summary": "以色列前军方总参谋长加迪·埃森科特在议会信任投票中获胜，正式接替在位时间最长的总理内塔尼亚胡。埃森科特在胜选演说中誓言将彻底改变国家的发展轨道。这一政权更迭标志着以色列政治格局迎来历史性重组，对中东局势影响深远。",
       "highlights": [
-        "极右翼AfD在萨克森-安哈尔特州表决胜利并取得主导权",
-        "默茨及基民盟面临应对极右翼崛起策略的广泛质疑"
+        "内塔尼亚胡结束其漫长执政生涯，埃森科特组阁成功",
+        "新总理表态将调整国家政策航向，中东地缘政治迎来新变局"
       ],
-      "readingNote": "欧洲政治格局深度调整的代表事件，反映出德国国内政坛分化加剧。",
-      "verifiedAt": "2026.12.10",
+      "readingNote": "中东核心地缘格局突发重大转向，后续内政调整与停火谈判走向备受全球瞩目。",
+      "verifiedAt": "2026.12.11",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss"
+        "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-10-6.jpg"
+      "cover": "/images/briefing/2026-12-11-5.jpg"
+    },
+    {
+      "id": "brief-20261211-6-37e89b44",
+      "category": "focus",
+      "title": "TGA 2026 盛会揭晓：《生化奇兵：永昼》及系列初代完全重制版公开",
+      "originalTitle": "《生化奇兵：永昼》和《生化奇兵（2028）》已揭晓",
+      "source": "Steam News",
+      "sourceOrg": "2K / Lightkeeper",
+      "sourceDate": "2026.12.11",
+      "url": "https://store.steampowered.com/news/app/8870/view/717924069889016615",
+      "tags": [
+        "游戏"
+      ],
+      "summary": "在 12 月 10 日举办的 The Game Awards 典礼上，《生化奇兵》系列未来双作震撼揭晓。全新篇章《生化奇兵：永昼》由 Rod Fergusson 领衔打造，玩家将直面生命与野心的终极代价；同时，从零开始打造的初代重制版《生化奇兵》也正式定档2028年。",
+      "highlights": [
+        "系列新作《生化奇兵：永昼》首支先导预告释出，由资深制作人操刀",
+        "初代《生化奇兵》宣布彻底重制，预定于2028年发售"
+      ],
+      "readingNote": "时隔多年沉寂，沉浸式模拟神作双弹齐发，堪称今年 TGA 最震撼的行业惊喜之一。",
+      "verifiedAt": "2026.12.11",
+      "verificationUrls": [
+        "https://store.steampowered.com/news/app/8870/view/717924069889016615"
+      ],
+      "cover": "/images/briefing/2026-12-11-6.jpg"
     }
   ]
 }

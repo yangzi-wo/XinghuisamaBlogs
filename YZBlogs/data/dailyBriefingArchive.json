@@ -1,7 +1,163 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.10",
+  "asOfDate": "2026.12.11",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.10",
+        "weekday": "星期四",
+        "label": "每日选刊",
+        "notice": "今日聚焦AI安全防御、工业智能应用、重磅游戏发售与国际局势变动，为您梳理最核心的资讯精粹。"
+      },
+      "items": [
+        {
+          "id": "brief-20261210-1-3e9b96cf",
+          "category": "news",
+          "title": "Anthropic采取新限制 阻止Claude模型被用于网络攻防破解",
+          "originalTitle": "Anthropic tries to block Claude AI from being used to crack security systems",
+          "source": "BBC News",
+          "sourceOrg": "BBC",
+          "sourceDate": "2026.12.09",
+          "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "AI大模型",
+            "网络"
+          ],
+          "summary": "Anthropic正在采取防范措施，阻止旗下Claude AI模型被黑客滥用于破解安全系统。随着AI模型在漏洞挖掘方面的能力持续增强，各大科技巨头与安全机构警示，企业与政府必须尽快提升自身网络防御水平。",
+          "highlights": [
+            "Anthropic加强Claude模型在网络攻防方面的安全限制",
+            "安全机构呼吁防范生成式AI工具被滥用造成的网络威胁"
+          ],
+          "readingNote": "大模型攻防能力演进带来双刃剑效应，网络安全防御边界亟待全面重塑。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-10-1.jpg"
+        },
+        {
+          "id": "brief-20261210-2-7af6183e",
+          "category": "news",
+          "title": "《Warframe：Tau》免费大更新上线 开启双日星系新时代",
+          "originalTitle": "《Warframe：Tau》 - 免费更新现已推出",
+          "source": "Steam",
+          "sourceOrg": "Digital Extremes",
+          "sourceDate": "2026.12.09",
+          "url": "https://store.steampowered.com/news/app/230410/view/689775938650505402",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "《星际战甲》（Warframe）最新免费年度大更新《Tau》已正式上线。本次更新开放了全新的双日Tau星系与多张星图，并引入了第67款具有黑色侦探电影风格的新战甲Brysko，开启游戏下一个时代的宏大冒险。",
+          "highlights": [
+            "开放全新双日星系Tau及多张全新星图与天体",
+            "推出第67款黑色侦探主题战甲Brysko"
+          ],
+          "readingNote": "老牌刷宝射击游戏迎来历史级体量更新，老玩家回归的好时机。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/230410/view/689775938650505402"
+          ],
+          "cover": "/images/briefing/2026-12-10-2.jpg"
+        },
+        {
+          "id": "brief-20261210-3-d7c5cc7f",
+          "category": "reading",
+          "title": "马自达携手OpenAI 探索AI Agent在汽车设计与气动优化中的应用",
+          "originalTitle": "How Mazda and OpenAI are rethinking automotive design with Astra",
+          "source": "OpenAI",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.09",
+          "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "马自达与OpenAI展开前沿合作，利用GPT-6 Astra等AI Agent推动汽车设计变革。双方通过智能仿真测试车辆碰撞部件、改善空气动力学性能，旨在将AI融入实体工业制造全流程。",
+          "highlights": [
+            "利用GPT-6 Astra等模型进行复杂物理碰撞与气动仿真",
+            "探索AI Agent在传统工业制造与汽车工程中的实用落地"
+          ],
+          "readingNote": "深度展示生成式AI与实体工程设计结合的成功落地方案。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://openai.com/index/mazda-openai-automotive-design-astra"
+          ],
+          "cover": "/images/briefing/2026-12-10-3.jpg"
+        },
+        {
+          "id": "brief-20261210-4-7e0c5525",
+          "category": "reading",
+          "title": "Cloudflare推出支持用户同意机制的实时性能监控功能 Zaraz RUM",
+          "originalTitle": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+          "source": "Cloudflare Blog",
+          "sourceOrg": "Cloudflare",
+          "sourceDate": "2026.12.09",
+          "url": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+          "tags": [
+            "网络"
+          ],
+          "summary": "Cloudflare将其真实用户监控（RUM）集成至标签管理工具Zaraz，使网站能够在严格遵守EEA、英国及瑞士等地区隐私法规的前提下，基于访客授权合规收集页面性能数据。",
+          "highlights": [
+            "实现基于访客合规授权的真实用户页面性能数据采集",
+            "全面兼容欧洲及英国等地区严苛的隐私数据合规标准"
+          ],
+          "readingNote": "兼顾性能分析与数据隐私合规的网络边缘技术新实践。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://blog.cloudflare.com/consent-aware-rum-zaraz/"
+          ],
+          "cover": "/images/briefing/2026-12-10-4.jpg"
+        },
+        {
+          "id": "brief-20261210-5-9cc402ca",
+          "category": "focus",
+          "title": "《雷顿教授与蒸汽新世界》正式发售 开启全新解谜之旅",
+          "originalTitle": "Professor Layton and the New World of Steam Out Now! 🎩",
+          "source": "Steam",
+          "sourceOrg": "Level-5",
+          "sourceDate": "2026.12.09",
+          "url": "https://store.steampowered.com/news/app/3384600/view/686398872497422436",
+          "tags": [
+            "游戏",
+            "ACGN"
+          ],
+          "summary": "LEVEL-5推理解谜系列新作《雷顿教授与蒸汽新世界》正式发售。本作收录了系列史上最丰富的解谜关卡，雷顿教授与路克将在蒸汽朋克风的新世界中展开全新冒险，适合单人挑战或与亲友同乐。",
+          "highlights": [
+            "收录雷顿教授系列史上数量最多的全新谜题关卡",
+            "全新蒸汽朋克美学设定与扣人心弦的侦探剧情线"
+          ],
+          "readingNote": "经典解谜IP重磅回归，推荐给所有喜爱推理解谜与蒸汽朋克风格的玩家。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/3384600/view/686398872497422436"
+          ],
+          "cover": "/images/briefing/2026-12-10-5.jpg"
+        },
+        {
+          "id": "brief-20261210-6-dd32b509",
+          "category": "focus",
+          "title": "德国极右翼在东部州取得掌控权 默茨领导地位遭受猛烈批评",
+          "originalTitle": "Germany's Merz heavily criticised as far-right AfD takes charge in eastern state",
+          "source": "BBC News",
+          "sourceOrg": "BBC",
+          "sourceDate": "2026.12.09",
+          "url": "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "在极右翼的选择党（AfD）赢得表决并接管德国东部的萨克森-安哈尔特州后，基民盟（CDU）领导人弗里德里希·默茨面临来自政治对手的严重质问，被指责在关键政坛变局中遭遇领导力危机。",
+          "highlights": [
+            "极右翼AfD在萨克森-安哈尔特州表决胜利并取得主导权",
+            "默茨及基民盟面临应对极右翼崛起策略的广泛质疑"
+          ],
+          "readingNote": "欧洲政治格局深度调整的代表事件，反映出德国国内政坛分化加剧。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-10-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.09",

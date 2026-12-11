@@ -128,6 +128,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "b590dc6035c725d399c265ef409b93673c86690086e1a3e5134b520b6f0fd34e",
       "sourceSha256": "b590dc6035c725d399c265ef409b93673c86690086e1a3e5134b520b6f0fd34e"
+    },
+    "2026.12.11": {
+      "src": "/images/briefing/2026-12-11-1.jpg",
+      "alt": "2026.12.11 每日选刊封面",
+      "theme": "server room corridor, alongside Special Week from Uma Musume Pretty Derby, checking glowing rack servers",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "d591fcc0d4f15ed3338fa2b7dbe93790a6bd1a61acce15b5ba5e1f00c6e69828",
+      "sourceSha256": "d591fcc0d4f15ed3338fa2b7dbe93790a6bd1a61acce15b5ba5e1f00c6e69828"
     }
   }
 }
