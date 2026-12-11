@@ -1,13 +1,12 @@
 {
   "updatedAt": "2026.12.11",
-  "rankingDate": "2026.12.09",
+  "rankingDate": "2026.12.10",
   "count": 30,
   "historyIds": [
     "153006759",
     "153006622",
     "153006964",
     "153027276",
-    "152973254",
     "153021459",
     "152969182",
     "153015437",
@@ -33,6 +32,8 @@
     "111588494",
     "124995674",
     "143980174",
+    "153014954",
+    "152973254",
     "152969111",
     "152932870",
     "152979090",
@@ -569,29 +570,8 @@
       "isSensitive": false
     },
     {
-      "id": "152973254",
-      "rank": 5,
-      "title": "deku",
-      "artist": "LewdRover",
-      "artistId": "52186350",
-      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/08/01/47/02/152973254_p0_master1200.jpg",
-      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/08/01/47/02/152973254_p0_master1200.jpg",
-      "artworkUrl": "https://www.pixiv.net/artworks/152973254",
-      "tags": [
-        "deku",
-        "緑谷出久",
-        "デク",
-        "僕のヒーローアカデミア",
-        "男の娘"
-      ],
-      "width": 4144,
-      "height": 4144,
-      "date": "2026年12月08日 01:47",
-      "isSensitive": true
-    },
-    {
       "id": "153021459",
-      "rank": 6,
+      "rank": 5,
       "title": "「南…南宫！だ、だめだってば！」",
       "artist": "翼@Tsubasachyan",
       "artistId": "2874136",
@@ -612,7 +592,7 @@
     },
     {
       "id": "152969182",
-      "rank": 7,
+      "rank": 6,
       "title": "もふもふ…🩶",
       "artist": "桃豆こまもち🍡3日目東ア16",
       "artistId": "42658805",
@@ -633,7 +613,7 @@
     },
     {
       "id": "153015437",
-      "rank": 8,
+      "rank": 7,
       "title": "【本日から！】おとつく🐰POPUPSHOP開催！",
       "artist": "az./万丈梓",
       "artistId": "5279612",
@@ -654,7 +634,7 @@
     },
     {
       "id": "152996578",
-      "rank": 9,
+      "rank": 8,
       "title": "today",
       "artist": "TaKe__",
       "artistId": "75989616",
@@ -675,7 +655,7 @@
     },
     {
       "id": "152970527",
-      "rank": 10,
+      "rank": 9,
       "title": "ファム・スール😈🥂.⋆♱",
       "artist": "卯月せな",
       "artistId": "89707784",
@@ -696,7 +676,7 @@
     },
     {
       "id": "152977050",
-      "rank": 11,
+      "rank": 10,
       "title": "【COMITIA新刊】FAVORITE",
       "artist": "小牧まりあ",
       "artistId": "29008055",
@@ -716,7 +696,7 @@
     },
     {
       "id": "153001657",
-      "rank": 12,
+      "rank": 11,
       "title": "Si",
       "artist": "anon",
       "artistId": "35692440",
@@ -737,7 +717,7 @@
     },
     {
       "id": "152998286",
-      "rank": 13,
+      "rank": 12,
       "title": "わがまま主人とお出かけ",
       "artist": "ヤスタツ",
       "artistId": "5955801",
@@ -755,7 +735,7 @@
     },
     {
       "id": "152998009",
-      "rank": 14,
+      "rank": 13,
       "title": "ファム・スール",
       "artist": "白茶てい",
       "artistId": "42671415",
@@ -774,7 +754,7 @@
     },
     {
       "id": "152999794",
-      "rank": 15,
+      "rank": 14,
       "title": "バニーの日",
       "artist": "ヤスタツ",
       "artistId": "5955801",
@@ -793,7 +773,7 @@
     },
     {
       "id": "153012319",
-      "rank": 16,
+      "rank": 15,
       "title": "リリーちゃん🐰⚰🎀",
       "artist": "おもちもなか🐰",
       "artistId": "19542913",
@@ -814,7 +794,7 @@
     },
     {
       "id": "152981794",
-      "rank": 17,
+      "rank": 16,
       "title": "ナデナデには制限時間がある🐈",
       "artist": "40原",
       "artistId": "554102",
@@ -835,7 +815,7 @@
     },
     {
       "id": "152996951",
-      "rank": 18,
+      "rank": 17,
       "title": "無題",
       "artist": "なお",
       "artistId": "57667444",
@@ -852,7 +832,7 @@
     },
     {
       "id": "75360201",
-      "rank": 19,
+      "rank": 18,
       "title": "路西法",
       "artist": "火雞",
       "artistId": "5165814",
@@ -873,7 +853,7 @@
     },
     {
       "id": "106604125",
-      "rank": 20,
+      "rank": 19,
       "title": "Mumei giving you her all",
       "artist": "GreatoDoggo",
       "artistId": "8606625",
@@ -894,7 +874,7 @@
     },
     {
       "id": "101003590",
-      "rank": 21,
+      "rank": 20,
       "title": "猫桃子",
       "artist": "Monstarno",
       "artistId": "19478963",
@@ -915,7 +895,7 @@
     },
     {
       "id": "120503393",
-      "rank": 22,
+      "rank": 21,
       "title": "💕💢",
       "artist": "すしも",
       "artistId": "31687810",
@@ -936,7 +916,7 @@
     },
     {
       "id": "86858927",
-      "rank": 23,
+      "rank": 22,
       "title": "Keqing",
       "artist": "RB111🔞",
       "artistId": "848141",
@@ -957,7 +937,7 @@
     },
     {
       "id": "146458160",
-      "rank": 24,
+      "rank": 23,
       "title": "VRCの自アバ",
       "artist": "とうふ",
       "artistId": "3902314",
@@ -978,7 +958,7 @@
     },
     {
       "id": "108704595",
-      "rank": 25,
+      "rank": 24,
       "title": "ヒナ抱き枕",
       "artist": "G妙_お仕事募集中",
       "artistId": "258067",
@@ -999,7 +979,7 @@
     },
     {
       "id": "134558894",
-      "rank": 26,
+      "rank": 25,
       "title": "千斗いすず - 休日",
       "artist": "Setsu",
       "artistId": "91325601",
@@ -1020,7 +1000,7 @@
     },
     {
       "id": "152028336",
-      "rank": 27,
+      "rank": 26,
       "title": "小安娜丝塔夏❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️",
       "artist": "jndfh",
       "artistId": "9981353",
@@ -1041,7 +1021,7 @@
     },
     {
       "id": "111588494",
-      "rank": 28,
+      "rank": 27,
       "title": "Take a Reed",
       "artist": "Elsi",
       "artistId": "35061767",
@@ -1062,7 +1042,7 @@
     },
     {
       "id": "124995674",
-      "rank": 29,
+      "rank": 28,
       "title": "皋月",
       "artist": "冬夜",
       "artistId": "13603945",
@@ -1083,7 +1063,7 @@
     },
     {
       "id": "143980174",
-      "rank": 30,
+      "rank": 29,
       "title": "シャーレ乳牛当番",
       "artist": "いばらアヅキ",
       "artistId": "2379047",
@@ -1101,6 +1081,25 @@
       "height": 2047,
       "date": "2026.12.11",
       "isSensitive": true
+    },
+    {
+      "id": "153014954",
+      "rank": 30,
+      "title": "ぬえ",
+      "artist": "鳥成",
+      "artistId": "6066544",
+      "imageUrl": "https://i.pixiv.re/img-master/img/2026/12/09/06/32/20/153014954_p0_master1200.jpg",
+      "thumbUrl": "https://i.pixiv.re/c/480x960/img-master/img/2026/12/09/06/32/20/153014954_p0_master1200.jpg",
+      "artworkUrl": "https://www.pixiv.net/artworks/153014954",
+      "tags": [
+        "東方",
+        "東方Project",
+        "封獣ぬえ"
+      ],
+      "width": 2312,
+      "height": 3758,
+      "date": "2026年12月09日 06:32",
+      "isSensitive": false
     }
   ]
 }
