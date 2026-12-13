@@ -1,7 +1,164 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.12",
+  "asOfDate": "2026.12.13",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.12",
+        "weekday": "星期六",
+        "label": "每日选刊",
+        "notice": "今日看点涵盖GPT-6漏洞挖掘实战、生化奇兵新作官宣、Cloudflare开源Rust推理引擎及企鹅恋爱动画等重磅资讯。"
+      },
+      "items": [
+        {
+          "id": "brief-20261212-1-c3782804",
+          "category": "news",
+          "title": "基于真实企鹅观察改编！《墨田企鹅恋爱白书》宣布TV动画化",
+          "originalTitle": "Sumida Penguin Renai Hakusho TV Anime Announced Based on Observed Love Lives of Real Penguins",
+          "source": "Anime News Network",
+          "sourceOrg": "ANN",
+          "sourceDate": "2026.12.11",
+          "url": "https://www.animenewsnetwork.com/news/2026-12-11/sumida-penguin-renai-hakusho-tv-anime-announced-based-on-observed-love-lives-of-real-penguins/.244703",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "官方宣布将推出电视动画《墨田企鹅恋爱白书》，预定于2027年4月开播。该作最大特色在于灵感源自墨田水族馆中真实观察记录到的企鹅复杂社交与恋爱关系网。首支预告片、主视觉图以及声优与制作团队阵容已同步公开。",
+          "highlights": [
+            "根据水族馆真实企鹅社交观察记录改编",
+            "公布宣传预告与声优阵容，定档2027年4月首播"
+          ],
+          "readingNote": "独特而硬核的选题，现实企鹅比戏剧更抓马的爱恨情仇即将搬上荧幕。",
+          "verifiedAt": "2026.12.12",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/news/2026-12-11/sumida-penguin-renai-hakusho-tv-anime-announced-based-on-observed-love-lives-of-real-penguins/.244703"
+          ],
+          "cover": "/images/briefing/2026-12-12-1.jpg"
+        },
+        {
+          "id": "brief-20261212-2-a3d3c1d7",
+          "category": "news",
+          "title": "乌克兰基辅市中心发生汽车炸弹袭击，三名军方高级人物身亡",
+          "originalTitle": "Car bomb kills three senior Ukrainian military figures in centre of Kyiv",
+          "source": "BBC News",
+          "sourceOrg": "BBC",
+          "sourceDate": "2026.12.11",
+          "url": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "乌克兰首都基辅市中心发生致命汽车炸弹爆炸事件，导致三名乌克兰军方高层军官丧生，其中包括准将谢尔盖·希尔琴科（Serhiy Sirchenko）。他是近12年来被杀害的最高级别乌克兰军官，乌有关部门已展开紧急调查并强化了防范措施。",
+          "highlights": [
+            "基辅市中心爆炸致三名高阶军官身亡，含近12年遇害最高军阶准将",
+            "乌克兰官方提升安全警戒并展开专项调查"
+          ],
+          "readingNote": "地缘政治与战局持续严峻，高阶人员遇袭击事件对区域局势带来重大影响。",
+          "verifiedAt": "2026.12.12",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-12-2.jpg"
+        },
+        {
+          "id": "brief-20261212-3-c6696e10",
+          "category": "reading",
+          "title": "Mozilla借助GPT-6 Cyber在三周内发现Firefox的146个安全漏洞",
+          "originalTitle": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+          "source": "OpenAI Blog",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.11",
+          "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+          "tags": [
+            "AI大模型",
+            "网络"
+          ],
+          "summary": "Mozilla公布了使用OpenAI新型GPT-6 Cyber安全模型对Firefox浏览器进行自动化漏洞挖掘的实战成果。在短短三周的测试中，AI协助团队发现了多达146个安全漏洞。浏览器安全工程师对这些发现进行了全面评估与修复验证，展示了前沿大模型在软件安全工程中的应用前景。",
+          "highlights": [
+            "GPT-6 Cyber在3周内协助挖掘出146个Firefox漏洞",
+            "安全工程师严格把控AI提出的修补方案后再上线"
+          ],
+          "readingNote": "AI与自动化安全审查的深度结合，正在重塑传统软件漏洞挖掘与修复的流程。",
+          "verifiedAt": "2026.12.12",
+          "verificationUrls": [
+            "https://openai.com/business/customer-stories/mozilla-firefox-security"
+          ],
+          "cover": "/images/briefing/2026-12-12-3.jpg"
+        },
+        {
+          "id": "brief-20261212-4-7de6ab19",
+          "category": "reading",
+          "title": "Cloudflare开源Rust推理引擎Infire：基于RDMA与解耦Prefill的技术实践",
+          "originalTitle": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+          "source": "Cloudflare Blog",
+          "sourceOrg": "Cloudflare",
+          "sourceDate": "2026.12.11",
+          "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+          "tags": [
+            "网络",
+            "AI大模型"
+          ],
+          "summary": "Cloudflare宣布开源其采用Rust编写的高性能大模型推理引擎Infire。该引擎采用基于RDMA的解耦Prefill架构，最大限度挖掘GPU效率。在Kimi K2.7 Code测试集中，Infire的预填充速度比SGLang提升高达44%。官方将其作为参考实现开源并分享了系统设计经验。",
+          "highlights": [
+            "Rust编写的推理引擎开源，预填充性能超SGLang高达44%",
+            "采用基于RDMA的解耦Prefill设计，大幅优化硬件效能"
+          ],
+          "readingNote": "底层架构创新与硬件深度结合，正在极大提升大模型推理算力的利用率。",
+          "verifiedAt": "2026.12.12",
+          "verificationUrls": [
+            "https://blog.cloudflare.com/open-sourcing-infire/"
+          ],
+          "cover": "/images/briefing/2026-12-12-4.jpg"
+        },
+        {
+          "id": "brief-20261212-5-2691fb87",
+          "category": "focus",
+          "title": "all-uncensored-ai：一键在本地部署无审查大语言模型",
+          "originalTitle": "51bodila/all-uncensored-ai (★4568)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.12.10",
+          "url": "https://github.com/51bodila/all-uncensored-ai",
+          "tags": [
+            "github开源热门",
+            "AI大模型"
+          ],
+          "summary": "GitHub热门开源项目all-uncensored-ai旨在帮助用户在电脑或手机上极简部署私有无审查AI。只需一条命令，工具即可自动检测设备硬件性能，挑选并优化最适合的本地模型，基于Ollama进行一键安装调优，全过程免费、离线且保障隐私。",
+          "highlights": [
+            "单条命令完成硬件检测、模型选型与Ollama本地调优",
+            "完全离线且保护隐私，提供无限制的本地AI体验"
+          ],
+          "readingNote": "降低私有大模型部署门槛的优秀工具，适合对数据隐私有高要求的开发者。",
+          "verifiedAt": "2026.12.12",
+          "verificationUrls": [
+            "https://github.com/51bodila/all-uncensored-ai"
+          ],
+          "cover": "/images/briefing/2026-12-12-5.jpg"
+        },
+        {
+          "id": "brief-20261212-6-06728f47",
+          "category": "focus",
+          "title": "TGA现场重磅官宣：《生化奇兵》全新作品正式揭晓",
+          "originalTitle": "《生化奇兵》回归",
+          "source": "Steam News",
+          "sourceOrg": "Valve / 2K Games",
+          "sourceDate": "2026.12.11",
+          "url": "https://store.steampowered.com/news/app/8870/view/717924069889016889",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "为迎接明年《生化奇兵》系列迎来的20周年节点，官方在TGA颁奖礼上首次公布了新作《生化奇兵：永昼》与后续规划。团队负责人与艺术主管通过社区视频展示了首批研发画面与世界观细节，标志着这一经典沉浸式模拟FPS系列的全新篇章。",
+          "highlights": [
+            "TGA隆重揭晓《生化奇兵：永昼》首批研发进展",
+            "官方团队发布视频探讨20周年纪念与未来规划"
+          ],
+          "readingNote": "经典神作焕发新生，独特的叙事风格与沉浸感令人十分期待。",
+          "verifiedAt": "2026.12.12",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/8870/view/717924069889016889"
+          ],
+          "cover": "/images/briefing/2026-12-12-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.11",

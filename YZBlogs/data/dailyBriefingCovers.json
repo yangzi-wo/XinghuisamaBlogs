@@ -144,6 +144,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "ba613781fa1bcabdf93f14b2c1118b69110ea34659463594ac92622386a2d824",
       "sourceSha256": "ba613781fa1bcabdf93f14b2c1118b69110ea34659463594ac92622386a2d824"
+    },
+    "2026.12.13": {
+      "src": "/images/briefing/2026-12-13-1.jpg",
+      "alt": "2026.12.13 每日选刊封面",
+      "theme": "high-tech research lab, multiple monitors showing neural network graphs, futuristic workstation",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "818ab3f30c3df8044a9709acdb13b321426d90ff7658ede5e68ae1177f699c30",
+      "sourceSha256": "818ab3f30c3df8044a9709acdb13b321426d90ff7658ede5e68ae1177f699c30"
     }
   }
 }

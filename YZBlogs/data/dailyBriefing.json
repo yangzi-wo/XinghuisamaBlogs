@@ -1,157 +1,154 @@
 {
   "edition": {
-    "date": "2026.12.12",
-    "weekday": "星期六",
+    "date": "2026.12.13",
+    "weekday": "星期日",
     "label": "每日选刊",
-    "notice": "今日看点涵盖GPT-6漏洞挖掘实战、生化奇兵新作官宣、Cloudflare开源Rust推理引擎及企鹅恋爱动画等重磅资讯。"
+    "notice": "GPT-6.3旗舰模型重磅登场，塞尔维亚突发工厂爆炸，多领域前沿资讯速递。"
   },
   "items": [
     {
-      "id": "brief-20261212-1-c3782804",
-      "category": "news",
-      "title": "基于真实企鹅观察改编！《墨田企鹅恋爱白书》宣布TV动画化",
-      "originalTitle": "Sumida Penguin Renai Hakusho TV Anime Announced Based on Observed Love Lives of Real Penguins",
-      "source": "Anime News Network",
-      "sourceOrg": "ANN",
+      "id": "brief-20261213-1-fc03b9b9",
+      "category": "focus",
+      "title": "OpenAI 正式发布新旗舰模型 GPT-6.3 Astra",
+      "originalTitle": "Introducing GPT‑6.3 Astra",
+      "source": "OpenAI News",
+      "sourceOrg": "OpenAI",
       "sourceDate": "2026.12.11",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-11/sumida-penguin-renai-hakusho-tv-anime-announced-based-on-observed-love-lives-of-real-penguins/.244703",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
       "tags": [
-        "ACGN"
+        "AI大模型"
       ],
-      "summary": "官方宣布将推出电视动画《墨田企鹅恋爱白书》，预定于2027年4月开播。该作最大特色在于灵感源自墨田水族馆中真实观察记录到的企鹅复杂社交与恋爱关系网。首支预告片、主视觉图以及声优与制作团队阵容已同步公开。",
+      "summary": "OpenAI 正式推出了最新旗舰模型 GPT-6.3 Astra。该模型专为应对最具挑战性的高难度复杂任务而设计，在深度推理、长文本处理和专业领域工作流中展现出显著提升的计算与决策能力。",
       "highlights": [
-        "根据水族馆真实企鹅社交观察记录改编",
-        "公布宣传预告与声优阵容，定档2027年4月首播"
+        "专为高难度复杂专业任务设计的全新旗舰模型",
+        "在推理深度与长任务协同表现上取得重要突破"
       ],
-      "readingNote": "独特而硬核的选题，现实企鹅比戏剧更抓马的爱恨情仇即将搬上荧幕。",
-      "verifiedAt": "2026.12.12",
+      "readingNote": "大模型在专业复杂工作流中的上限再度被刷新，值得密切关注其落地测评。",
+      "verifiedAt": "2026.12.13",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-11/sumida-penguin-renai-hakusho-tv-anime-announced-based-on-observed-love-lives-of-real-penguins/.244703"
+        "https://openai.com/index/introducing-gpt-6-3-astra"
       ],
-      "cover": "/images/briefing/2026-12-12-1.jpg"
+      "cover": "/images/briefing/2026-12-13-1.jpg"
     },
     {
-      "id": "brief-20261212-2-a3d3c1d7",
-      "category": "news",
-      "title": "乌克兰基辅市中心发生汽车炸弹袭击，三名军方高级人物身亡",
-      "originalTitle": "Car bomb kills three senior Ukrainian military figures in centre of Kyiv",
+      "id": "brief-20261213-2-665a536d",
+      "category": "focus",
+      "title": "塞尔维亚炸药厂剧烈爆炸造成11人死亡逾1700人受伤",
+      "originalTitle": "Blast at Serbia explosives factory kills 11 and injures more than 1,700",
       "source": "BBC News",
       "sourceOrg": "BBC",
-      "sourceDate": "2026.12.11",
-      "url": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
+      "sourceDate": "2026.12.13",
+      "url": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss",
       "tags": [
         "时政"
       ],
-      "summary": "乌克兰首都基辅市中心发生致命汽车炸弹爆炸事件，导致三名乌克兰军方高层军官丧生，其中包括准将谢尔盖·希尔琴科（Serhiy Sirchenko）。他是近12年来被杀害的最高级别乌克兰军官，乌有关部门已展开紧急调查并强化了防范措施。",
+      "summary": "塞尔维亚巴里奇一家炸药厂发生重大连续爆炸，已造成11人死亡、超过1700人受伤。地震监测机构显示15分钟内记录了10余次震动，当地已宣布进入全国哀悼期并全力搜救。",
       "highlights": [
-        "基辅市中心爆炸致三名高阶军官身亡，含近12年遇害最高军阶准将",
-        "乌克兰官方提升安全警戒并展开专项调查"
+        "15分钟内记录十余次连续爆炸，波及广泛居民区",
+        "伤亡人数超千人，当地启动最高级别应急救援"
       ],
-      "readingNote": "地缘政治与战局持续严峻，高阶人员遇袭击事件对区域局势带来重大影响。",
-      "verifiedAt": "2026.12.12",
+      "readingNote": "工业安全事故破坏力巨大，当地应急处理与后续善后引发国际社会高度关注。",
+      "verifiedAt": "2026.12.13",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss"
+        "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-12-2.jpg"
+      "cover": "/images/briefing/2026-12-13-2.jpg"
     },
     {
-      "id": "brief-20261212-3-c6696e10",
+      "id": "brief-20261213-3-c59c2418",
       "category": "reading",
-      "title": "Mozilla借助GPT-6 Cyber在三周内发现Firefox的146个安全漏洞",
-      "originalTitle": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-      "source": "OpenAI Blog",
-      "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.11",
-      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-      "tags": [
-        "AI大模型",
-        "网络"
-      ],
-      "summary": "Mozilla公布了使用OpenAI新型GPT-6 Cyber安全模型对Firefox浏览器进行自动化漏洞挖掘的实战成果。在短短三周的测试中，AI协助团队发现了多达146个安全漏洞。浏览器安全工程师对这些发现进行了全面评估与修复验证，展示了前沿大模型在软件安全工程中的应用前景。",
-      "highlights": [
-        "GPT-6 Cyber在3周内协助挖掘出146个Firefox漏洞",
-        "安全工程师严格把控AI提出的修补方案后再上线"
-      ],
-      "readingNote": "AI与自动化安全审查的深度结合，正在重塑传统软件漏洞挖掘与修复的流程。",
-      "verifiedAt": "2026.12.12",
-      "verificationUrls": [
-        "https://openai.com/business/customer-stories/mozilla-firefox-security"
-      ],
-      "cover": "/images/briefing/2026-12-12-3.jpg"
-    },
-    {
-      "id": "brief-20261212-4-7de6ab19",
-      "category": "reading",
-      "title": "Cloudflare开源Rust推理引擎Infire：基于RDMA与解耦Prefill的技术实践",
-      "originalTitle": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "title": "Cloudflare 提前升级域名密码学以防御后量子安全威胁",
+      "originalTitle": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
       "source": "Cloudflare Blog",
       "sourceOrg": "Cloudflare",
       "sourceDate": "2026.12.11",
-      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
       "tags": [
-        "网络",
-        "AI大模型"
+        "网络"
       ],
-      "summary": "Cloudflare宣布开源其采用Rust编写的高性能大模型推理引擎Infire。该引擎采用基于RDMA的解耦Prefill架构，最大限度挖掘GPU效率。在Kimi K2.7 Code测试集中，Infire的预填充速度比SGLang提升高达44%。官方将其作为参考实现开源并分享了系统设计经验。",
+      "summary": "随着密码学弱点的暴露以及浏览器将于2027年3月起逐步拒绝P-256 CA密钥，后量子密码学迁移刻不容缓。Cloudflare宣布提前为用户域名提供后量子加密保护，助力平稳过渡。",
       "highlights": [
-        "Rust编写的推理引擎开源，预填充性能超SGLang高达44%",
-        "采用基于RDMA的解耦Prefill设计，大幅优化硬件效能"
+        "应对2027年起主流浏览器对旧版P-256密钥的弃用风险",
+        "无缝部署后量子安全算法，提升全网抵御前瞻性攻击的能力"
       ],
-      "readingNote": "底层架构创新与硬件深度结合，正在极大提升大模型推理算力的利用率。",
-      "verifiedAt": "2026.12.12",
+      "readingNote": "后量子密码体系正从理论走向大规模基建，网络管理员需提前做好兼容准备。",
+      "verifiedAt": "2026.12.13",
       "verificationUrls": [
-        "https://blog.cloudflare.com/open-sourcing-infire/"
+        "https://blog.cloudflare.com/pq-your-domain/"
       ],
-      "cover": "/images/briefing/2026-12-12-4.jpg"
+      "cover": "/images/briefing/2026-12-13-3.jpg"
     },
     {
-      "id": "brief-20261212-5-2691fb87",
-      "category": "focus",
-      "title": "all-uncensored-ai：一键在本地部署无审查大语言模型",
-      "originalTitle": "51bodila/all-uncensored-ai (★4568)",
+      "id": "brief-20261213-4-0fc085e4",
+      "category": "reading",
+      "title": "高人气摇滚青春漫画《Girl Meets Rock!》宣布2027年动画化",
+      "originalTitle": "Girl Meets Rock! Manga Gets TV Anime in July 2027",
+      "source": "Anime News Network",
+      "sourceOrg": "Anime News Network",
+      "sourceDate": "2026.12.12",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-12/girl-meets-rock-manga-gets-tv-anime-in-july-2027/.244707",
+      "tags": [
+        "ACGN"
+      ],
+      "summary": "由桑羽理与出内哲夫创作的青春摇滚漫画《Girl Meets Rock!》正式宣布改编为电视动画，定档2027年7月开播。该作将由知名动画公司 A-1 Pictures 携手 Psyde Kick Studio 联袂制作。",
+      "highlights": [
+        "定档2027年7月夏季档播出",
+        "A-1 Pictures 联合制作保障高质量视听呈现"
+      ],
+      "readingNote": "摇滚与少女羁绊的经典题材再添新作，制作阵容十分值得期待。",
+      "verifiedAt": "2026.12.13",
+      "verificationUrls": [
+        "https://www.animenewsnetwork.com/news/2026-12-12/girl-meets-rock-manga-gets-tv-anime-in-july-2027/.244707"
+      ],
+      "cover": "/images/briefing/2026-12-13-4.jpg"
+    },
+    {
+      "id": "brief-20261213-5-d30ef60f",
+      "category": "news",
+      "title": "开源项目 iDroid 突破万星：一键开启应用级 iOS 体验",
+      "originalTitle": "tiann/iDroid (★10254)",
       "source": "GitHub Trending",
       "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.10",
-      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "sourceDate": "2026.12.09",
+      "url": "https://github.com/tiann/iDroid",
       "tags": [
-        "github开源热门",
-        "AI大模型"
+        "github开源热门"
       ],
-      "summary": "GitHub热门开源项目all-uncensored-ai旨在帮助用户在电脑或手机上极简部署私有无审查AI。只需一条命令，工具即可自动检测设备硬件性能，挑选并优化最适合的本地模型，基于Ollama进行一键安装调优，全过程免费、离线且保障隐私。",
+      "summary": "GitHub 热门开源项目 iDroid 斩获超万星关注。该项目致力于通过极简的容器与运行机制让用户在多种平台中直接调起与运行类似 iOS 的应用环境，探索跨平台系统交互的新范式。",
       "highlights": [
-        "单条命令完成硬件检测、模型选型与Ollama本地调优",
-        "完全离线且保护隐私，提供无限制的本地AI体验"
+        "GitHub Star 数迅速突破万星大关",
+        "提供轻量且高效的应用层运行与模拟解决方案"
       ],
-      "readingNote": "降低私有大模型部署门槛的优秀工具，适合对数据隐私有高要求的开发者。",
-      "verifiedAt": "2026.12.12",
+      "readingNote": "移动生态边界的跨平台探索项目，对移动底层技术感兴趣的开发者不容错过。",
+      "verifiedAt": "2026.12.13",
       "verificationUrls": [
-        "https://github.com/51bodila/all-uncensored-ai"
+        "https://github.com/tiann/iDroid"
       ],
-      "cover": "/images/briefing/2026-12-12-5.jpg"
+      "cover": "/images/briefing/2026-12-13-5.jpg"
     },
     {
-      "id": "brief-20261212-6-06728f47",
-      "category": "focus",
-      "title": "TGA现场重磅官宣：《生化奇兵》全新作品正式揭晓",
-      "originalTitle": "《生化奇兵》回归",
-      "source": "Steam News",
-      "sourceOrg": "Valve / 2K Games",
-      "sourceDate": "2026.12.11",
-      "url": "https://store.steampowered.com/news/app/8870/view/717924069889016889",
+      "id": "brief-20261213-6-4ae5290a",
+      "category": "news",
+      "title": "国产独立佳作《酒鬼女神的酒诡》全球销量突破200万份",
+      "originalTitle": "全球累计销量突破200万份！",
+      "source": "Steam 社区公告",
+      "sourceOrg": "Valve / 开发者公告",
+      "sourceDate": "2026.12.12",
+      "url": "https://store.steampowered.com/news/app/4150720/view/699909759597282652",
       "tags": [
         "游戏"
       ],
-      "summary": "为迎接明年《生化奇兵》系列迎来的20周年节点，官方在TGA颁奖礼上首次公布了新作《生化奇兵：永昼》与后续规划。团队负责人与艺术主管通过社区视频展示了首批研发画面与世界观细节，标志着这一经典沉浸式模拟FPS系列的全新篇章。",
+      "summary": "制作人林风肖发文宣布独立游戏《酒鬼女神的酒诡》全球销量正式迈过200万大关。官方感谢了全球玩家与主播实况的支持，并表示将根据社区反馈持续打磨游戏体验与后续内容更新。",
       "highlights": [
-        "TGA隆重揭晓《生化奇兵：永昼》首批研发进展",
-        "官方团队发布视频探讨20周年纪念与未来规划"
+        "达成200万份全球销量里程碑",
+        "团队承诺将持续倾听社区反馈进行品质优化"
       ],
-      "readingNote": "经典神作焕发新生，独特的叙事风格与沉浸感令人十分期待。",
-      "verifiedAt": "2026.12.12",
+      "readingNote": "口碑与传播双丰收的独立游戏典范，印证了特色叙事与玩法设计的市场吸引力。",
+      "verifiedAt": "2026.12.13",
       "verificationUrls": [
-        "https://store.steampowered.com/news/app/8870/view/717924069889016889"
+        "https://store.steampowered.com/news/app/4150720/view/699909759597282652"
       ],
-      "cover": "/images/briefing/2026-12-12-6.jpg"
+      "cover": "/images/briefing/2026-12-13-6.jpg"
     }
   ]
 }
