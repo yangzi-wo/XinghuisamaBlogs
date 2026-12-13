@@ -1,154 +1,154 @@
 {
   "edition": {
-    "date": "2026.12.13",
-    "weekday": "星期日",
+    "date": "2026.12.14",
+    "weekday": "星期一",
     "label": "每日选刊",
-    "notice": "GPT-6.3旗舰模型重磅登场，塞尔维亚突发工厂爆炸，多领域前沿资讯速递。"
+    "notice": "《流放之路2》1.0正式发布，多领域开源与前沿技术持续演进。"
   },
   "items": [
     {
-      "id": "brief-20261213-1-fc03b9b9",
+      "id": "brief-20261214-1-86a93c52",
       "category": "focus",
-      "title": "OpenAI 正式发布新旗舰模型 GPT-6.3 Astra",
-      "originalTitle": "Introducing GPT‑6.3 Astra",
-      "source": "OpenAI News",
-      "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.11",
-      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-      "tags": [
-        "AI大模型"
-      ],
-      "summary": "OpenAI 正式推出了最新旗舰模型 GPT-6.3 Astra。该模型专为应对最具挑战性的高难度复杂任务而设计，在深度推理、长文本处理和专业领域工作流中展现出显著提升的计算与决策能力。",
-      "highlights": [
-        "专为高难度复杂专业任务设计的全新旗舰模型",
-        "在推理深度与长任务协同表现上取得重要突破"
-      ],
-      "readingNote": "大模型在专业复杂工作流中的上限再度被刷新，值得密切关注其落地测评。",
-      "verifiedAt": "2026.12.13",
-      "verificationUrls": [
-        "https://openai.com/index/introducing-gpt-6-3-astra"
-      ],
-      "cover": "/images/briefing/2026-12-13-1.jpg"
-    },
-    {
-      "id": "brief-20261213-2-665a536d",
-      "category": "focus",
-      "title": "塞尔维亚炸药厂剧烈爆炸造成11人死亡逾1700人受伤",
-      "originalTitle": "Blast at Serbia explosives factory kills 11 and injures more than 1,700",
-      "source": "BBC News",
-      "sourceOrg": "BBC",
+      "title": "暗黑动作RPG《流放之路2》1.0正式版正式上线",
+      "originalTitle": "Path of Exile 2 1.0 Full Release is Here!",
+      "source": "store.steampowered.com",
+      "sourceOrg": "Grinding Gear Games",
       "sourceDate": "2026.12.13",
-      "url": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "时政"
-      ],
-      "summary": "塞尔维亚巴里奇一家炸药厂发生重大连续爆炸，已造成11人死亡、超过1700人受伤。地震监测机构显示15分钟内记录了10余次震动，当地已宣布进入全国哀悼期并全力搜救。",
-      "highlights": [
-        "15分钟内记录十余次连续爆炸，波及广泛居民区",
-        "伤亡人数超千人，当地启动最高级别应急救援"
-      ],
-      "readingNote": "工业安全事故破坏力巨大，当地应急处理与后续善后引发国际社会高度关注。",
-      "verifiedAt": "2026.12.13",
-      "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss"
-      ],
-      "cover": "/images/briefing/2026-12-13-2.jpg"
-    },
-    {
-      "id": "brief-20261213-3-c59c2418",
-      "category": "reading",
-      "title": "Cloudflare 提前升级域名密码学以防御后量子安全威胁",
-      "originalTitle": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
-      "source": "Cloudflare Blog",
-      "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.11",
-      "url": "https://blog.cloudflare.com/pq-your-domain/",
-      "tags": [
-        "网络"
-      ],
-      "summary": "随着密码学弱点的暴露以及浏览器将于2027年3月起逐步拒绝P-256 CA密钥，后量子密码学迁移刻不容缓。Cloudflare宣布提前为用户域名提供后量子加密保护，助力平稳过渡。",
-      "highlights": [
-        "应对2027年起主流浏览器对旧版P-256密钥的弃用风险",
-        "无缝部署后量子安全算法，提升全网抵御前瞻性攻击的能力"
-      ],
-      "readingNote": "后量子密码体系正从理论走向大规模基建，网络管理员需提前做好兼容准备。",
-      "verifiedAt": "2026.12.13",
-      "verificationUrls": [
-        "https://blog.cloudflare.com/pq-your-domain/"
-      ],
-      "cover": "/images/briefing/2026-12-13-3.jpg"
-    },
-    {
-      "id": "brief-20261213-4-0fc085e4",
-      "category": "reading",
-      "title": "高人气摇滚青春漫画《Girl Meets Rock!》宣布2027年动画化",
-      "originalTitle": "Girl Meets Rock! Manga Gets TV Anime in July 2027",
-      "source": "Anime News Network",
-      "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.12",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-12/girl-meets-rock-manga-gets-tv-anime-in-july-2027/.244707",
-      "tags": [
-        "ACGN"
-      ],
-      "summary": "由桑羽理与出内哲夫创作的青春摇滚漫画《Girl Meets Rock!》正式宣布改编为电视动画，定档2027年7月开播。该作将由知名动画公司 A-1 Pictures 携手 Psyde Kick Studio 联袂制作。",
-      "highlights": [
-        "定档2027年7月夏季档播出",
-        "A-1 Pictures 联合制作保障高质量视听呈现"
-      ],
-      "readingNote": "摇滚与少女羁绊的经典题材再添新作，制作阵容十分值得期待。",
-      "verifiedAt": "2026.12.13",
-      "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-12/girl-meets-rock-manga-gets-tv-anime-in-july-2027/.244707"
-      ],
-      "cover": "/images/briefing/2026-12-13-4.jpg"
-    },
-    {
-      "id": "brief-20261213-5-d30ef60f",
-      "category": "news",
-      "title": "开源项目 iDroid 突破万星：一键开启应用级 iOS 体验",
-      "originalTitle": "tiann/iDroid (★10254)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.09",
-      "url": "https://github.com/tiann/iDroid",
-      "tags": [
-        "github开源热门"
-      ],
-      "summary": "GitHub 热门开源项目 iDroid 斩获超万星关注。该项目致力于通过极简的容器与运行机制让用户在多种平台中直接调起与运行类似 iOS 的应用环境，探索跨平台系统交互的新范式。",
-      "highlights": [
-        "GitHub Star 数迅速突破万星大关",
-        "提供轻量且高效的应用层运行与模拟解决方案"
-      ],
-      "readingNote": "移动生态边界的跨平台探索项目，对移动底层技术感兴趣的开发者不容错过。",
-      "verifiedAt": "2026.12.13",
-      "verificationUrls": [
-        "https://github.com/tiann/iDroid"
-      ],
-      "cover": "/images/briefing/2026-12-13-5.jpg"
-    },
-    {
-      "id": "brief-20261213-6-4ae5290a",
-      "category": "news",
-      "title": "国产独立佳作《酒鬼女神的酒诡》全球销量突破200万份",
-      "originalTitle": "全球累计销量突破200万份！",
-      "source": "Steam 社区公告",
-      "sourceOrg": "Valve / 开发者公告",
-      "sourceDate": "2026.12.12",
-      "url": "https://store.steampowered.com/news/app/4150720/view/699909759597282652",
+      "url": "https://store.steampowered.com/news/app/2694490/view/561424071056688651",
       "tags": [
         "游戏"
       ],
-      "summary": "制作人林风肖发文宣布独立游戏《酒鬼女神的酒诡》全球销量正式迈过200万大关。官方感谢了全球玩家与主播实况的支持，并表示将根据社区反馈持续打磨游戏体验与后续内容更新。",
+      "summary": "备受瞩目的动作角色扮演游戏《流放之路2》迎来1.0正式版本发布。本次更新带来了战役史诗终章、两个全新可选基础职业与四个升华职业，同时上线了极具野心的新赛季联赛及底层体验优化。",
       "highlights": [
-        "达成200万份全球销量里程碑",
-        "团队承诺将持续倾听社区反馈进行品质优化"
+        "迎来主线剧情战役大结局与全新赛季",
+        "新增2个基础职业与4个进阶升华职业"
       ],
-      "readingNote": "口碑与传播双丰收的独立游戏典范，印证了特色叙事与玩法设计的市场吸引力。",
-      "verifiedAt": "2026.12.13",
+      "readingNote": "ARPG爱好者不容错过的年度重磅里程碑版本。",
+      "verifiedAt": "2026.12.14",
       "verificationUrls": [
-        "https://store.steampowered.com/news/app/4150720/view/699909759597282652"
+        "https://store.steampowered.com/news/app/2694490/view/561424071056688651"
       ],
-      "cover": "/images/briefing/2026-12-13-6.jpg"
+      "cover": "/images/briefing/2026-12-14-1.jpg"
+    },
+    {
+      "id": "brief-20261214-2-1553e65d",
+      "category": "focus",
+      "title": "塞尔维亚巴里奇化工厂爆炸遇难人数升至14人",
+      "originalTitle": "Serbia explosion death toll rises to 14 as thousands still displaced",
+      "source": "feeds.bbci.co.uk",
+      "sourceOrg": "BBC News",
+      "sourceDate": "2026.12.13",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "时政"
+      ],
+      "summary": "塞尔维亚巴里奇地区化工厂连环爆炸事故伤亡进一步扩大，遇难人数已升至14人，另有逾1700人受伤。目前事故原因仍在调查中，官方尚未排除人为破坏可能，数千名居民依然流离失所。",
+      "highlights": [
+        "事故致14人遇难、1700余人受伤，数千居民疏散",
+        "官方正全力排查起火诱因并防范次生安全风险"
+      ],
+      "readingNote": "关注重大突发公共安全事件与国际应急响应动态。",
+      "verifiedAt": "2026.12.14",
+      "verificationUrls": [
+        "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss"
+      ],
+      "cover": "/images/briefing/2026-12-14-2.jpg"
+    },
+    {
+      "id": "brief-20261214-3-e7a4961e",
+      "category": "reading",
+      "title": "群智协作还是单兵作战？多智能体蜂群通信机制探究",
+      "originalTitle": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+      "source": "huggingface.co",
+      "sourceOrg": "Hugging Face",
+      "sourceDate": "2026.12.11",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "tags": [
+        "AI大模型"
+      ],
+      "summary": "文章系统探讨了多智能体系统在训练与推理中的交互范式。通过对比独立执行、中心化看板与分布式蜂群等协作模式，深入分析了通信拓扑何时能真正提升复杂任务的解题效率与模型泛化上限。",
+      "highlights": [
+        "对比了单兵执行、留言板与网状蜂群三种通信架构",
+        "揭示了智能体过度通信可能带来的噪音冗余与性能损耗"
+      ],
+      "readingNote": "对设计复杂多智能体工作流（Agent Swarm）极具工程指导意义。",
+      "verifiedAt": "2026.12.14",
+      "verificationUrls": [
+        "https://huggingface.co/blog/training-swarms-part-2"
+      ],
+      "cover": "/images/briefing/2026-12-14-3.jpg"
+    },
+    {
+      "id": "brief-20261214-4-513f7140",
+      "category": "reading",
+      "title": "因当地法院禁令，Cloudflare宣布在比利时停运1.1.1.1服务",
+      "originalTitle": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "source": "Cloudflare Blog",
+      "sourceOrg": "Cloudflare",
+      "sourceDate": "2026.12.10",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "tags": [
+        "网络"
+      ],
+      "summary": "受比利时法院最新裁决影响，Cloudflare宣布将于2027年1月2日起停止向比利时用户提供公共DNS解析服务1.1.1.1。官方对此判决表达关切，认为该先例可能对开放互联网及公共DNS生态造成深远影响。",
+      "highlights": [
+        "定于2027年1月2日起正式中断对比利时区域的解析支持",
+        "折射出跨国公共网络基础设施面临的属地司法监管挑战"
+      ],
+      "readingNote": "网络中立性与区域司法管辖权碰撞的典型案例深度解析。",
+      "verifiedAt": "2026.12.14",
+      "verificationUrls": [
+        "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
+      ],
+      "cover": "/images/briefing/2026-12-14-4.jpg"
+    },
+    {
+      "id": "brief-20261214-5-acdc3b8e",
+      "category": "news",
+      "title": "开源项目simbox实现Linux端近原生运行苹果系统生态",
+      "originalTitle": "anshpay/simbox (★3109)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.08",
+      "url": "https://github.com/anshpay/simbox",
+      "tags": [
+        "github开源热门"
+      ],
+      "summary": "开源项目simbox在社区引发热议。该方案支持在Linux环境下以接近原生的性能运行苹果生态模拟环境，提供免虚拟机的iOS/iPadOS模拟器，并支持快速唤醒的macOS KVM，极大降低了跨平台苹果开发门槛。",
+      "highlights": [
+        "支持脱离Mac硬件直接进行SwiftUI与XCTest开发测试",
+        "提供316毫秒级即时唤醒的macOS KVM虚拟运行环境"
+      ],
+      "readingNote": "跨平台移动端开发者的极客利器，显著解放硬件依赖。",
+      "verifiedAt": "2026.12.14",
+      "verificationUrls": [
+        "https://github.com/anshpay/simbox"
+      ],
+      "cover": "/images/briefing/2026-12-14-5.jpg"
+    },
+    {
+      "id": "brief-20261214-6-069ed412",
+      "category": "news",
+      "title": "Jump+人气奇幻漫画《超祓魔师清》宣布制作TV动画",
+      "originalTitle": "Shoichi Usui's Ultimate Exorcist Kiyoshi Manga Gets TV Anime",
+      "source": "www.animenewsnetwork.com",
+      "sourceOrg": "Anime News Network",
+      "sourceDate": "2026.12.13",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-13/shoichi-usui-ultimate-exorcist-kiyoshi-manga-gets-tv-anime/.244733",
+      "tags": [
+        "ACGN"
+      ],
+      "summary": "由臼井彰一创作、自2024年6月连载的人气漫画《超祓魔师清》（Ultimate Exorcist Kiyoshi）正式宣布制作电视动画。作品讲述拥有最强驱魔实力却极度害怕恶魔的少年所引发的反差搞笑冒险。",
+      "highlights": [
+        "少年Jump+连载人气奇幻搞笑题材正式动画化企划落地",
+        "融合最强实力与极度胆小人设的反差喜剧看点十足"
+      ],
+      "readingNote": "新世代热血搞笑漫画迎合动画化浪潮，值得期待制作阵容公开。",
+      "verifiedAt": "2026.12.14",
+      "verificationUrls": [
+        "https://www.animenewsnetwork.com/news/2026-12-13/shoichi-usui-ultimate-exorcist-kiyoshi-manga-gets-tv-anime/.244733"
+      ],
+      "cover": "/images/briefing/2026-12-14-6.jpg"
     }
   ]
 }
