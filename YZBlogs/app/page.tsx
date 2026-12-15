@@ -139,8 +139,8 @@ export default function Home() {
 
                   {/* 照片墙大海报 */}
                   <LoginLock label="照片墙" className="min-h-[200px] sm:min-h-[220px] flex-shrink-0">
-                    <Link href="/photowall" className="w-full flex-1 rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden transition-all duration-700 hover:scale-[1.02] relative group min-h-[200px] sm:min-h-[220px] flex-shrink-0">
-                      <img src={latestAlbum.cover} className="w-full h-full absolute inset-0 object-cover transition-transform duration-700 group-hover:scale-105 opacity-90"/>
+                    <Link href="/photowall" className="w-full flex-1 rounded-3xl bg-gradient-to-br from-indigo-900/70 via-slate-800/70 to-purple-900/70 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden transition-all duration-700 hover:scale-[1.02] relative group min-h-[200px] sm:min-h-[220px] flex-shrink-0">
+                      {latestAlbum.cover && <img src={latestAlbum.cover} alt={latestAlbum.title || '照片墙'} className="w-full h-full absolute inset-0 object-cover transition-transform duration-700 group-hover:scale-105 opacity-90"/>}
                       <div className="absolute inset-0 bg-black/30 dark:bg-black/50 group-hover:bg-black/10 transition-colors duration-500"></div>
                       <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 right-6">
                         <h3 className="text-2xl sm:text-3xl font-bold text-white mb-1 sm:mb-2 underline decoration-pink-400">{latestAlbum.title}</h3>

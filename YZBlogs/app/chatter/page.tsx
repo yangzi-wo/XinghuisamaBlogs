@@ -12,10 +12,20 @@ export const metadata = {
   description: "日常碎片与灵感记录",
 };
 
+interface ChatterItem {
+  slug: string;
+  title: string;
+  date: string;
+  tags: string[];
+  mood: string;
+  cover: string;
+  content: string;
+}
+
 export default function ChatterPage() {
   // 注意：这里我们假设你的 md 文件放在根目录的 chatters 文件夹里
   const chattersDirectory = path.join(process.cwd(), 'chatters');
-  let chatters = [];
+  let chatters: ChatterItem[] = [];
 
   try {
     // 确保文件夹存在
@@ -39,7 +49,11 @@ export default function ChatterPage() {
         cover: data.cover || '',
         content: content.replace(/^#+ .*\n/m, '') // 去除开头的 markdown 标题以优化截取显示
       };
-    }).sort((a, b) => (new Date(b.date).getTime() - new Date(a.date).getTime())); // 按时间倒序
+    }).sort((a, b) => {
+      const tb = new Date(b.date).getTime();
+      const ta = new Date(a.date).getTime();
+      return (Number.isNaN(tb) ? 0 : tb) - (Number.isNaN(ta) ? 0 : ta);
+    }); // 按时间倒序（无效日期安全兜底）
   } catch (e) {
     console.error("读取杂谈文件失败:", e);
   }

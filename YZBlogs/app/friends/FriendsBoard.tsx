@@ -19,7 +19,7 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 30, scale: 0.9 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 300, damping: 24 } }
+  show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring" as const, stiffness: 300, damping: 24 } }
 };
 
 export default function FriendsBoard() {
@@ -31,9 +31,10 @@ export default function FriendsBoard() {
   const applyFormat = siteConfig.friendLinkApplyFormat;
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(applyFormat);
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2000);
+    navigator.clipboard?.writeText(applyFormat).then(() => {
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2000);
+    }).catch(() => {});
   };
 
   return (
