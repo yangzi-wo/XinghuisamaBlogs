@@ -160,6 +160,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "1163e6f22e0edce62914de5db27f668119508bc6e93f3aedd90e7ccd02fd6259",
       "sourceSha256": "1163e6f22e0edce62914de5db27f668119508bc6e93f3aedd90e7ccd02fd6259"
+    },
+    "2026.12.15": {
+      "src": "/images/briefing/2026-12-15-1.jpg",
+      "alt": "2026.12.15 每日选刊封面",
+      "theme": "modern computer desk, macbook pro on desk, glowing screen, interacting with desktop UI, bright clean studio",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "267246f1810b9b5a49c9a5b9c108324f6186cf94afc2ee4f09f0e2d9f288b855",
+      "sourceSha256": "267246f1810b9b5a49c9a5b9c108324f6186cf94afc2ee4f09f0e2d9f288b855"
     }
   }
 }

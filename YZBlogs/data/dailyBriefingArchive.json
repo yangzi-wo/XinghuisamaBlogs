@@ -1,7 +1,161 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.14",
+  "asOfDate": "2026.12.15",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.14",
+        "weekday": "星期一",
+        "label": "每日选刊",
+        "notice": "《流放之路2》1.0正式发布，多领域开源与前沿技术持续演进。"
+      },
+      "items": [
+        {
+          "id": "brief-20261214-1-86a93c52",
+          "category": "focus",
+          "title": "暗黑动作RPG《流放之路2》1.0正式版正式上线",
+          "originalTitle": "Path of Exile 2 1.0 Full Release is Here!",
+          "source": "store.steampowered.com",
+          "sourceOrg": "Grinding Gear Games",
+          "sourceDate": "2026.12.13",
+          "url": "https://store.steampowered.com/news/app/2694490/view/561424071056688651",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "备受瞩目的动作角色扮演游戏《流放之路2》迎来1.0正式版本发布。本次更新带来了战役史诗终章、两个全新可选基础职业与四个升华职业，同时上线了极具野心的新赛季联赛及底层体验优化。",
+          "highlights": [
+            "迎来主线剧情战役大结局与全新赛季",
+            "新增2个基础职业与4个进阶升华职业"
+          ],
+          "readingNote": "ARPG爱好者不容错过的年度重磅里程碑版本。",
+          "verifiedAt": "2026.12.14",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/2694490/view/561424071056688651"
+          ],
+          "cover": "/images/briefing/2026-12-14-1.jpg"
+        },
+        {
+          "id": "brief-20261214-2-1553e65d",
+          "category": "focus",
+          "title": "塞尔维亚巴里奇化工厂爆炸遇难人数升至14人",
+          "originalTitle": "Serbia explosion death toll rises to 14 as thousands still displaced",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC News",
+          "sourceDate": "2026.12.13",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "塞尔维亚巴里奇地区化工厂连环爆炸事故伤亡进一步扩大，遇难人数已升至14人，另有逾1700人受伤。目前事故原因仍在调查中，官方尚未排除人为破坏可能，数千名居民依然流离失所。",
+          "highlights": [
+            "事故致14人遇难、1700余人受伤，数千居民疏散",
+            "官方正全力排查起火诱因并防范次生安全风险"
+          ],
+          "readingNote": "关注重大突发公共安全事件与国际应急响应动态。",
+          "verifiedAt": "2026.12.14",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-14-2.jpg"
+        },
+        {
+          "id": "brief-20261214-3-e7a4961e",
+          "category": "reading",
+          "title": "群智协作还是单兵作战？多智能体蜂群通信机制探究",
+          "originalTitle": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+          "source": "huggingface.co",
+          "sourceOrg": "Hugging Face",
+          "sourceDate": "2026.12.11",
+          "url": "https://huggingface.co/blog/training-swarms-part-2",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "文章系统探讨了多智能体系统在训练与推理中的交互范式。通过对比独立执行、中心化看板与分布式蜂群等协作模式，深入分析了通信拓扑何时能真正提升复杂任务的解题效率与模型泛化上限。",
+          "highlights": [
+            "对比了单兵执行、留言板与网状蜂群三种通信架构",
+            "揭示了智能体过度通信可能带来的噪音冗余与性能损耗"
+          ],
+          "readingNote": "对设计复杂多智能体工作流（Agent Swarm）极具工程指导意义。",
+          "verifiedAt": "2026.12.14",
+          "verificationUrls": [
+            "https://huggingface.co/blog/training-swarms-part-2"
+          ],
+          "cover": "/images/briefing/2026-12-14-3.jpg"
+        },
+        {
+          "id": "brief-20261214-4-513f7140",
+          "category": "reading",
+          "title": "因当地法院禁令，Cloudflare宣布在比利时停运1.1.1.1服务",
+          "originalTitle": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+          "source": "Cloudflare Blog",
+          "sourceOrg": "Cloudflare",
+          "sourceDate": "2026.12.10",
+          "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+          "tags": [
+            "网络"
+          ],
+          "summary": "受比利时法院最新裁决影响，Cloudflare宣布将于2027年1月2日起停止向比利时用户提供公共DNS解析服务1.1.1.1。官方对此判决表达关切，认为该先例可能对开放互联网及公共DNS生态造成深远影响。",
+          "highlights": [
+            "定于2027年1月2日起正式中断对比利时区域的解析支持",
+            "折射出跨国公共网络基础设施面临的属地司法监管挑战"
+          ],
+          "readingNote": "网络中立性与区域司法管辖权碰撞的典型案例深度解析。",
+          "verifiedAt": "2026.12.14",
+          "verificationUrls": [
+            "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
+          ],
+          "cover": "/images/briefing/2026-12-14-4.jpg"
+        },
+        {
+          "id": "brief-20261214-5-acdc3b8e",
+          "category": "news",
+          "title": "开源项目simbox实现Linux端近原生运行苹果系统生态",
+          "originalTitle": "anshpay/simbox (★3109)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.12.08",
+          "url": "https://github.com/anshpay/simbox",
+          "tags": [
+            "github开源热门"
+          ],
+          "summary": "开源项目simbox在社区引发热议。该方案支持在Linux环境下以接近原生的性能运行苹果生态模拟环境，提供免虚拟机的iOS/iPadOS模拟器，并支持快速唤醒的macOS KVM，极大降低了跨平台苹果开发门槛。",
+          "highlights": [
+            "支持脱离Mac硬件直接进行SwiftUI与XCTest开发测试",
+            "提供316毫秒级即时唤醒的macOS KVM虚拟运行环境"
+          ],
+          "readingNote": "跨平台移动端开发者的极客利器，显著解放硬件依赖。",
+          "verifiedAt": "2026.12.14",
+          "verificationUrls": [
+            "https://github.com/anshpay/simbox"
+          ],
+          "cover": "/images/briefing/2026-12-14-5.jpg"
+        },
+        {
+          "id": "brief-20261214-6-069ed412",
+          "category": "news",
+          "title": "Jump+人气奇幻漫画《超祓魔师清》宣布制作TV动画",
+          "originalTitle": "Shoichi Usui's Ultimate Exorcist Kiyoshi Manga Gets TV Anime",
+          "source": "www.animenewsnetwork.com",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.12.13",
+          "url": "https://www.animenewsnetwork.com/news/2026-12-13/shoichi-usui-ultimate-exorcist-kiyoshi-manga-gets-tv-anime/.244733",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "由臼井彰一创作、自2024年6月连载的人气漫画《超祓魔师清》（Ultimate Exorcist Kiyoshi）正式宣布制作电视动画。作品讲述拥有最强驱魔实力却极度害怕恶魔的少年所引发的反差搞笑冒险。",
+          "highlights": [
+            "少年Jump+连载人气奇幻搞笑题材正式动画化企划落地",
+            "融合最强实力与极度胆小人设的反差喜剧看点十足"
+          ],
+          "readingNote": "新世代热血搞笑漫画迎合动画化浪潮，值得期待制作阵容公开。",
+          "verifiedAt": "2026.12.14",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/news/2026-12-13/shoichi-usui-ultimate-exorcist-kiyoshi-manga-gets-tv-anime/.244733"
+          ],
+          "cover": "/images/briefing/2026-12-14-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.13",
