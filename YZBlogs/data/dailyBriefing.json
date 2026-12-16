@@ -1,157 +1,156 @@
 {
   "edition": {
-    "date": "2026.12.16",
-    "weekday": "星期三",
+    "date": "2026.12.17",
+    "weekday": "星期四",
     "label": "每日选刊",
-    "notice": "今日选刊涵盖AI奇点与端侧技术突破、G20峰会及数码宝贝等热点。"
+    "notice": "今日为您精选：俄乌完成最大规模换囚、OpenAI探索漏洞挖掘、F-35登场战争雷霆及鲁路修新作预告。"
   },
   "items": [
     {
-      "id": "brief-20261216-1-b74f7b2e",
-      "category": "focus",
-      "title": "特朗普结束G20峰会：称普京愿达成协议而泽连斯基不然",
-      "originalTitle": "Trump closes G20 summit saying Putin wants a deal, but Zelensky does not",
+      "id": "brief-20261217-1-2e664823",
+      "category": "news",
+      "title": "俄乌完成最大规模换囚 特使现场见证",
+      "originalTitle": "US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap",
       "source": "BBC News",
       "sourceOrg": "BBC",
       "sourceDate": "2026.12.16",
-      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss",
+      "url": "https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&at_campaign=rss",
       "tags": [
         "时政"
       ],
-      "summary": "为期两天的G20峰会在特朗普位于迈阿密的高尔夫度假村闭幕。俄乌冲突成为会议核心焦点，特朗普表示普京有意达成和解但泽连斯基拒绝。同时本次峰会在AI全球监管方面未取得实质性进展。",
+      "summary": "俄乌双方在白俄罗斯完成了自开战以来最大规模的战俘交换，涉及超过2000名人员。美国特使库什纳与维特科夫亲临现场见证，标志着外交斡旋取得重大突破。",
       "highlights": [
-        "俄乌局势成为迈阿密G20峰会最核心议题",
-        "AI全球联合监管议题在本次峰会上进展缓慢"
+        "俄乌完成逾2000名战俘交换",
+        "美国高层特使亲赴白俄罗斯监督"
       ],
-      "readingNote": "国际政治格局在俄乌局势与AI治理双重议题下呈现复杂博弈。",
-      "verifiedAt": "2026.12.16",
+      "readingNote": "近期地缘政治演变的关键信号，地缘局势破冰迈出重要一步。",
+      "verifiedAt": "2026.12.17",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+        "https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-16-1.jpg"
+      "cover": "/images/briefing/2026-12-17-1.jpg"
     },
     {
-      "id": "brief-20261216-2-664f9934",
+      "id": "brief-20261217-2-2b70915d",
       "category": "reading",
-      "title": "Anthropic联合创始人：人类无法跟上AI发展步伐的奇点已然临近",
-      "originalTitle": "Point at which humans can no longer keep pace with AI has begun, Anthropic says",
-      "source": "BBC News",
-      "sourceOrg": "BBC",
+      "title": "OpenAI探索动态奇异机器编程与网络安全",
+      "originalTitle": "Dynamic Weird Machine Programming",
+      "source": "OpenAI",
+      "sourceOrg": "OpenAI",
       "sourceDate": "2026.12.15",
-      "url": "https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
       "tags": [
-        "AI大模型"
+        "AI大模型",
+        "网络"
       ],
-      "summary": "AI巨头Anthropic联合创始人Jack Clark表示，长期以来被科技界预言的“奇点”阶段已经正式开启。随着大模型迭代速度超越人类理解能力，人类在多项技术决策和内容判断上已开始无法跟上AI的进化步伐。",
+      "summary": "OpenAI研究团队利用GPT-6 Cyber与动态奇异机器编程技术，对NGINX HTTP/2漏洞进行了系统性评估。研究表明部分漏洞的可利用性超出以往预期，展现了AI在红队安全领域的深度应用能力。",
       "highlights": [
-        "Anthropic高管确认AI发展已跨过奇点门槛",
-        "模型进化速度与能力提升引发人类适应性讨论"
+        "利用GPT-6 Cyber进行漏洞自动化挖掘与验证",
+        "揭示底层协议漏洞比预想更容易被攻破"
       ],
-      "readingNote": "探讨AI奇点临界点，为未来人机协同与治理提供深刻警醒。",
-      "verifiedAt": "2026.12.16",
+      "readingNote": "展现了前沿AI模型在系统安全与高级漏洞利用领域的双刃剑效应。",
+      "verifiedAt": "2026.12.17",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss"
+        "https://openai.com/index/dynamic-weird-machine-programming"
       ],
-      "cover": "/images/briefing/2026-12-16-2.jpg"
+      "cover": "/images/briefing/2026-12-17-2.jpg"
     },
     {
-      "id": "brief-20261216-3-9ad24801",
-      "category": "news",
-      "title": "Freefall：开源Mac语音与屏幕智能体助手",
-      "originalTitle": "walidboulanouar/freefall (★9068)",
+      "id": "brief-20261217-3-b671791f",
+      "category": "focus",
+      "title": "OpenSky：OpenAI Skydive 的开源跨平台替代方案",
+      "originalTitle": "Opensky – The best open-source alternative to OpenAI Skydive",
       "source": "GitHub Trending",
-      "sourceOrg": "GitHub Community",
-      "sourceDate": "2026.12.15",
-      "url": "https://github.com/walidboulanouar/freefall",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.14",
+      "url": "https://github.com/saadkamal/opensky",
       "tags": [
         "GitHub开源热门",
         "AI大模型"
       ],
-      "summary": "Freefall是目前热门的OpenAI Skydive开源替代方案，斩获超9000颗星。它为macOS系统设计，支持通过语音与屏幕感知指令完成自动化操作，可无缝兼容各类主流大语言模型。",
+      "summary": "OpenSky是一项目前在GitHub大热的开源项目，作为OpenAI Skydive的高质替代，支持Windows、macOS与Linux。用户可通过语音或文本配合ChatGPT、Gemini甚至离线Ollama模型实现桌面自动化操控。",
       "highlights": [
-        "支持语音与屏幕感知的macOS原生AI Agent",
-        "完美兼容各类主流大语言模型且完全开源"
+        "支持多平台与本地模型（Ollama/Whisper）离线运行",
+        "提供高效的语音/文本桌面自动化控制功能"
       ],
-      "readingNote": "桌面级AI Agent演进加速，开源生态展现出强大替代潜力。",
-      "verifiedAt": "2026.12.16",
+      "readingNote": "开源社区再次迅速跟进前沿AI体验，本地化部署让AI助手更隐私安全。",
+      "verifiedAt": "2026.12.17",
       "verificationUrls": [
-        "https://github.com/walidboulanouar/freefall"
+        "https://github.com/saadkamal/opensky"
       ],
-      "cover": "/images/briefing/2026-12-16-3.jpg"
+      "cover": "/images/briefing/2026-12-17-3.jpg"
     },
     {
-      "id": "brief-20261216-4-280fd75c",
+      "id": "brief-20261217-4-79558b73",
       "category": "news",
-      "title": "《数码宝贝故事：时光异客》公布大型DLC故事预告",
-      "originalTitle": "Digimon Story Time Stranger Game Posts Story Trailer for 'A Hero's Eternal Legacy' DLC Expansion",
+      "title": "《战争雷霆》重大更新：“幽灵35”参战",
+      "originalTitle": "Meet the “Spectre 35” Major Update!",
+      "source": "Steam",
+      "sourceOrg": "Steam",
+      "sourceDate": "2026.12.16",
+      "url": "https://store.steampowered.com/news/app/236390/view/681895385810077196",
+      "tags": [
+        "游戏"
+      ],
+      "summary": "《战争雷霆》正式推送“Spectre 35”重大版本更新，为多国阵营引入五代隐身战机F-35闪电II，同时苏联与中国阵营分别迎来了苏-35S与歼-35。新战机具备极致飞行性能与先进空对空武器系统。",
+      "highlights": [
+        "F-35、苏-35S及歼-35等多款现代顶级战机重磅登场",
+        "隐身性能与新一代空空导弹全面重塑空战格局"
+      ],
+      "readingNote": "现代空战体验再升级，三大阵营主力五代与四代半战机齐聚一堂。",
+      "verifiedAt": "2026.12.17",
+      "verificationUrls": [
+        "https://store.steampowered.com/news/app/236390/view/681895385810077196"
+      ],
+      "cover": "/images/briefing/2026-12-17-4.jpg"
+    },
+    {
+      "id": "brief-20261217-5-c28c7c13",
+      "category": "focus",
+      "title": "《叛逆的鲁路修》全新动画《Star Chaser Aspal》预告发布",
+      "originalTitle": "New Code Geass Star Chaser Aspal Anime Reveals Teaser Trailer, More Cast, Premiere Dates",
       "source": "Anime News Network",
       "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.15",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-15/digimon-story-time-stranger-game-posts-story-trailer-for-a-hero-eternal-legacy-dlc-expansion/.244826",
+      "sourceDate": "2026.12.16",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-16/new-code-geass-star-chaser-aspal-anime-reveals-teaser-trailer-more-cast-premiere-dates/.244824",
       "tags": [
-        "ACGN",
-        "游戏"
+        "ACGN"
       ],
-      "summary": "游戏《数码宝贝故事：时光异客》发布了大型DLC扩展包“英雄的永恒遗产”故事预告片。该扩展包预计于2027年正式上线，将追加超过50只全新数码宝贝，并带来跨越3年时间线的全新剧情体验。",
+      "summary": "Code Geass系列全新动画《Code Geass Star Chaser Aspal》公开最新特报预告片、声优阵容及上映时间。该作在日本将分为4部陆续上映，首部定于2027年3月5日院线首映。",
       "highlights": [
-        "新增超50只数码宝贝及全新三年后剧情",
-        "DLC预告展现更宏大的数码世界故事格局"
+        "分4部剧场版形式上映，首部2027年3月初在日本首映",
+        "最新预告片展示全新主角与机甲设定"
       ],
-      "readingNote": "经典IP续作拓展世界观，数码宝贝玩家不容错过的年度更新。",
-      "verifiedAt": "2026.12.16",
+      "readingNote": "经典IP“鲁路修”世界观再拓展，机甲与悬疑物语即将重新启航。",
+      "verifiedAt": "2026.12.17",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-15/digimon-story-time-stranger-game-posts-story-trailer-for-a-hero-eternal-legacy-dlc-expansion/.244826"
+        "https://www.animenewsnetwork.com/news/2026-12-16/new-code-geass-star-chaser-aspal-anime-reveals-teaser-trailer-more-cast-premiere-dates/.244824"
       ],
-      "cover": "/images/briefing/2026-12-16-4.jpg"
+      "cover": "/images/briefing/2026-12-17-5.jpg"
     },
     {
-      "id": "brief-20261216-5-44cd9b69",
-      "category": "focus",
-      "title": "《星球大战：旧共和国》8.0大版本“原力大师”正式上线",
-      "originalTitle": "Game Update 8.0 “Masters of the Force” is now live!",
-      "source": "Steam News",
-      "sourceOrg": "BioWare",
-      "sourceDate": "2026.12.15",
-      "url": "https://store.steampowered.com/news/app/1286830/view/737064457493022951",
-      "tags": [
-        "游戏"
-      ],
-      "summary": "《星球大战：旧共和国》8.0版本“原力大师”现已全平台上线。本次更新推出了“混乱银河”主线剧情续篇，带来全新副本难度模式选择以及经典与专家级探索任务，为新老玩家提供更加丰富的绝地与西斯对决体验。",
-      "highlights": [
-        "上线原力大师全新剧情与副本难度分级",
-        "推出全新探索系统提升玩家满级后可玩性"
-      ],
-      "readingNote": "星战老牌网游焕发新生，深度更新带来多元玩法与剧情高潮。",
-      "verifiedAt": "2026.12.16",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/app/1286830/view/737064457493022951"
-      ],
-      "cover": "/images/briefing/2026-12-16-5.jpg"
-    },
-    {
-      "id": "brief-20261216-6-059a5936",
+      "id": "brief-20261217-6-13084a22",
       "category": "reading",
-      "title": "Diffusers.js发布：支持在浏览器端本地生成图文与音视频",
-      "originalTitle": "Introducing Diffusers.js: local image, video and music generation in your browser",
-      "source": "Hugging Face Blog",
-      "sourceOrg": "Hugging Face",
-      "sourceDate": "2026.12.15",
-      "url": "https://huggingface.co/blog/diffusersjs",
+      "title": "Cloudflare 2026年度网络观察报告",
+      "originalTitle": "A year in milliseconds: 2026 Radar Year in Review",
+      "source": "Cloudflare Blog",
+      "sourceOrg": "Cloudflare",
+      "sourceDate": "2026.12.16",
+      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
       "tags": [
-        "AI大模型",
-        "GitHub开源热门"
+        "网络"
       ],
-      "summary": "Hugging Face推出全新JavaScript前端扩散模型库Diffusers.js。开发者现在可以直接在客户端浏览器中高效运行图像、视频与音乐生成模型，无需依赖后端服务器，大幅降低部署成本并保障用户隐私。",
+      "summary": "Cloudflare发布2026年度Radar报告。数据显示机器人流量已占据HTML请求的大部分，世界杯决赛等全球热点对流量产生巨大拉动，Starlink进一步覆盖偏远地区，整体互联网安全防护与加密普及率创历史新高。",
       "highlights": [
-        "无需后端服务器，网页端实现端侧生成",
-        "全面支持图像、视频及音频的多模态本地推理"
+        "自动化Bot流量占比突破半数，网络生态持续演变",
+        "卫星互联网星链（Starlink）与安全加密进一步普及"
       ],
-      "readingNote": "端侧AI与Web技术的深度融合，为前端生成式应用开启无限可能。",
-      "verifiedAt": "2026.12.16",
+      "readingNote": "宏观视角的年度网络数据汇览，透视AI时代下流量结构与网络基础设施的深刻变革。",
+      "verifiedAt": "2026.12.17",
       "verificationUrls": [
-        "https://huggingface.co/blog/diffusersjs"
+        "https://blog.cloudflare.com/radar-2026-year-in-review/"
       ],
-      "cover": "/images/briefing/2026-12-16-6.jpg"
+      "cover": "/images/briefing/2026-12-17-6.jpg"
     }
   ]
 }

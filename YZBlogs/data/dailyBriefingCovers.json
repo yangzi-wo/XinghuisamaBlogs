@@ -176,6 +176,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "97f6f1d8b3e13e3f2d6c9a7264b1bbe26661b620bcc6074f30d2d81376d7202e",
       "sourceSha256": "97f6f1d8b3e13e3f2d6c9a7264b1bbe26661b620bcc6074f30d2d81376d7202e"
+    },
+    "2026.12.17": {
+      "src": "/images/briefing/2026-12-17-1.jpg",
+      "alt": "2026.12.17 每日选刊封面",
+      "theme": "diplomatic press conference hall, newsroom studio, microphoned podium, world map background",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "21217612f560e62af0faecd943a688d6dbaaac0c1e046de3ff5889221c7447f0",
+      "sourceSha256": "21217612f560e62af0faecd943a688d6dbaaac0c1e046de3ff5889221c7447f0"
     }
   }
 }

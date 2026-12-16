@@ -1,7 +1,164 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.16",
+  "asOfDate": "2026.12.17",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.16",
+        "weekday": "星期三",
+        "label": "每日选刊",
+        "notice": "今日选刊涵盖AI奇点与端侧技术突破、G20峰会及数码宝贝等热点。"
+      },
+      "items": [
+        {
+          "id": "brief-20261216-1-b74f7b2e",
+          "category": "focus",
+          "title": "特朗普结束G20峰会：称普京愿达成协议而泽连斯基不然",
+          "originalTitle": "Trump closes G20 summit saying Putin wants a deal, but Zelensky does not",
+          "source": "BBC News",
+          "sourceOrg": "BBC",
+          "sourceDate": "2026.12.16",
+          "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "为期两天的G20峰会在特朗普位于迈阿密的高尔夫度假村闭幕。俄乌冲突成为会议核心焦点，特朗普表示普京有意达成和解但泽连斯基拒绝。同时本次峰会在AI全球监管方面未取得实质性进展。",
+          "highlights": [
+            "俄乌局势成为迈阿密G20峰会最核心议题",
+            "AI全球联合监管议题在本次峰会上进展缓慢"
+          ],
+          "readingNote": "国际政治格局在俄乌局势与AI治理双重议题下呈现复杂博弈。",
+          "verifiedAt": "2026.12.16",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-16-1.jpg"
+        },
+        {
+          "id": "brief-20261216-2-664f9934",
+          "category": "reading",
+          "title": "Anthropic联合创始人：人类无法跟上AI发展步伐的奇点已然临近",
+          "originalTitle": "Point at which humans can no longer keep pace with AI has begun, Anthropic says",
+          "source": "BBC News",
+          "sourceOrg": "BBC",
+          "sourceDate": "2026.12.15",
+          "url": "https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "AI巨头Anthropic联合创始人Jack Clark表示，长期以来被科技界预言的“奇点”阶段已经正式开启。随着大模型迭代速度超越人类理解能力，人类在多项技术决策和内容判断上已开始无法跟上AI的进化步伐。",
+          "highlights": [
+            "Anthropic高管确认AI发展已跨过奇点门槛",
+            "模型进化速度与能力提升引发人类适应性讨论"
+          ],
+          "readingNote": "探讨AI奇点临界点，为未来人机协同与治理提供深刻警醒。",
+          "verifiedAt": "2026.12.16",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-16-2.jpg"
+        },
+        {
+          "id": "brief-20261216-3-9ad24801",
+          "category": "news",
+          "title": "Freefall：开源Mac语音与屏幕智能体助手",
+          "originalTitle": "walidboulanouar/freefall (★9068)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub Community",
+          "sourceDate": "2026.12.15",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "tags": [
+            "GitHub开源热门",
+            "AI大模型"
+          ],
+          "summary": "Freefall是目前热门的OpenAI Skydive开源替代方案，斩获超9000颗星。它为macOS系统设计，支持通过语音与屏幕感知指令完成自动化操作，可无缝兼容各类主流大语言模型。",
+          "highlights": [
+            "支持语音与屏幕感知的macOS原生AI Agent",
+            "完美兼容各类主流大语言模型且完全开源"
+          ],
+          "readingNote": "桌面级AI Agent演进加速，开源生态展现出强大替代潜力。",
+          "verifiedAt": "2026.12.16",
+          "verificationUrls": [
+            "https://github.com/walidboulanouar/freefall"
+          ],
+          "cover": "/images/briefing/2026-12-16-3.jpg"
+        },
+        {
+          "id": "brief-20261216-4-280fd75c",
+          "category": "news",
+          "title": "《数码宝贝故事：时光异客》公布大型DLC故事预告",
+          "originalTitle": "Digimon Story Time Stranger Game Posts Story Trailer for 'A Hero's Eternal Legacy' DLC Expansion",
+          "source": "Anime News Network",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.12.15",
+          "url": "https://www.animenewsnetwork.com/news/2026-12-15/digimon-story-time-stranger-game-posts-story-trailer-for-a-hero-eternal-legacy-dlc-expansion/.244826",
+          "tags": [
+            "ACGN",
+            "游戏"
+          ],
+          "summary": "游戏《数码宝贝故事：时光异客》发布了大型DLC扩展包“英雄的永恒遗产”故事预告片。该扩展包预计于2027年正式上线，将追加超过50只全新数码宝贝，并带来跨越3年时间线的全新剧情体验。",
+          "highlights": [
+            "新增超50只数码宝贝及全新三年后剧情",
+            "DLC预告展现更宏大的数码世界故事格局"
+          ],
+          "readingNote": "经典IP续作拓展世界观，数码宝贝玩家不容错过的年度更新。",
+          "verifiedAt": "2026.12.16",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/news/2026-12-15/digimon-story-time-stranger-game-posts-story-trailer-for-a-hero-eternal-legacy-dlc-expansion/.244826"
+          ],
+          "cover": "/images/briefing/2026-12-16-4.jpg"
+        },
+        {
+          "id": "brief-20261216-5-44cd9b69",
+          "category": "focus",
+          "title": "《星球大战：旧共和国》8.0大版本“原力大师”正式上线",
+          "originalTitle": "Game Update 8.0 “Masters of the Force” is now live!",
+          "source": "Steam News",
+          "sourceOrg": "BioWare",
+          "sourceDate": "2026.12.15",
+          "url": "https://store.steampowered.com/news/app/1286830/view/737064457493022951",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "《星球大战：旧共和国》8.0版本“原力大师”现已全平台上线。本次更新推出了“混乱银河”主线剧情续篇，带来全新副本难度模式选择以及经典与专家级探索任务，为新老玩家提供更加丰富的绝地与西斯对决体验。",
+          "highlights": [
+            "上线原力大师全新剧情与副本难度分级",
+            "推出全新探索系统提升玩家满级后可玩性"
+          ],
+          "readingNote": "星战老牌网游焕发新生，深度更新带来多元玩法与剧情高潮。",
+          "verifiedAt": "2026.12.16",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/1286830/view/737064457493022951"
+          ],
+          "cover": "/images/briefing/2026-12-16-5.jpg"
+        },
+        {
+          "id": "brief-20261216-6-059a5936",
+          "category": "reading",
+          "title": "Diffusers.js发布：支持在浏览器端本地生成图文与音视频",
+          "originalTitle": "Introducing Diffusers.js: local image, video and music generation in your browser",
+          "source": "Hugging Face Blog",
+          "sourceOrg": "Hugging Face",
+          "sourceDate": "2026.12.15",
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "tags": [
+            "AI大模型",
+            "GitHub开源热门"
+          ],
+          "summary": "Hugging Face推出全新JavaScript前端扩散模型库Diffusers.js。开发者现在可以直接在客户端浏览器中高效运行图像、视频与音乐生成模型，无需依赖后端服务器，大幅降低部署成本并保障用户隐私。",
+          "highlights": [
+            "无需后端服务器，网页端实现端侧生成",
+            "全面支持图像、视频及音频的多模态本地推理"
+          ],
+          "readingNote": "端侧AI与Web技术的深度融合，为前端生成式应用开启无限可能。",
+          "verifiedAt": "2026.12.16",
+          "verificationUrls": [
+            "https://huggingface.co/blog/diffusersjs"
+          ],
+          "cover": "/images/briefing/2026-12-16-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.15",
