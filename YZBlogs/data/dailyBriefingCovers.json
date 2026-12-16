@@ -168,6 +168,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "267246f1810b9b5a49c9a5b9c108324f6186cf94afc2ee4f09f0e2d9f288b855",
       "sourceSha256": "267246f1810b9b5a49c9a5b9c108324f6186cf94afc2ee4f09f0e2d9f288b855"
+    },
+    "2026.12.16": {
+      "src": "/images/briefing/2026-12-16-1.jpg",
+      "alt": "2026.12.16 每日选刊封面",
+      "theme": "Miami resort conference center, podium with microphones, news briefing room, international diplomacy setting",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "97f6f1d8b3e13e3f2d6c9a7264b1bbe26661b620bcc6074f30d2d81376d7202e",
+      "sourceSha256": "97f6f1d8b3e13e3f2d6c9a7264b1bbe26661b620bcc6074f30d2d81376d7202e"
     }
   }
 }

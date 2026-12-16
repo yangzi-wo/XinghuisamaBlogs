@@ -1,7 +1,162 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.15",
+  "asOfDate": "2026.12.16",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.15",
+        "weekday": "星期二",
+        "label": "每日选刊",
+        "notice": "今日涵盖 OpenAI 桌面 Agent 发布、幻兽帕鲁重磅更新及 G20 峰会最新外交动态。"
+      },
+      "items": [
+        {
+          "id": "brief-20261215-1-1e94854e",
+          "category": "news",
+          "title": "OpenAI 推出 Skydive：让 ChatGPT 实时看懂并操控 Mac 桌面",
+          "originalTitle": "Meet Skydive",
+          "source": "openai.com",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.14",
+          "url": "https://openai.com/index/meet-skydive",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "OpenAI 宣布推出全新工具 Skydive，该功能允许 ChatGPT 实时查看并直接操控用户的 Mac 屏幕。用户可以通过文字或语音向 AI 下达指令，并在其执行过程中实时引导与干预。",
+          "highlights": [
+            "支持实时屏幕视觉识别与 Mac 系统原生操作控制",
+            "提供文本与语音双模指令交互及实时人工引导机制"
+          ],
+          "readingNote": "AI Agent 迈向桌面自主操作的关键一步，大幅提升了个人数字助理的执行力。",
+          "verifiedAt": "2026.12.15",
+          "verificationUrls": [
+            "https://openai.com/index/meet-skydive"
+          ],
+          "cover": "/images/briefing/2026-12-15-1.jpg"
+        },
+        {
+          "id": "brief-20261215-2-bc94e842",
+          "category": "news",
+          "title": "《幻兽帕鲁》1.1版本「并肩同行」上线：高塔头目皆可捕获",
+          "originalTitle": "《幻兽帕鲁》1.1版本「并肩同行」今日上线！所有高塔头目均可成为冒险伙伴",
+          "source": "store.steampowered.com",
+          "sourceOrg": "Pocketpair / Steam",
+          "sourceDate": "2026.12.15",
+          "url": "https://store.steampowered.com/news/app/1623730/view/674013973523203753",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "《幻兽帕鲁》发布正式版后首个大型更新 v1.1「并肩同行」。本次更新开放了所有高塔头目的捕获功能，新增神秘帕鲁蛋、更具挑战性的头目模式及多项据点管理优化。",
+          "highlights": [
+            "所有高塔头目正式解锁捕获与伙伴化机制",
+            "新增高难头目挑战与据点帕鲁培养体验优化"
+          ],
+          "readingNote": "玩家呼声极高的功能终于落地，极大丰富了长线养宠与对战体验。",
+          "verifiedAt": "2026.12.15",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/1623730/view/674013973523203753"
+          ],
+          "cover": "/images/briefing/2026-12-15-2.jpg"
+        },
+        {
+          "id": "brief-20261215-3-a4b4f720",
+          "category": "focus",
+          "title": "特朗普在 G20 峰会谈乌克兰局势：达成和平“需要双方共同努力”",
+          "originalTitle": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC News",
+          "sourceDate": "2026.12.15",
+          "url": "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "在迈阿密举行的 G20 峰会最后一天，美国总统特朗普回应普京讲话时指出，结束乌克兰冲突“需要双方共同努力”。本次会议也是美方交接 G20 主席国前的重要峰会。",
+          "highlights": [
+            "特朗普于 G20 期间就乌克兰和平谈判公开表态",
+            "强调多方回应与配合是达成最终协议的必要条件"
+          ],
+          "readingNote": "大国外交格局的又一重要节点，展现了当前地缘博弈中的微妙动向。",
+          "verifiedAt": "2026.12.15",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-15-3.jpg"
+        },
+        {
+          "id": "brief-20261215-4-4d34fa7d",
+          "category": "focus",
+          "title": "《行尸走肉》确定推出两季日本原创动画剧集",
+          "originalTitle": "The Walking Dead Franchise Orders 2-Season Anime Series",
+          "source": "www.animenewsnetwork.com",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.12.14",
+          "url": "https://www.animenewsnetwork.com/news/2026-12-14/the-walking-dead-franchise-orders-2-season-anime-series/.244790",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "《行尸走肉》官方宣布预订两季由日本团队本土制作的同名动画剧集。动画故事背景设定在丧尸危机爆发期间的日本，带来全新的末日生存视角。",
+          "highlights": [
+            "美剧顶级 IP 首次跨界打造两季日式动画剧集",
+            "聚焦日本本土丧尸危机下的视角与角色全新展开"
+          ],
+          "readingNote": "知名美式丧尸 IP 与日漫制作力的跨国结合，题材突破令人期待。",
+          "verifiedAt": "2026.12.15",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/news/2026-12-14/the-walking-dead-franchise-orders-2-season-anime-series/.244790"
+          ],
+          "cover": "/images/briefing/2026-12-15-4.jpg"
+        },
+        {
+          "id": "brief-20261215-5-6a6ec4aa",
+          "category": "reading",
+          "title": "OpenAI 阐述超级智能愿景：确保人类掌控而非无限制自我进化",
+          "originalTitle": "Preserving human understanding in the age of superintelligence",
+          "source": "openai.com",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.14",
+          "url": "https://openai.com/index/preserving-human-understanding",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "OpenAI 撰文探讨在迈向超级智能的过程中如何保留人类对 AI 的掌控力与理解。文章明确指出，OpenAI 不会追求全自动的递归自我改进，而是致力于将 AI 前沿研究维持在人类引导之下。",
+          "highlights": [
+            "明确表态拒绝缺乏人类干预的完全自我递归进化",
+            "强调以可解释性与人类方向掌控为核心的技术红线"
+          ],
+          "readingNote": "深度剖析 AGI 发展的安全红线，为未来大模型的伦理与工程演进提供了关键参考。",
+          "verifiedAt": "2026.12.15",
+          "verificationUrls": [
+            "https://openai.com/index/preserving-human-understanding"
+          ],
+          "cover": "/images/briefing/2026-12-15-5.jpg"
+        },
+        {
+          "id": "brief-20261215-6-3b3c1e1a",
+          "category": "reading",
+          "title": "LangCore Live2D Studio：基于 WebGL2 的开源面捕与动画工作台",
+          "originalTitle": "Misakago/langcore-live2d-studio (★3365)",
+          "source": "github.com",
+          "sourceOrg": "GitHub Trending",
+          "sourceDate": "2026.12.09",
+          "url": "https://github.com/Misakago/langcore-live2d-studio",
+          "tags": [
+            "github开源热门",
+            "ACGN"
+          ],
+          "summary": "GitHub 热门开源项目 LangCore Live2D Studio 是一个基于 WebGL2 的在线动画与本地面部捕捉工作台，为虚拟主播及二次元开发者提供了轻量且开箱即用的交互渲染方案。",
+          "highlights": [
+            "支持基于 WebGL2 的高效率渲染与纯本地高精度面部捕捉",
+            "显著降低二次元虚拟形象互动及网页动画的开发门槛"
+          ],
+          "readingNote": "二次元技术生态与前端 Web 技术的优秀结合，为 Live2D 创作者提供了优质开源基础设施。",
+          "verifiedAt": "2026.12.15",
+          "verificationUrls": [
+            "https://github.com/Misakago/langcore-live2d-studio"
+          ],
+          "cover": "/images/briefing/2026-12-15-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.14",
