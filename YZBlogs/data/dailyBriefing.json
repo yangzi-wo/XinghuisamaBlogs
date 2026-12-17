@@ -1,156 +1,156 @@
 {
   "edition": {
-    "date": "2026.12.17",
-    "weekday": "星期四",
+    "date": "2026.12.18",
+    "weekday": "星期五",
     "label": "每日选刊",
-    "notice": "今日为您精选：俄乌完成最大规模换囚、OpenAI探索漏洞挖掘、F-35登场战争雷霆及鲁路修新作预告。"
+    "notice": "今日选刊聚焦大模型选举安全报告、开源超轻量AI助手与菲律宾政坛剧变。"
   },
   "items": [
     {
-      "id": "brief-20261217-1-2e664823",
-      "category": "news",
-      "title": "俄乌完成最大规模换囚 特使现场见证",
-      "originalTitle": "US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap",
-      "source": "BBC News",
-      "sourceOrg": "BBC",
-      "sourceDate": "2026.12.16",
-      "url": "https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "时政"
-      ],
-      "summary": "俄乌双方在白俄罗斯完成了自开战以来最大规模的战俘交换，涉及超过2000名人员。美国特使库什纳与维特科夫亲临现场见证，标志着外交斡旋取得重大突破。",
-      "highlights": [
-        "俄乌完成逾2000名战俘交换",
-        "美国高层特使亲赴白俄罗斯监督"
-      ],
-      "readingNote": "近期地缘政治演变的关键信号，地缘局势破冰迈出重要一步。",
-      "verifiedAt": "2026.12.17",
-      "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&at_campaign=rss"
-      ],
-      "cover": "/images/briefing/2026-12-17-1.jpg"
-    },
-    {
-      "id": "brief-20261217-2-2b70915d",
-      "category": "reading",
-      "title": "OpenAI探索动态奇异机器编程与网络安全",
-      "originalTitle": "Dynamic Weird Machine Programming",
+      "id": "brief-20261218-1-2621c303",
+      "category": "focus",
+      "title": "OpenAI发布2026全球选举总结报告",
+      "originalTitle": "Global post-election report",
       "source": "OpenAI",
       "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.15",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "sourceDate": "2026.12.17",
+      "url": "https://openai.com/index/global-post-election-report",
       "tags": [
         "AI大模型",
-        "网络"
+        "时政"
       ],
-      "summary": "OpenAI研究团队利用GPT-6 Cyber与动态奇异机器编程技术，对NGINX HTTP/2漏洞进行了系统性评估。研究表明部分漏洞的可利用性超出以往预期，展现了AI在红队安全领域的深度应用能力。",
+      "summary": "OpenAI发布了2026年全球选举保障工作总结报告，详细说明了ChatGPT如何帮助全球选民获取可靠的选情信息。报告重点阐述了防范AI滥用、打击虚假信息传播以及保护选举系统完整性的最新举措。",
       "highlights": [
-        "利用GPT-6 Cyber进行漏洞自动化挖掘与验证",
-        "揭示底层协议漏洞比预想更容易被攻破"
+        "ChatGPT在2026多国大选中为选民提供权威可靠信息",
+        "采取多重安全机制遏制AI生成虚假选情与干涉大选行为"
       ],
-      "readingNote": "展现了前沿AI模型在系统安全与高级漏洞利用领域的双刃剑效应。",
-      "verifiedAt": "2026.12.17",
+      "readingNote": "AI重塑信息生态的当下，权威模型如何保障民主选举的透明与真实值得深思。",
+      "verifiedAt": "2026.12.18",
       "verificationUrls": [
-        "https://openai.com/index/dynamic-weird-machine-programming"
+        "https://openai.com/index/global-post-election-report"
       ],
-      "cover": "/images/briefing/2026-12-17-2.jpg"
+      "cover": "/images/briefing/2026-12-18-1.jpg"
     },
     {
-      "id": "brief-20261217-3-b671791f",
-      "category": "focus",
-      "title": "OpenSky：OpenAI Skydive 的开源跨平台替代方案",
-      "originalTitle": "Opensky – The best open-source alternative to OpenAI Skydive",
-      "source": "GitHub Trending",
+      "id": "brief-20261218-2-f265c65a",
+      "category": "news",
+      "title": "DeskDive：超轻量开源桌面AI助手与捕捉工具",
+      "originalTitle": "lymvista/DeskDive (★2139)",
+      "source": "GitHub",
       "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.14",
-      "url": "https://github.com/saadkamal/opensky",
+      "sourceDate": "2026.12.15",
+      "url": "https://github.com/lymvista/DeskDive",
       "tags": [
-        "GitHub开源热门",
+        "github开源热门",
         "AI大模型"
       ],
-      "summary": "OpenSky是一项目前在GitHub大热的开源项目，作为OpenAI Skydive的高质替代，支持Windows、macOS与Linux。用户可通过语音或文本配合ChatGPT、Gemini甚至离线Ollama模型实现桌面自动化操控。",
+      "summary": "DeskDive是一项目前在GitHub大热的开源Rust应用，体积极小（仅约17 MB），旨在成为OpenAI Skydive在Linux、Windows和macOS平台上的高质量开源替代方案。它提供低至6毫秒的屏幕捕捉，并支持DeepSeek、Gemini Live等多种模型及标准MCP协议。",
       "highlights": [
-        "支持多平台与本地模型（Ollama/Whisper）离线运行",
-        "提供高效的语音/文本桌面自动化控制功能"
+        "仅17MB的极轻量级Rust架构，实现超低延迟屏幕捕获",
+        "无缝对接DeepSeek、Ollama及MCP协议，打造私有化桌面AI体验"
       ],
-      "readingNote": "开源社区再次迅速跟进前沿AI体验，本地化部署让AI助手更隐私安全。",
-      "verifiedAt": "2026.12.17",
+      "readingNote": "高性能与跨平台特性的结合，为私有化桌面AI应用提供了极具潜力的开源选择。",
+      "verifiedAt": "2026.12.18",
       "verificationUrls": [
-        "https://github.com/saadkamal/opensky"
+        "https://github.com/lymvista/DeskDive"
       ],
-      "cover": "/images/briefing/2026-12-17-3.jpg"
+      "cover": "/images/briefing/2026-12-18-2.jpg"
     },
     {
-      "id": "brief-20261217-4-79558b73",
+      "id": "brief-20261218-3-98ec1af3",
       "category": "news",
-      "title": "《战争雷霆》重大更新：“幽灵35”参战",
-      "originalTitle": "Meet the “Spectre 35” Major Update!",
-      "source": "Steam",
-      "sourceOrg": "Steam",
-      "sourceDate": "2026.12.16",
-      "url": "https://store.steampowered.com/news/app/236390/view/681895385810077196",
-      "tags": [
-        "游戏"
-      ],
-      "summary": "《战争雷霆》正式推送“Spectre 35”重大版本更新，为多国阵营引入五代隐身战机F-35闪电II，同时苏联与中国阵营分别迎来了苏-35S与歼-35。新战机具备极致飞行性能与先进空对空武器系统。",
-      "highlights": [
-        "F-35、苏-35S及歼-35等多款现代顶级战机重磅登场",
-        "隐身性能与新一代空空导弹全面重塑空战格局"
-      ],
-      "readingNote": "现代空战体验再升级，三大阵营主力五代与四代半战机齐聚一堂。",
-      "verifiedAt": "2026.12.17",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/app/236390/view/681895385810077196"
-      ],
-      "cover": "/images/briefing/2026-12-17-4.jpg"
-    },
-    {
-      "id": "brief-20261217-5-c28c7c13",
-      "category": "focus",
-      "title": "《叛逆的鲁路修》全新动画《Star Chaser Aspal》预告发布",
-      "originalTitle": "New Code Geass Star Chaser Aspal Anime Reveals Teaser Trailer, More Cast, Premiere Dates",
+      "title": "《寓言杀手》动画第二季发布新PV与片尾曲",
+      "originalTitle": "The Fable Season 2 Anime's 2nd Promo Video Reveals Ending Theme Song",
       "source": "Anime News Network",
       "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.16",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-16/new-code-geass-star-chaser-aspal-anime-reveals-teaser-trailer-more-cast-premiere-dates/.244824",
+      "sourceDate": "2026.12.17",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-17/the-fable-season-2-anime-2nd-promo-video-reveals-ending-theme-song/.244929",
       "tags": [
         "ACGN"
       ],
-      "summary": "Code Geass系列全新动画《Code Geass Star Chaser Aspal》公开最新特报预告片、声优阵容及上映时间。该作在日本将分为4部陆续上映，首部定于2027年3月5日院线首映。",
+      "summary": "《寓言杀手》（The Fable）动画第二季官方公开了第二弹宣传视频（PV），同时宣布片尾曲将由知名摇滚乐队OKAMOTO'S演唱，曲名为《DIAMOND》。该剧延续了前作硬核幽默与杀手日常的独特风格。",
       "highlights": [
-        "分4部剧场版形式上映，首部2027年3月初在日本首映",
-        "最新预告片展示全新主角与机甲设定"
+        "公开第二弹宣传PV，预热第二季精彩剧集内容",
+        "摇滚乐队OKAMOTO'S倾情献唱片尾曲《DIAMOND》"
       ],
-      "readingNote": "经典IP“鲁路修”世界观再拓展，机甲与悬疑物语即将重新启航。",
-      "verifiedAt": "2026.12.17",
+      "readingNote": "杀手寓言的休假日常继续，OKAMOTO'S的加盟为续作增添了更强的摇滚节奏感。",
+      "verifiedAt": "2026.12.18",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-16/new-code-geass-star-chaser-aspal-anime-reveals-teaser-trailer-more-cast-premiere-dates/.244824"
+        "https://www.animenewsnetwork.com/news/2026-12-17/the-fable-season-2-anime-2nd-promo-video-reveals-ending-theme-song/.244929"
       ],
-      "cover": "/images/briefing/2026-12-17-5.jpg"
+      "cover": "/images/briefing/2026-12-18-3.jpg"
     },
     {
-      "id": "brief-20261217-6-13084a22",
+      "id": "brief-20261218-4-3c3c4a8a",
+      "category": "focus",
+      "title": "Steam开启EA冬季特卖活动",
+      "originalTitle": "EA 冬季特卖开启",
+      "source": "Steam",
+      "sourceOrg": "Valve / EA",
+      "sourceDate": "2026.12.17",
+      "url": "https://store.steampowered.com/news/group/36135791/view/672888073616361757",
+      "tags": [
+        "游戏"
+      ],
+      "summary": "Steam平台正式开启EA冬季特卖，多款EA热门大作推出限时超值优惠折扣。涵盖《战地风云™ 6》、《EA SPORTS FC™ 27》等旗舰级作品，本次特卖活动将一直持续至2027年1月4日。",
+      "highlights": [
+        "涵盖《战地风云6》《EA SPORTS FC 27》等多款最新热门大作折扣",
+        "特卖活动从即日起持续至2027年1月4日，为玩家带来年底游戏盛宴"
+      ],
+      "readingNote": "年末大促来袭，正是入手EA年度竞技与动作大作的好时机。",
+      "verifiedAt": "2026.12.18",
+      "verificationUrls": [
+        "https://store.steampowered.com/news/group/36135791/view/672888073616361757"
+      ],
+      "cover": "/images/briefing/2026-12-18-4.jpg"
+    },
+    {
+      "id": "brief-20261218-5-1c8990dd",
       "category": "reading",
-      "title": "Cloudflare 2026年度网络观察报告",
-      "originalTitle": "A year in milliseconds: 2026 Radar Year in Review",
+      "title": "菲律宾副总统莎拉·杜特尔特遭弹劾下台并终身禁政",
+      "originalTitle": "Sara Duterte ousted as Philippines vice-president and banned from politics",
+      "source": "BBC News",
+      "sourceOrg": "BBC",
+      "sourceDate": "2026.12.17",
+      "url": "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "时政"
+      ],
+      "summary": "菲律宾参议院弹劾法庭裁定48岁的副总统莎拉·杜特尔特因巨额财产来源不明等罪名成立，罢免其副总统职务，并判处终身禁止担任任何公职。这一决定标志着菲律宾政坛两大政治家族彻底决裂与权力再洗牌。",
+      "highlights": [
+        "参议院弹劾法庭以巨额财产来源不明罪判处罢免其副总统职务",
+        "被处以终身禁止参政，标志着杜特尔特家族与马科斯政权全面决裂"
+      ],
+      "readingNote": "东南亚政治格局的重要转折点，对菲律宾未来政局走向产生深远影响。",
+      "verifiedAt": "2026.12.18",
+      "verificationUrls": [
+        "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&at_campaign=rss"
+      ],
+      "cover": "/images/briefing/2026-12-18-5.jpg"
+    },
+    {
+      "id": "brief-20261218-6-52d0c513",
+      "category": "reading",
+      "title": "Cloudflare推出Workers零秘钥OIDC绑定技术",
+      "originalTitle": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
       "source": "Cloudflare Blog",
       "sourceOrg": "Cloudflare",
       "sourceDate": "2026.12.16",
-      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
       "tags": [
         "网络"
       ],
-      "summary": "Cloudflare发布2026年度Radar报告。数据显示机器人流量已占据HTML请求的大部分，世界杯决赛等全球热点对流量产生巨大拉动，Starlink进一步覆盖偏远地区，整体互联网安全防护与加密普及率创历史新高。",
+      "summary": "Cloudflare发布了全新的Workers OIDC绑定功能，允许开发者在无需静态秘钥的情况下，安全地将Workers认证到AWS、Google Cloud、Anthropic和OpenAI等云端及AI服务。该机制确保凭证不接触应用程序代码与日志，彻底杜绝Token泄露隐患。",
       "highlights": [
-        "自动化Bot流量占比突破半数，网络生态持续演变",
-        "卫星互联网星链（Starlink）与安全加密进一步普及"
+        "实现无需静态密钥的安全云端及AI API服务认证机制",
+        "JWT与短期凭证全过程不经过代码与日志，从根源杜绝Token泄露"
       ],
-      "readingNote": "宏观视角的年度网络数据汇览，透视AI时代下流量结构与网络基础设施的深刻变革。",
-      "verifiedAt": "2026.12.17",
+      "readingNote": "云原生与零信任安全的又一突破，显著提升了无服务器架构的凭证安全边界。",
+      "verifiedAt": "2026.12.18",
       "verificationUrls": [
-        "https://blog.cloudflare.com/radar-2026-year-in-review/"
+        "https://blog.cloudflare.com/oidc-workers-bindings/"
       ],
-      "cover": "/images/briefing/2026-12-17-6.jpg"
+      "cover": "/images/briefing/2026-12-18-6.jpg"
     }
   ]
 }

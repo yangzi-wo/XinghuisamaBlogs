@@ -184,6 +184,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "21217612f560e62af0faecd943a688d6dbaaac0c1e046de3ff5889221c7447f0",
       "sourceSha256": "21217612f560e62af0faecd943a688d6dbaaac0c1e046de3ff5889221c7447f0"
+    },
+    "2026.12.18": {
+      "src": "/images/briefing/2026-12-18-1.jpg",
+      "alt": "2026.12.18 每日选刊封面",
+      "theme": "modern office desktop, laptop displaying data graphs, cup of coffee, glowing LED screen",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "8d791277a7776cdcaa3e5672b97947088a74d98b591b87c8412e9266035df009",
+      "sourceSha256": "8d791277a7776cdcaa3e5672b97947088a74d98b591b87c8412e9266035df009"
     }
   }
 }
