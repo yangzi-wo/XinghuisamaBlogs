@@ -1,156 +1,154 @@
 {
   "edition": {
-    "date": "2026.12.18",
-    "weekday": "星期五",
+    "date": "2026.12.19",
+    "weekday": "星期六",
     "label": "每日选刊",
-    "notice": "今日选刊聚焦大模型选举安全报告、开源超轻量AI助手与菲律宾政坛剧变。"
+    "notice": "今日聚焦 OpenAI 全双工实时视频交互、高达与战锤经典 IP 动态、开源 3D 角色工具及 BGP 网络安全分析。"
   },
   "items": [
     {
-      "id": "brief-20261218-1-2621c303",
+      "id": "brief-20261219-1-21447c09",
       "category": "focus",
-      "title": "OpenAI发布2026全球选举总结报告",
-      "originalTitle": "Global post-election report",
-      "source": "OpenAI",
+      "title": "OpenAI 推出 GPT-Live-1.2：支持全双工实时视频交互",
+      "originalTitle": "Introducing GPT-Live-1.2 with full-duplex video",
+      "source": "OpenAI News",
       "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.17",
-      "url": "https://openai.com/index/global-post-election-report",
+      "sourceDate": "2026.12.18",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
       "tags": [
-        "AI大模型",
-        "时政"
-      ],
-      "summary": "OpenAI发布了2026年全球选举保障工作总结报告，详细说明了ChatGPT如何帮助全球选民获取可靠的选情信息。报告重点阐述了防范AI滥用、打击虚假信息传播以及保护选举系统完整性的最新举措。",
-      "highlights": [
-        "ChatGPT在2026多国大选中为选民提供权威可靠信息",
-        "采取多重安全机制遏制AI生成虚假选情与干涉大选行为"
-      ],
-      "readingNote": "AI重塑信息生态的当下，权威模型如何保障民主选举的透明与真实值得深思。",
-      "verifiedAt": "2026.12.18",
-      "verificationUrls": [
-        "https://openai.com/index/global-post-election-report"
-      ],
-      "cover": "/images/briefing/2026-12-18-1.jpg"
-    },
-    {
-      "id": "brief-20261218-2-f265c65a",
-      "category": "news",
-      "title": "DeskDive：超轻量开源桌面AI助手与捕捉工具",
-      "originalTitle": "lymvista/DeskDive (★2139)",
-      "source": "GitHub",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.15",
-      "url": "https://github.com/lymvista/DeskDive",
-      "tags": [
-        "github开源热门",
         "AI大模型"
       ],
-      "summary": "DeskDive是一项目前在GitHub大热的开源Rust应用，体积极小（仅约17 MB），旨在成为OpenAI Skydive在Linux、Windows和macOS平台上的高质量开源替代方案。它提供低至6毫秒的屏幕捕捉，并支持DeepSeek、Gemini Live等多种模型及标准MCP协议。",
+      "summary": "OpenAI 官方正式发布 GPT-Live-1.2，在 ChatGPT 与 API 中全面引入全双工视频能力。模型可以在聆听用户语音并实时作出响应的同时，同步感知与解析画面中分享的视频流内容，带来更自然连贯的跨模态实时人机交互体验。",
       "highlights": [
-        "仅17MB的极轻量级Rust架构，实现超低延迟屏幕捕获",
-        "无缝对接DeepSeek、Ollama及MCP协议，打造私有化桌面AI体验"
+        "支持全双工实时视频与语音同步交互",
+        "全面上线 ChatGPT 平台与 OpenAI API"
       ],
-      "readingNote": "高性能与跨平台特性的结合，为私有化桌面AI应用提供了极具潜力的开源选择。",
-      "verifiedAt": "2026.12.18",
+      "readingNote": "实时视觉与语音结合的全双工交互，正在拉开全新人机协同模式的序幕。",
+      "verifiedAt": "2026.12.19",
       "verificationUrls": [
-        "https://github.com/lymvista/DeskDive"
+        "https://openai.com/index/introducing-gpt-live-1-2"
       ],
-      "cover": "/images/briefing/2026-12-18-2.jpg"
+      "cover": "/images/briefing/2026-12-19-1.jpg"
     },
     {
-      "id": "brief-20261218-3-98ec1af3",
-      "category": "news",
-      "title": "《寓言杀手》动画第二季发布新PV与片尾曲",
-      "originalTitle": "The Fable Season 2 Anime's 2nd Promo Video Reveals Ending Theme Song",
+      "id": "brief-20261219-2-f084c38b",
+      "category": "focus",
+      "title": "机动战士高达 SEED FREEDOM ZERO 英文配音阵容原班重聚",
+      "originalTitle": "Getting The Dub Cast Back Together For Gundam Seed FREEDOM ZERO",
       "source": "Anime News Network",
       "sourceOrg": "Anime News Network",
       "sourceDate": "2026.12.17",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-17/the-fable-season-2-anime-2nd-promo-video-reveals-ending-theme-song/.244929",
+      "url": "https://www.animenewsnetwork.com/convention/2026/all-the-news-and-reviews-from-new-york-comic-con/getting-the-dub-cast-back-together-for-gundam-seed-freedom-zero/.243537",
       "tags": [
         "ACGN"
       ],
-      "summary": "《寓言杀手》（The Fable）动画第二季官方公开了第二弹宣传视频（PV），同时宣布片尾曲将由知名摇滚乐队OKAMOTO'S演唱，曲名为《DIAMOND》。该剧延续了前作硬核幽默与杀手日常的独特风格。",
+      "summary": "在纽约漫展期间，Anime News Network 采访了《机动战士高达 SEED FREEDOM ZERO》英文配音团队核心成员。配音演员们分享了再度为经典角色配音的激动心情，并回顾了与高达系列结缘多年的难忘历程与幕后故事。",
       "highlights": [
-        "公开第二弹宣传PV，预热第二季精彩剧集内容",
-        "摇滚乐队OKAMOTO'S倾情献唱片尾曲《DIAMOND》"
+        "经典配音阵容再度集结参与新作录制",
+        "分享高达系列经典角色的演绎体会"
       ],
-      "readingNote": "杀手寓言的休假日常继续，OKAMOTO'S的加盟为续作增添了更强的摇滚节奏感。",
-      "verifiedAt": "2026.12.18",
+      "readingNote": "经典续作配音阵容回归，为高达粉丝带来满满情怀与期待。",
+      "verifiedAt": "2026.12.19",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-17/the-fable-season-2-anime-2nd-promo-video-reveals-ending-theme-song/.244929"
+        "https://www.animenewsnetwork.com/convention/2026/all-the-news-and-reviews-from-new-york-comic-con/getting-the-dub-cast-back-together-for-gundam-seed-freedom-zero/.243537"
       ],
-      "cover": "/images/briefing/2026-12-18-3.jpg"
+      "cover": "/images/briefing/2026-12-19-2.jpg"
     },
     {
-      "id": "brief-20261218-4-3c3c4a8a",
-      "category": "focus",
-      "title": "Steam开启EA冬季特卖活动",
-      "originalTitle": "EA 冬季特卖开启",
-      "source": "Steam",
-      "sourceOrg": "Valve / EA",
-      "sourceDate": "2026.12.17",
-      "url": "https://store.steampowered.com/news/group/36135791/view/672888073616361757",
-      "tags": [
-        "游戏"
-      ],
-      "summary": "Steam平台正式开启EA冬季特卖，多款EA热门大作推出限时超值优惠折扣。涵盖《战地风云™ 6》、《EA SPORTS FC™ 27》等旗舰级作品，本次特卖活动将一直持续至2027年1月4日。",
-      "highlights": [
-        "涵盖《战地风云6》《EA SPORTS FC 27》等多款最新热门大作折扣",
-        "特卖活动从即日起持续至2027年1月4日，为玩家带来年底游戏盛宴"
-      ],
-      "readingNote": "年末大促来袭，正是入手EA年度竞技与动作大作的好时机。",
-      "verifiedAt": "2026.12.18",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/group/36135791/view/672888073616361757"
-      ],
-      "cover": "/images/briefing/2026-12-18-4.jpg"
-    },
-    {
-      "id": "brief-20261218-5-1c8990dd",
-      "category": "reading",
-      "title": "菲律宾副总统莎拉·杜特尔特遭弹劾下台并终身禁政",
-      "originalTitle": "Sara Duterte ousted as Philippines vice-president and banned from politics",
+      "id": "brief-20261219-3-a563c1fb",
+      "category": "news",
+      "title": "乌克兰袭击克里米亚大桥，俄罗斯暂停列车运行",
+      "originalTitle": "Ukraine strikes Russian bridge to Crimea, Russia says",
       "source": "BBC News",
       "sourceOrg": "BBC",
-      "sourceDate": "2026.12.17",
-      "url": "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&at_campaign=rss",
+      "sourceDate": "2026.12.18",
+      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
       "tags": [
         "时政"
       ],
-      "summary": "菲律宾参议院弹劾法庭裁定48岁的副总统莎拉·杜特尔特因巨额财产来源不明等罪名成立，罢免其副总统职务，并判处终身禁止担任任何公职。这一决定标志着菲律宾政坛两大政治家族彻底决裂与权力再洗牌。",
+      "summary": "据俄罗斯交通部通报，在乌克兰对连接俄罗斯本土与克里米亚的大桥发动袭击后，该桥梁上的铁路交通已被紧急暂停。目前具体损失程度仍在进一步核实中，局势发展引发国际社会的密切关注。",
       "highlights": [
-        "参议院弹劾法庭以巨额财产来源不明罪判处罢免其副总统职务",
-        "被处以终身禁止参政，标志着杜特尔特家族与马科斯政权全面决裂"
+        "克里米亚大桥遭遇袭击致铁路交通暂停",
+        "桥梁受损程度与后续影响仍在评估中"
       ],
-      "readingNote": "东南亚政治格局的重要转折点，对菲律宾未来政局走向产生深远影响。",
-      "verifiedAt": "2026.12.18",
+      "readingNote": "地缘政治局势依然紧张，突发事件对区域交通与安全构成严峻考验。",
+      "verifiedAt": "2026.12.19",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&at_campaign=rss"
+        "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-18-5.jpg"
+      "cover": "/images/briefing/2026-12-19-3.jpg"
     },
     {
-      "id": "brief-20261218-6-52d0c513",
+      "id": "brief-20261219-4-0ec79968",
+      "category": "news",
+      "title": "战锤40K《战争黎明4》发布开发进展更新",
+      "originalTitle": "Dawn of War IV – Development Update",
+      "source": "Steam News",
+      "sourceOrg": "Relic Entertainment",
+      "sourceDate": "2026.12.18",
+      "url": "https://store.steampowered.com/news/app/2272360/view/592949910321496756",
+      "tags": [
+        "游戏"
+      ],
+      "summary": "随着《战锤40K：战争黎明4》第二个重大更新补丁的上线，开发团队发布了最新更新公告，向玩家展示了社区反馈修复情况以及后续开发的优先事项，致力于持续提升即时战略游戏的平衡性与玩法体验。",
+      "highlights": [
+        "第二版重大补丁已正式上线公测",
+        "公开后续开发优先级与社区反馈路线图"
+      ],
+      "readingNote": "RTS 经典 IP 持续迭代，官方积极响应社区诉求值得关注。",
+      "verifiedAt": "2026.12.19",
+      "verificationUrls": [
+        "https://store.steampowered.com/news/app/2272360/view/592949910321496756"
+      ],
+      "cover": "/images/briefing/2026-12-19-4.jpg"
+    },
+    {
+      "id": "brief-20261219-5-d850ff36",
       "category": "reading",
-      "title": "Cloudflare推出Workers零秘钥OIDC绑定技术",
-      "originalTitle": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "title": "Cloudflare 解析 RPKI 故障期间对 BGP 路由的影响",
+      "originalTitle": "Observing BGP during an RPKI outage",
       "source": "Cloudflare Blog",
       "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.16",
-      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "sourceDate": "2026.12.18",
+      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
       "tags": [
         "网络"
       ],
-      "summary": "Cloudflare发布了全新的Workers OIDC绑定功能，允许开发者在无需静态秘钥的情况下，安全地将Workers认证到AWS、Google Cloud、Anthropic和OpenAI等云端及AI服务。该机制确保凭证不接触应用程序代码与日志，彻底杜绝Token泄露隐患。",
+      "summary": "Cloudflare 深入探讨了当 RIPE NCC 更新 RPKI 信任锚证书时引发的部分网络故障事件。文章详细分析了该事件对全球 BGP 路由广播的具体冲击，并提出了网络运营商在未来防范此类安全机制失效的应对建议。",
       "highlights": [
-        "实现无需静态密钥的安全云端及AI API服务认证机制",
-        "JWT与短期凭证全过程不经过代码与日志，从根源杜绝Token泄露"
+        "拆解 RPKI 信任锚证书更新引发的网络异常",
+        "提出提升 BGP 路由安全与容错性的缓解方案"
       ],
-      "readingNote": "云原生与零信任安全的又一突破，显著提升了无服务器架构的凭证安全边界。",
-      "verifiedAt": "2026.12.18",
+      "readingNote": "网络基础设施安全无小事，RPKI 与 BGP 的实战观测极具参考价值。",
+      "verifiedAt": "2026.12.19",
       "verificationUrls": [
-        "https://blog.cloudflare.com/oidc-workers-bindings/"
+        "https://blog.cloudflare.com/bgp-during-rpki-outage/"
       ],
-      "cover": "/images/briefing/2026-12-18-6.jpg"
+      "cover": "/images/briefing/2026-12-19-5.jpg"
+    },
+    {
+      "id": "brief-20261219-6-56b89444",
+      "category": "reading",
+      "title": "Humanoit：开源三维角色建模与动画创作工具",
+      "originalTitle": "azakhary/humanoit (★2016)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.15",
+      "url": "https://github.com/azakhary/humanoit",
+      "tags": [
+        "github开源热门"
+      ],
+      "summary": "Humanoit 是一款开源的 3D 角色编辑器，涵盖身体与面部雕刻、基于发丝的发型塑造、服装设计以及骨骼动画制作。项目在 GitHub 上斩获多项星标，为 3D 数字人与游戏角色创作提供了高效免费的开源替代方案。",
+      "highlights": [
+        "集成身体面部雕刻与毛发服饰设计",
+        "提供全流程开源 3D 角色创作与动画能力"
+      ],
+      "readingNote": "极具潜力的开源三维美术创作神器，适合独立游戏开发与 3D 爱好者体验。",
+      "verifiedAt": "2026.12.19",
+      "verificationUrls": [
+        "https://github.com/azakhary/humanoit"
+      ],
+      "cover": "/images/briefing/2026-12-19-6.jpg"
     }
   ]
 }

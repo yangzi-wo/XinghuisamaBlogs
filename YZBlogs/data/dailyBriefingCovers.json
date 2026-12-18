@@ -192,6 +192,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "8d791277a7776cdcaa3e5672b97947088a74d98b591b87c8412e9266035df009",
       "sourceSha256": "8d791277a7776cdcaa3e5672b97947088a74d98b591b87c8412e9266035df009"
+    },
+    "2026.12.19": {
+      "src": "/images/briefing/2026-12-19-1.jpg",
+      "alt": "2026.12.19 每日选刊封面",
+      "theme": "modern tech office, sitting at laptop screen, streaming video feed, analyzing real-time data",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "206a62a4b062ae62f825df76d054aec0f1301c222c37f203b6033401cabaefd4",
+      "sourceSha256": "206a62a4b062ae62f825df76d054aec0f1301c222c37f203b6033401cabaefd4"
     }
   }
 }

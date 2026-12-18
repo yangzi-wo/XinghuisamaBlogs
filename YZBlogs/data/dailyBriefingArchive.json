@@ -1,7 +1,163 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.18",
+  "asOfDate": "2026.12.19",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.18",
+        "weekday": "星期五",
+        "label": "每日选刊",
+        "notice": "今日选刊聚焦大模型选举安全报告、开源超轻量AI助手与菲律宾政坛剧变。"
+      },
+      "items": [
+        {
+          "id": "brief-20261218-1-2621c303",
+          "category": "focus",
+          "title": "OpenAI发布2026全球选举总结报告",
+          "originalTitle": "Global post-election report",
+          "source": "OpenAI",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.17",
+          "url": "https://openai.com/index/global-post-election-report",
+          "tags": [
+            "AI大模型",
+            "时政"
+          ],
+          "summary": "OpenAI发布了2026年全球选举保障工作总结报告，详细说明了ChatGPT如何帮助全球选民获取可靠的选情信息。报告重点阐述了防范AI滥用、打击虚假信息传播以及保护选举系统完整性的最新举措。",
+          "highlights": [
+            "ChatGPT在2026多国大选中为选民提供权威可靠信息",
+            "采取多重安全机制遏制AI生成虚假选情与干涉大选行为"
+          ],
+          "readingNote": "AI重塑信息生态的当下，权威模型如何保障民主选举的透明与真实值得深思。",
+          "verifiedAt": "2026.12.18",
+          "verificationUrls": [
+            "https://openai.com/index/global-post-election-report"
+          ],
+          "cover": "/images/briefing/2026-12-18-1.jpg"
+        },
+        {
+          "id": "brief-20261218-2-f265c65a",
+          "category": "news",
+          "title": "DeskDive：超轻量开源桌面AI助手与捕捉工具",
+          "originalTitle": "lymvista/DeskDive (★2139)",
+          "source": "GitHub",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.12.15",
+          "url": "https://github.com/lymvista/DeskDive",
+          "tags": [
+            "github开源热门",
+            "AI大模型"
+          ],
+          "summary": "DeskDive是一项目前在GitHub大热的开源Rust应用，体积极小（仅约17 MB），旨在成为OpenAI Skydive在Linux、Windows和macOS平台上的高质量开源替代方案。它提供低至6毫秒的屏幕捕捉，并支持DeepSeek、Gemini Live等多种模型及标准MCP协议。",
+          "highlights": [
+            "仅17MB的极轻量级Rust架构，实现超低延迟屏幕捕获",
+            "无缝对接DeepSeek、Ollama及MCP协议，打造私有化桌面AI体验"
+          ],
+          "readingNote": "高性能与跨平台特性的结合，为私有化桌面AI应用提供了极具潜力的开源选择。",
+          "verifiedAt": "2026.12.18",
+          "verificationUrls": [
+            "https://github.com/lymvista/DeskDive"
+          ],
+          "cover": "/images/briefing/2026-12-18-2.jpg"
+        },
+        {
+          "id": "brief-20261218-3-98ec1af3",
+          "category": "news",
+          "title": "《寓言杀手》动画第二季发布新PV与片尾曲",
+          "originalTitle": "The Fable Season 2 Anime's 2nd Promo Video Reveals Ending Theme Song",
+          "source": "Anime News Network",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.12.17",
+          "url": "https://www.animenewsnetwork.com/news/2026-12-17/the-fable-season-2-anime-2nd-promo-video-reveals-ending-theme-song/.244929",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "《寓言杀手》（The Fable）动画第二季官方公开了第二弹宣传视频（PV），同时宣布片尾曲将由知名摇滚乐队OKAMOTO'S演唱，曲名为《DIAMOND》。该剧延续了前作硬核幽默与杀手日常的独特风格。",
+          "highlights": [
+            "公开第二弹宣传PV，预热第二季精彩剧集内容",
+            "摇滚乐队OKAMOTO'S倾情献唱片尾曲《DIAMOND》"
+          ],
+          "readingNote": "杀手寓言的休假日常继续，OKAMOTO'S的加盟为续作增添了更强的摇滚节奏感。",
+          "verifiedAt": "2026.12.18",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/news/2026-12-17/the-fable-season-2-anime-2nd-promo-video-reveals-ending-theme-song/.244929"
+          ],
+          "cover": "/images/briefing/2026-12-18-3.jpg"
+        },
+        {
+          "id": "brief-20261218-4-3c3c4a8a",
+          "category": "focus",
+          "title": "Steam开启EA冬季特卖活动",
+          "originalTitle": "EA 冬季特卖开启",
+          "source": "Steam",
+          "sourceOrg": "Valve / EA",
+          "sourceDate": "2026.12.17",
+          "url": "https://store.steampowered.com/news/group/36135791/view/672888073616361757",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "Steam平台正式开启EA冬季特卖，多款EA热门大作推出限时超值优惠折扣。涵盖《战地风云™ 6》、《EA SPORTS FC™ 27》等旗舰级作品，本次特卖活动将一直持续至2027年1月4日。",
+          "highlights": [
+            "涵盖《战地风云6》《EA SPORTS FC 27》等多款最新热门大作折扣",
+            "特卖活动从即日起持续至2027年1月4日，为玩家带来年底游戏盛宴"
+          ],
+          "readingNote": "年末大促来袭，正是入手EA年度竞技与动作大作的好时机。",
+          "verifiedAt": "2026.12.18",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/group/36135791/view/672888073616361757"
+          ],
+          "cover": "/images/briefing/2026-12-18-4.jpg"
+        },
+        {
+          "id": "brief-20261218-5-1c8990dd",
+          "category": "reading",
+          "title": "菲律宾副总统莎拉·杜特尔特遭弹劾下台并终身禁政",
+          "originalTitle": "Sara Duterte ousted as Philippines vice-president and banned from politics",
+          "source": "BBC News",
+          "sourceOrg": "BBC",
+          "sourceDate": "2026.12.17",
+          "url": "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "菲律宾参议院弹劾法庭裁定48岁的副总统莎拉·杜特尔特因巨额财产来源不明等罪名成立，罢免其副总统职务，并判处终身禁止担任任何公职。这一决定标志着菲律宾政坛两大政治家族彻底决裂与权力再洗牌。",
+          "highlights": [
+            "参议院弹劾法庭以巨额财产来源不明罪判处罢免其副总统职务",
+            "被处以终身禁止参政，标志着杜特尔特家族与马科斯政权全面决裂"
+          ],
+          "readingNote": "东南亚政治格局的重要转折点，对菲律宾未来政局走向产生深远影响。",
+          "verifiedAt": "2026.12.18",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-18-5.jpg"
+        },
+        {
+          "id": "brief-20261218-6-52d0c513",
+          "category": "reading",
+          "title": "Cloudflare推出Workers零秘钥OIDC绑定技术",
+          "originalTitle": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+          "source": "Cloudflare Blog",
+          "sourceOrg": "Cloudflare",
+          "sourceDate": "2026.12.16",
+          "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+          "tags": [
+            "网络"
+          ],
+          "summary": "Cloudflare发布了全新的Workers OIDC绑定功能，允许开发者在无需静态秘钥的情况下，安全地将Workers认证到AWS、Google Cloud、Anthropic和OpenAI等云端及AI服务。该机制确保凭证不接触应用程序代码与日志，彻底杜绝Token泄露隐患。",
+          "highlights": [
+            "实现无需静态密钥的安全云端及AI API服务认证机制",
+            "JWT与短期凭证全过程不经过代码与日志，从根源杜绝Token泄露"
+          ],
+          "readingNote": "云原生与零信任安全的又一突破，显著提升了无服务器架构的凭证安全边界。",
+          "verifiedAt": "2026.12.18",
+          "verificationUrls": [
+            "https://blog.cloudflare.com/oidc-workers-bindings/"
+          ],
+          "cover": "/images/briefing/2026-12-18-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.17",
