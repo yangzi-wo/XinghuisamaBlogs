@@ -1,154 +1,156 @@
 {
   "edition": {
-    "date": "2026.12.19",
-    "weekday": "星期六",
+    "date": "2026.12.20",
+    "weekday": "星期日",
     "label": "每日选刊",
-    "notice": "今日聚焦 OpenAI 全双工实时视频交互、高达与战锤经典 IP 动态、开源 3D 角色工具及 BGP 网络安全分析。"
+    "notice": "汇聚全球AI大模型最新进展、开源热点及ACGN新番游戏动态，洞察科技脉搏。"
   },
   "items": [
     {
-      "id": "brief-20261219-1-21447c09",
-      "category": "focus",
-      "title": "OpenAI 推出 GPT-Live-1.2：支持全双工实时视频交互",
-      "originalTitle": "Introducing GPT-Live-1.2 with full-duplex video",
-      "source": "OpenAI News",
+      "id": "brief-20261220-1-fef01a7f",
+      "category": "news",
+      "title": "OpenAI 推出 ChatGPT 智能界面，构建现代化大模型交互体验",
+      "originalTitle": "How we built Intelligent UI in ChatGPT",
+      "source": "openai.com",
       "sourceOrg": "OpenAI",
       "sourceDate": "2026.12.18",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
       "tags": [
         "AI大模型"
       ],
-      "summary": "OpenAI 官方正式发布 GPT-Live-1.2，在 ChatGPT 与 API 中全面引入全双工视频能力。模型可以在聆听用户语音并实时作出响应的同时，同步感知与解析画面中分享的视频流内容，带来更自然连贯的跨模态实时人机交互体验。",
+      "summary": "OpenAI 近期详细介绍了其在 ChatGPT 中构建全新 Intelligent UI（智能界面）的技术细节。该系统通过全新的响应格式、服务器端编译器、客户端运行时以及平台原生渲染器，极大地提升了大模型应用的交互响应速度与定制灵活性。",
       "highlights": [
-        "支持全双工实时视频与语音同步交互",
-        "全面上线 ChatGPT 平台与 OpenAI API"
+        "采用全新响应格式与服务器端编译器，优化交互体验",
+        "实现客户端运行时与平台原生渲染器的深度整合"
       ],
-      "readingNote": "实时视觉与语音结合的全双工交互，正在拉开全新人机协同模式的序幕。",
-      "verifiedAt": "2026.12.19",
+      "readingNote": "大模型从单一文本交互走向复杂UI应用的重要实践。",
+      "verifiedAt": "2026.12.20",
       "verificationUrls": [
-        "https://openai.com/index/introducing-gpt-live-1-2"
+        "https://openai.com/index/how-we-built-intelligent-ui"
       ],
-      "cover": "/images/briefing/2026-12-19-1.jpg"
+      "cover": "/images/briefing/2026-12-20-1.jpg"
     },
     {
-      "id": "brief-20261219-2-f084c38b",
+      "id": "brief-20261220-2-c018f046",
       "category": "focus",
-      "title": "机动战士高达 SEED FREEDOM ZERO 英文配音阵容原班重聚",
-      "originalTitle": "Getting The Dub Cast Back Together For Gundam Seed FREEDOM ZERO",
-      "source": "Anime News Network",
-      "sourceOrg": "Anime News Network",
+      "title": "Anthropic 的 Rattle 开源项目登顶 GitHub 热门，引发广泛关注",
+      "originalTitle": "anthropics/rattle (★19373)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
       "sourceDate": "2026.12.17",
-      "url": "https://www.animenewsnetwork.com/convention/2026/all-the-news-and-reviews-from-new-york-comic-con/getting-the-dub-cast-back-together-for-gundam-seed-freedom-zero/.243537",
+      "url": "https://github.com/anthropics/rattle",
       "tags": [
-        "ACGN"
+        "github开源热门",
+        "AI大模型"
       ],
-      "summary": "在纽约漫展期间，Anime News Network 采访了《机动战士高达 SEED FREEDOM ZERO》英文配音团队核心成员。配音演员们分享了再度为经典角色配音的激动心情，并回顾了与高达系列结缘多年的难忘历程与幕后故事。",
+      "summary": "由 Anthropic 推出的开源项目 rattle 在 GitHub 上热度飙升，收获近两万枚星标。该项目在开发者社区中引发了关于智能体工具链与现代开源架构的热烈讨论，成为近期不可忽视的技术风向标。",
       "highlights": [
-        "经典配音阵容再度集结参与新作录制",
-        "分享高达系列经典角色的演绎体会"
+        "斩获近2万星标，登顶 GitHub 热门开源榜",
+        "来自 Anthropic 官方的开源工具链备受瞩目"
       ],
-      "readingNote": "经典续作配音阵容回归，为高达粉丝带来满满情怀与期待。",
-      "verifiedAt": "2026.12.19",
+      "readingNote": "紧跟 AI 巨头开源步伐，探寻智能体开发新范式。",
+      "verifiedAt": "2026.12.20",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/convention/2026/all-the-news-and-reviews-from-new-york-comic-con/getting-the-dub-cast-back-together-for-gundam-seed-freedom-zero/.243537"
+        "https://github.com/anthropics/rattle"
       ],
-      "cover": "/images/briefing/2026-12-19-2.jpg"
+      "cover": "/images/briefing/2026-12-20-2.jpg"
     },
     {
-      "id": "brief-20261219-3-a563c1fb",
+      "id": "brief-20261220-3-468ecf81",
+      "category": "reading",
+      "title": "AI多轮安全对抗研究：如何应对大模型的多轮提示词越狱",
+      "originalTitle": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+      "source": "Hugging Face Papers",
+      "sourceOrg": "Hugging Face",
+      "sourceDate": "2026.12.20",
+      "url": "https://huggingface.co/papers/2612.23707",
+      "tags": [
+        "AI大模型"
+      ],
+      "summary": "语言模型在面对直接有害请求时通常会拒绝，但如果攻击者将目标分解到多个回合中，并根据模型的回复动态调整后续追问，模型往往会失守。本文研究了对抗性自我对弈在多轮安全对齐中的应用，为提升大模型鲁棒性提供新思路。",
+      "highlights": [
+        "剖析了多轮提示词分解与动态诱导的安全隐患",
+        "引入对抗性自我对弈提升长对话场景下的模型安全性"
+      ],
+      "readingNote": "多轮对话安全是当前大模型对齐落地必须攻克的关键难题。",
+      "verifiedAt": "2026.12.20",
+      "verificationUrls": [
+        "https://huggingface.co/papers/2612.23707"
+      ],
+      "cover": "/images/briefing/2026-12-20-3.jpg"
+    },
+    {
+      "id": "brief-20261220-4-5ff43a57",
       "category": "news",
-      "title": "乌克兰袭击克里米亚大桥，俄罗斯暂停列车运行",
-      "originalTitle": "Ukraine strikes Russian bridge to Crimea, Russia says",
-      "source": "BBC News",
+      "title": "罗马尼亚指责俄罗斯在北约国家领海袭击三艘货船",
+      "originalTitle": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+      "source": "feeds.bbci.co.uk",
       "sourceOrg": "BBC",
-      "sourceDate": "2026.12.18",
-      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
+      "sourceDate": "2026.12.19",
+      "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss",
       "tags": [
-        "时政"
+        "时政",
+        "网络"
       ],
-      "summary": "据俄罗斯交通部通报，在乌克兰对连接俄罗斯本土与克里米亚的大桥发动袭击后，该桥梁上的铁路交通已被紧急暂停。目前具体损失程度仍在进一步核实中，局势发展引发国际社会的密切关注。",
+      "summary": "随着俄罗斯对支持乌克兰的国家的动作频频，欧洲各国的担忧情绪日益加剧。罗马尼亚近期正式指责俄罗斯在其领海内袭击了三艘货船，引发地区局势进一步紧张。",
       "highlights": [
-        "克里米亚大桥遭遇袭击致铁路交通暂停",
-        "桥梁受损程度与后续影响仍在评估中"
+        "罗马尼亚指控俄方在北约领海袭击货船",
+        "欧洲多国对地缘政治紧张局势保持高度警惕"
       ],
-      "readingNote": "地缘政治局势依然紧张，突发事件对区域交通与安全构成严峻考验。",
-      "verifiedAt": "2026.12.19",
+      "readingNote": "地缘政治冲突外溢风险持续引发国际社会关切。",
+      "verifiedAt": "2026.12.20",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss"
+        "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-19-3.jpg"
+      "cover": "/images/briefing/2026-12-20-4.jpg"
     },
     {
-      "id": "brief-20261219-4-0ec79968",
-      "category": "news",
-      "title": "战锤40K《战争黎明4》发布开发进展更新",
-      "originalTitle": "Dawn of War IV – Development Update",
-      "source": "Steam News",
-      "sourceOrg": "Relic Entertainment",
-      "sourceDate": "2026.12.18",
-      "url": "https://store.steampowered.com/news/app/2272360/view/592949910321496756",
+      "id": "brief-20261220-5-d0361590",
+      "category": "focus",
+      "title": "《地平线6》前瞻：《Forza Dev Talk》揭秘冲绳地图与全新自定义功能",
+      "originalTitle": "Forza Dev Talk: Discover Okinawa, New Customization Features and More",
+      "source": "store.steampowered.com",
+      "sourceOrg": "Valve / Steam",
+      "sourceDate": "2026.12.19",
+      "url": "https://store.steampowered.com/news/app/2483190/view/364392227660628558",
       "tags": [
         "游戏"
       ],
-      "summary": "随着《战锤40K：战争黎明4》第二个重大更新补丁的上线，开发团队发布了最新更新公告，向玩家展示了社区反馈修复情况以及后续开发的优先事项，致力于持续提升即时战略游戏的平衡性与玩法体验。",
+      "summary": "赛车游戏大作《地平线6》发布全新视频栏目《Forza Dev Talk》，载具设计总监与资深游戏设计师在节目中深入探讨了即将加入游戏的冲绳免费内容、全新车辆自定义功能以及更多精彩细节。",
       "highlights": [
-        "第二版重大补丁已正式上线公测",
-        "公开后续开发优先级与社区反馈路线图"
+        "首次公开冲绳地图相关的免费内容与场景设定",
+        "带来更丰富的车辆自定义系统与设计解析"
       ],
-      "readingNote": "RTS 经典 IP 持续迭代，官方积极响应社区诉求值得关注。",
-      "verifiedAt": "2026.12.19",
+      "readingNote": "赛车游戏爱好者的狂欢，冲绳地图的风景值得期待。",
+      "verifiedAt": "2026.12.20",
       "verificationUrls": [
-        "https://store.steampowered.com/news/app/2272360/view/592949910321496756"
+        "https://store.steampowered.com/news/app/2483190/view/364392227660628558"
       ],
-      "cover": "/images/briefing/2026-12-19-4.jpg"
+      "cover": "/images/briefing/2026-12-20-5.jpg"
     },
     {
-      "id": "brief-20261219-5-d850ff36",
+      "id": "brief-20261220-6-b0bb7462",
       "category": "reading",
-      "title": "Cloudflare 解析 RPKI 故障期间对 BGP 路由的影响",
-      "originalTitle": "Observing BGP during an RPKI outage",
-      "source": "Cloudflare Blog",
-      "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.18",
-      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "title": "今日放送新番：《青之箱 第二季》与《我的幸福婚姻 特别篇》热血开播",
+      "originalTitle": "今日放送新番: 青之箱 第二季",
+      "source": "Bangumi 番组计划",
+      "sourceOrg": "Bangumi",
+      "sourceDate": "2026.12.20",
+      "url": "http://bgm.tv/subject/548156",
       "tags": [
-        "网络"
+        "ACGN"
       ],
-      "summary": "Cloudflare 深入探讨了当 RIPE NCC 更新 RPKI 信任锚证书时引发的部分网络故障事件。文章详细分析了该事件对全球 BGP 路由广播的具体冲击，并提出了网络运营商在未来防范此类安全机制失效的应对建议。",
+      "summary": "ACG圈迎来今日更新放送动画作品，其中备受瞩目的青春恋爱运动番《青之箱 第二季》以及《我的幸福婚姻 特别篇》正式上线，为广大动漫迷带来了全新的追番体验与感动。",
       "highlights": [
-        "拆解 RPKI 信任锚证书更新引发的网络异常",
-        "提出提升 BGP 路由安全与容错性的缓解方案"
+        "《青之箱 第二季》延续青春与梦想的高人气热血物语",
+        "多部热门动画特辑与续作在今日集中放送"
       ],
-      "readingNote": "网络基础设施安全无小事，RPKI 与 BGP 的实战观测极具参考价值。",
-      "verifiedAt": "2026.12.19",
+      "readingNote": "周末宅家追番的绝佳选择，感受纯粹的二次元感动。",
+      "verifiedAt": "2026.12.20",
       "verificationUrls": [
-        "https://blog.cloudflare.com/bgp-during-rpki-outage/"
+        "http://bgm.tv/subject/548156"
       ],
-      "cover": "/images/briefing/2026-12-19-5.jpg"
-    },
-    {
-      "id": "brief-20261219-6-56b89444",
-      "category": "reading",
-      "title": "Humanoit：开源三维角色建模与动画创作工具",
-      "originalTitle": "azakhary/humanoit (★2016)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.15",
-      "url": "https://github.com/azakhary/humanoit",
-      "tags": [
-        "github开源热门"
-      ],
-      "summary": "Humanoit 是一款开源的 3D 角色编辑器，涵盖身体与面部雕刻、基于发丝的发型塑造、服装设计以及骨骼动画制作。项目在 GitHub 上斩获多项星标，为 3D 数字人与游戏角色创作提供了高效免费的开源替代方案。",
-      "highlights": [
-        "集成身体面部雕刻与毛发服饰设计",
-        "提供全流程开源 3D 角色创作与动画能力"
-      ],
-      "readingNote": "极具潜力的开源三维美术创作神器，适合独立游戏开发与 3D 爱好者体验。",
-      "verifiedAt": "2026.12.19",
-      "verificationUrls": [
-        "https://github.com/azakhary/humanoit"
-      ],
-      "cover": "/images/briefing/2026-12-19-6.jpg"
+      "cover": "/images/briefing/2026-12-20-6.jpg"
     }
   ]
 }

@@ -200,6 +200,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "206a62a4b062ae62f825df76d054aec0f1301c222c37f203b6033401cabaefd4",
       "sourceSha256": "206a62a4b062ae62f825df76d054aec0f1301c222c37f203b6033401cabaefd4"
+    },
+    "2026.12.20": {
+      "src": "/images/briefing/2026-12-20-1.jpg",
+      "alt": "2026.12.20 每日选刊封面",
+      "theme": "modern developer desk, glowing chat interface, white-haired dragon girl, dual monitors, coffee mug",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "570bba6ea0864aac0cdfe6ee0cb703ff75700f351074b40bd6f409ebf2fe24c8",
+      "sourceSha256": "570bba6ea0864aac0cdfe6ee0cb703ff75700f351074b40bd6f409ebf2fe24c8"
     }
   }
 }
