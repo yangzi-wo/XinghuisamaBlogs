@@ -1,7 +1,163 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.20",
+  "asOfDate": "2026.12.21",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.20",
+        "weekday": "星期日",
+        "label": "每日选刊",
+        "notice": "汇聚全球AI大模型最新进展、开源热点及ACGN新番游戏动态，洞察科技脉搏。"
+      },
+      "items": [
+        {
+          "id": "brief-20261220-1-fef01a7f",
+          "category": "news",
+          "title": "OpenAI 推出 ChatGPT 智能界面，构建现代化大模型交互体验",
+          "originalTitle": "How we built Intelligent UI in ChatGPT",
+          "source": "openai.com",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.18",
+          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "OpenAI 近期详细介绍了其在 ChatGPT 中构建全新 Intelligent UI（智能界面）的技术细节。该系统通过全新的响应格式、服务器端编译器、客户端运行时以及平台原生渲染器，极大地提升了大模型应用的交互响应速度与定制灵活性。",
+          "highlights": [
+            "采用全新响应格式与服务器端编译器，优化交互体验",
+            "实现客户端运行时与平台原生渲染器的深度整合"
+          ],
+          "readingNote": "大模型从单一文本交互走向复杂UI应用的重要实践。",
+          "verifiedAt": "2026.12.20",
+          "verificationUrls": [
+            "https://openai.com/index/how-we-built-intelligent-ui"
+          ],
+          "cover": "/images/briefing/2026-12-20-1.jpg"
+        },
+        {
+          "id": "brief-20261220-2-c018f046",
+          "category": "focus",
+          "title": "Anthropic 的 Rattle 开源项目登顶 GitHub 热门，引发广泛关注",
+          "originalTitle": "anthropics/rattle (★19373)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.12.17",
+          "url": "https://github.com/anthropics/rattle",
+          "tags": [
+            "github开源热门",
+            "AI大模型"
+          ],
+          "summary": "由 Anthropic 推出的开源项目 rattle 在 GitHub 上热度飙升，收获近两万枚星标。该项目在开发者社区中引发了关于智能体工具链与现代开源架构的热烈讨论，成为近期不可忽视的技术风向标。",
+          "highlights": [
+            "斩获近2万星标，登顶 GitHub 热门开源榜",
+            "来自 Anthropic 官方的开源工具链备受瞩目"
+          ],
+          "readingNote": "紧跟 AI 巨头开源步伐，探寻智能体开发新范式。",
+          "verifiedAt": "2026.12.20",
+          "verificationUrls": [
+            "https://github.com/anthropics/rattle"
+          ],
+          "cover": "/images/briefing/2026-12-20-2.jpg"
+        },
+        {
+          "id": "brief-20261220-3-468ecf81",
+          "category": "reading",
+          "title": "AI多轮安全对抗研究：如何应对大模型的多轮提示词越狱",
+          "originalTitle": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+          "source": "Hugging Face Papers",
+          "sourceOrg": "Hugging Face",
+          "sourceDate": "2026.12.20",
+          "url": "https://huggingface.co/papers/2612.23707",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "语言模型在面对直接有害请求时通常会拒绝，但如果攻击者将目标分解到多个回合中，并根据模型的回复动态调整后续追问，模型往往会失守。本文研究了对抗性自我对弈在多轮安全对齐中的应用，为提升大模型鲁棒性提供新思路。",
+          "highlights": [
+            "剖析了多轮提示词分解与动态诱导的安全隐患",
+            "引入对抗性自我对弈提升长对话场景下的模型安全性"
+          ],
+          "readingNote": "多轮对话安全是当前大模型对齐落地必须攻克的关键难题。",
+          "verifiedAt": "2026.12.20",
+          "verificationUrls": [
+            "https://huggingface.co/papers/2612.23707"
+          ],
+          "cover": "/images/briefing/2026-12-20-3.jpg"
+        },
+        {
+          "id": "brief-20261220-4-5ff43a57",
+          "category": "news",
+          "title": "罗马尼亚指责俄罗斯在北约国家领海袭击三艘货船",
+          "originalTitle": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC",
+          "sourceDate": "2026.12.19",
+          "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政",
+            "网络"
+          ],
+          "summary": "随着俄罗斯对支持乌克兰的国家的动作频频，欧洲各国的担忧情绪日益加剧。罗马尼亚近期正式指责俄罗斯在其领海内袭击了三艘货船，引发地区局势进一步紧张。",
+          "highlights": [
+            "罗马尼亚指控俄方在北约领海袭击货船",
+            "欧洲多国对地缘政治紧张局势保持高度警惕"
+          ],
+          "readingNote": "地缘政治冲突外溢风险持续引发国际社会关切。",
+          "verifiedAt": "2026.12.20",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-20-4.jpg"
+        },
+        {
+          "id": "brief-20261220-5-d0361590",
+          "category": "focus",
+          "title": "《地平线6》前瞻：《Forza Dev Talk》揭秘冲绳地图与全新自定义功能",
+          "originalTitle": "Forza Dev Talk: Discover Okinawa, New Customization Features and More",
+          "source": "store.steampowered.com",
+          "sourceOrg": "Valve / Steam",
+          "sourceDate": "2026.12.19",
+          "url": "https://store.steampowered.com/news/app/2483190/view/364392227660628558",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "赛车游戏大作《地平线6》发布全新视频栏目《Forza Dev Talk》，载具设计总监与资深游戏设计师在节目中深入探讨了即将加入游戏的冲绳免费内容、全新车辆自定义功能以及更多精彩细节。",
+          "highlights": [
+            "首次公开冲绳地图相关的免费内容与场景设定",
+            "带来更丰富的车辆自定义系统与设计解析"
+          ],
+          "readingNote": "赛车游戏爱好者的狂欢，冲绳地图的风景值得期待。",
+          "verifiedAt": "2026.12.20",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/2483190/view/364392227660628558"
+          ],
+          "cover": "/images/briefing/2026-12-20-5.jpg"
+        },
+        {
+          "id": "brief-20261220-6-b0bb7462",
+          "category": "reading",
+          "title": "今日放送新番：《青之箱 第二季》与《我的幸福婚姻 特别篇》热血开播",
+          "originalTitle": "今日放送新番: 青之箱 第二季",
+          "source": "Bangumi 番组计划",
+          "sourceOrg": "Bangumi",
+          "sourceDate": "2026.12.20",
+          "url": "http://bgm.tv/subject/548156",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "ACG圈迎来今日更新放送动画作品，其中备受瞩目的青春恋爱运动番《青之箱 第二季》以及《我的幸福婚姻 特别篇》正式上线，为广大动漫迷带来了全新的追番体验与感动。",
+          "highlights": [
+            "《青之箱 第二季》延续青春与梦想的高人气热血物语",
+            "多部热门动画特辑与续作在今日集中放送"
+          ],
+          "readingNote": "周末宅家追番的绝佳选择，感受纯粹的二次元感动。",
+          "verifiedAt": "2026.12.20",
+          "verificationUrls": [
+            "http://bgm.tv/subject/548156"
+          ],
+          "cover": "/images/briefing/2026-12-20-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.19",

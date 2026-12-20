@@ -208,6 +208,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "570bba6ea0864aac0cdfe6ee0cb703ff75700f351074b40bd6f409ebf2fe24c8",
       "sourceSha256": "570bba6ea0864aac0cdfe6ee0cb703ff75700f351074b40bd6f409ebf2fe24c8"
+    },
+    "2026.12.21": {
+      "src": "/images/briefing/2026-12-21-1.jpg",
+      "alt": "2026.12.21 每日选刊封面",
+      "theme": "white-haired dragon girl, modern computer desk, server rack, glowing holographic interface, monitoring screen",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "cde29e09eef619fef2709115021e4a42b2d1cfe6c12903bcf706dfcc8c0112a2",
+      "sourceSha256": "cde29e09eef619fef2709115021e4a42b2d1cfe6c12903bcf706dfcc8c0112a2"
     }
   }
 }
