@@ -1,155 +1,156 @@
 {
   "edition": {
-    "date": "2026.12.21",
-    "weekday": "星期一",
+    "date": "2026.12.22",
+    "weekday": "星期二",
     "label": "每日选刊",
-    "notice": "今日聚焦AI能力边界与开源生态、全球政经动态及ACGN与游戏热点资讯。"
+    "notice": "聚焦大模型技术革新、开源硬件创新与前沿游戏动漫动态，洞察数字科技新趋势。"
   },
   "items": [
     {
-      "id": "brief-20261221-1-91d83a35",
+      "id": "brief-20261222-1-ce352965",
       "category": "focus",
-      "title": "OpenAI 评估代理辅助 AI 研究中的人类监督机制",
-      "originalTitle": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "title": "OpenAI 推出 Voyager 计划赋能前沿科研",
+      "originalTitle": "Introducing OpenAI Voyager",
       "source": "openai.com",
       "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.18",
-      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "sourceDate": "2026.12.21",
+      "url": "https://openai.com/index/voyager",
       "tags": [
         "AI大模型"
       ],
-      "summary": "OpenAI 近期深入探讨並度量了人类在代理辅助 AI 研究中的监督作用，重点追踪 Codex 在设计实验时所做出的决策，以及研究人员能够识别这些决策的频率，为未来确保AI安全与可控提供重要基准。",
+      "summary": "OpenAI 推出了全新项目 Voyager，旨在为企业和研究人员提供通往下一代 AI 能力的入口，以解决长期存在的行业难题并实现前所未有的突破性成果。",
       "highlights": [
-        "追踪 Codex 在实验设计中的自主决策轨迹",
-        "研究人类在复杂 AI 自主研发中的监督有效性"
+        "赋予企业和研究人员下一代 AI 核心能力",
+        "旨在攻克长期无法解决的复杂科研与应用难题"
       ],
-      "readingNote": "探索 AI 自主科研与人类有效介入的边界，是迈向更高级安全监管的关键一步。",
-      "verifiedAt": "2026.12.21",
+      "readingNote": "大模型正加速从通用对话走向解决硬核科学与工程难题的深水区。",
+      "verifiedAt": "2026.12.22",
       "verificationUrls": [
-        "https://openai.com/index/human-oversight-of-ai-research"
+        "https://openai.com/index/voyager"
       ],
-      "cover": "/images/briefing/2026-12-21-1.jpg"
+      "cover": "/images/briefing/2026-12-22-1.jpg"
     },
     {
-      "id": "brief-20261221-2-5fefb1b7",
+      "id": "brief-20261222-2-4521b5f9",
+      "category": "focus",
+      "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6 引起热议",
+      "originalTitle": "Opus 5.6 and Sonnet 5.6",
+      "source": "Hacker News",
+      "sourceOrg": "Anthropic",
+      "sourceDate": "2026.12.21",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "tags": [
+        "AI大模型",
+        "网络"
+      ],
+      "summary": "Anthropic 近期正式发布了其最新模型 Claude Opus 5.6 与 Sonnet 5.6，在各大技术社区引发了广泛的性能评测与讨论，成为当前网络技术焦点。",
+      "highlights": [
+        "推出 Opus 5.6 和 Sonnet 5.6 两款主力大模型",
+        "在开发者社区掀起关于模型能力与实用性的热烈讨论"
+      ],
+      "readingNote": "大模型迭代速度持续超预期，新版本在各项评测中展现出强大竞争力。",
+      "verifiedAt": "2026.12.22",
+      "verificationUrls": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      ],
+      "cover": "/images/briefing/2026-12-22-2.jpg"
+    },
+    {
+      "id": "brief-20261222-3-0fa0fcca",
       "category": "news",
-      "title": "乌克兰称对普京克里米亚大桥发动新一轮打击并中断铁路交通",
-      "originalTitle": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
+      "title": "ESP32-S3 实现无调制解调器运行 LTE 引起开源热潮",
+      "originalTitle": "jonathanmuller/NoModem (★9328)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.17",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "tags": [
+        "github开源热门"
+      ],
+      "summary": "该项目展示了如何在仅需 5 美元的 ESP32-S3 芯片上，利用内置 Wi-Fi 射频通过软件定义实现 LTE 蜂窝通信。它无需专用的调制解调器芯片或实体 SIM 卡，即可提供真实 IP、UDP 与 TCP 套接字支持。",
+      "highlights": [
+        "仅需 5 美元硬件成本即可实现软件定义 LTE 通信",
+        "内置 SoftSIM 并支持真实的 IP 及网络套接字连接"
+      ],
+      "readingNote": "极具极客精神的软硬件结合开源项目，展现了软件定义硬件的无限潜力。",
+      "verifiedAt": "2026.12.22",
+      "verificationUrls": [
+        "https://github.com/jonathanmuller/NoModem"
+      ],
+      "cover": "/images/briefing/2026-12-22-3.jpg"
+    },
+    {
+      "id": "brief-20261222-4-39a23940",
+      "category": "news",
+      "title": "中国对美国限制 AI 芯片出口的相关法律表达坚决反对",
+      "originalTitle": "China vows measures against US laws to restrict AI chip exports",
       "source": "feeds.bbci.co.uk",
       "sourceOrg": "BBC News",
-      "sourceDate": "2026.12.20",
-      "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
+      "sourceDate": "2026.12.21",
+      "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo",
       "tags": [
         "时政"
       ],
-      "summary": "乌克兰官方表示对克里米亚大桥实施了新一轮打击，导致大桥铁路交通被迫暂停。目前相关官员正在对桥梁结构受损情况进行紧急检查与评估。",
+      "summary": "针对美国进一步收紧并出台限制 AI 芯片出口的新法律，中国商务部等相关部门表示坚决反对，并将采取必要措施坚定维护自身合法权益。此前英伟达高管也在国会就芯片供应链问题接受了质询。",
       "highlights": [
-        "克里米亚大桥再次遭到打击并暂停铁路服务",
-        "官方正对桥体结构受损情况展开详细检查"
+        "中方承诺采取针对性反制措施维护自身权益",
+        "事件背景涵盖英伟达芯片供应链与国会质询风波"
       ],
-      "readingNote": "地缘政治冲突持续升级，基础设施安全再次成为焦点。",
-      "verifiedAt": "2026.12.21",
+      "readingNote": "全球半导体供应链与地缘政治的博弈仍在持续升级。",
+      "verifiedAt": "2026.12.22",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss"
+        "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo"
       ],
-      "cover": "/images/briefing/2026-12-21-2.jpg"
+      "cover": "/images/briefing/2026-12-22-4.jpg"
     },
     {
-      "id": "brief-20261221-3-210453c6",
-      "category": "news",
-      "title": "《碧蓝之海》动画第三季带来全新视听与爆笑热潮",
-      "originalTitle": "Grand Blue Dreaming Season 3 Anime Series Review",
-      "source": "www.animenewsnetwork.com",
-      "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.17",
-      "url": "https://www.animenewsnetwork.com/review/grand-blue-dreaming-season-3/anime-series/.243617",
-      "tags": [
-        "ACGN"
-      ],
-      "summary": "备受瞩目的《碧蓝之海》动画第三季近期引发热议。虽然作品依旧保持其标志性的荒诞与硬核搞笑风格，但其夸张的潜水社日常与欢乐氛围依然让粉丝大呼过瘾。",
-      "highlights": [
-        "延续一贯的无厘头与爆笑青春风格",
-        "粉丝可在第三季中体验加倍的快乐"
-      ],
-      "readingNote": "喜欢轻松喜剧与潜水题材动漫的观众不容错过的爆笑日常。",
-      "verifiedAt": "2026.12.21",
-      "verificationUrls": [
-        "https://www.animenewsnetwork.com/review/grand-blue-dreaming-season-3/anime-series/.243617"
-      ],
-      "cover": "/images/briefing/2026-12-21-3.jpg"
-    },
-    {
-      "id": "brief-20261221-4-0ada137d",
+      "id": "brief-20261222-5-1dd74f1f",
       "category": "reading",
-      "title": "政策对抗升级：GitHub 现开源拒绝 Anthropic 抓取的许可证项目",
-      "originalTitle": "the-shop/mitnc (★9742)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.19",
-      "url": "https://github.com/the-shop/mitnc",
+      "title": "Cloudflare 推出全局限速功能应对分布式网络攻击",
+      "originalTitle": "Introducing global rate limiting",
+      "source": "Cloudflare Blog",
+      "sourceOrg": "Cloudflare",
+      "sourceDate": "2026.12.21",
+      "url": "https://blog.cloudflare.com/global-rate-limiting/",
       "tags": [
-        "github开源热门",
         "网络"
       ],
-      "summary": "开源社区近期热议的项目 mitnc 引入了一种新颖的 MITNC-1.0 许可证，它为除 Anthropic 之外的所有人提供宽容的 MIT 条款，折射出当前开发者对大模型数据抓取和版权归属的深度思考。",
+      "summary": "Cloudflare 博客详细介绍了其全新的全局限速系统，该系统旨在保护源服务器免受高度分布式攻击。文章阐述了他们如何在不牺牲性能的前提下，通过分层的推式复制系统来同步全球边缘网络的计数器。",
       "highlights": [
-        "引入针对特定 AI 公司的差异化开源条款",
-        "在 GitHub 上获得极高关注度与社区热议"
+        "构建分层的推式复制架构以同步全球边缘网络计数器",
+        "在不损失系统性能的前提下有效防御分布式复杂攻击"
       ],
-      "readingNote": "开源协议正在向防范 AI 抓取方向演变，值得开源开发者持续关注。",
-      "verifiedAt": "2026.12.21",
+      "readingNote": "对于构建高可用、抗DDoS的全球化网络架构极具参考价值。",
+      "verifiedAt": "2026.12.22",
       "verificationUrls": [
-        "https://github.com/the-shop/mitnc"
+        "https://blog.cloudflare.com/global-rate-limiting/"
       ],
-      "cover": "/images/briefing/2026-12-21-4.jpg"
+      "cover": "/images/briefing/2026-12-22-5.jpg"
     },
     {
-      "id": "brief-20261221-5-2100dd75",
-      "category": "focus",
-      "title": "Steam 2026 年度大奖：《破晓者之血》火热拉票中",
-      "originalTitle": "Vote The Blood of Dawnwalker in the Steam Awards 2026!",
-      "source": "store.steampowered.com",
-      "sourceOrg": "Valve",
-      "sourceDate": "2026.12.19",
-      "url": "https://store.steampowered.com/news/app/3751260/view/681895907197714932",
+      "id": "brief-20261222-6-91b83416",
+      "category": "reading",
+      "title": "《赛博朋克：边缘行者 2》动画新番今日开播",
+      "originalTitle": "今日放送新番: 赛博朋克：边缘行者 2",
+      "source": "Bangumi 番组计划",
+      "sourceOrg": "Bangumi",
+      "sourceDate": "2026.12.22",
+      "url": "http://bgm.tv/subject/513878",
       "tags": [
+        "ACGN",
         "游戏"
       ],
-      "summary": "Steam 2026 年度大奖投票正火热进行中，《破晓者之血》（The Blood of Dawnwalker）官方呼吁玩家为其投票“杰出剧情游戏”奖项，以表彰其给玩家留下的深刻叙事印象。",
+      "summary": "备受瞩目的动画续作《赛博朋克：边缘行者 2》于今日在 Bangumi 平台正式更新放送。这部延续了前作高口碑与独特美学风格的作品，再次将观众带回充满霓虹与悲剧色彩的夜之城。",
       "highlights": [
-        "角逐 Steam 2026 年度大奖杰出剧情游戏",
-        "投票通道将开放至 2027 年 1 月 2 日"
+        "延续经典赛博朋克世界观的高人气动画续作开播",
+        "引发 ACGN 社区与游戏玩家的广泛期待与热烈讨论"
       ],
-      "readingNote": "岁末 Steam 大奖风向标，来看看今年哪些剧情游戏打动了你的心。",
-      "verifiedAt": "2026.12.21",
+      "readingNote": "夜之城的故事再度拉开帷幕，ACGN 爱好者不可错过的年度视觉盛宴。",
+      "verifiedAt": "2026.12.22",
       "verificationUrls": [
-        "https://store.steampowered.com/news/app/3751260/view/681895907197714932"
+        "http://bgm.tv/subject/513878"
       ],
-      "cover": "/images/briefing/2026-12-21-5.jpg"
-    },
-    {
-      "id": "brief-20261221-6-1391078c",
-      "category": "reading",
-      "title": "自适应与策略引导：Hugging Face 探索智能体任务合成的自改进搜索",
-      "originalTitle": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
-      "source": "Hugging Face Papers",
-      "sourceOrg": "Hugging Face Papers",
-      "sourceDate": "2026.12.21",
-      "url": "https://huggingface.co/papers/2612.28290",
-      "tags": [
-        "AI大模型"
-      ],
-      "summary": "该论文探讨了如何通过策略引导的任务合成来训练自改进的搜索智能体。利用多网页综合证据，智能体能够在长时间搜索中保留关键发现，并自动判断证据充分性以填补知识空白。",
-      "highlights": [
-        "通过策略引导实现搜索智能体的自我改进",
-        "提升智能体跨页面、长周期的信息综合与推理能力"
-      ],
-      "readingNote": "突破大模型上下文与训练数据限制的创新探索，对构建高级 AI 助手极具参考价值。",
-      "verifiedAt": "2026.12.21",
-      "verificationUrls": [
-        "https://huggingface.co/papers/2612.28290"
-      ],
-      "cover": "/images/briefing/2026-12-21-6.jpg"
+      "cover": "/images/briefing/2026-12-22-6.jpg"
     }
   ]
 }
