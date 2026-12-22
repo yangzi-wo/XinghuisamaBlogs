@@ -224,6 +224,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "dc024d751a9544b12ae7c10a0b28f075b0bdb8e6fd7916b7067c9217a2593dc2",
       "sourceSha256": "dc024d751a9544b12ae7c10a0b28f075b0bdb8e6fd7916b7067c9217a2593dc2"
+    },
+    "2026.12.23": {
+      "src": "/images/briefing/2026-12-23-1.jpg",
+      "alt": "2026.12.23 每日选刊封面",
+      "theme": "international press briefing room, podium with microphones, diplomatic flags in background, holding official policy doss",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "d513e2fc15f0bc734c0599cdbdd282b148c207d2e2557017950dd7b039dc03ca",
+      "sourceSha256": "d513e2fc15f0bc734c0599cdbdd282b148c207d2e2557017950dd7b039dc03ca"
     }
   }
 }

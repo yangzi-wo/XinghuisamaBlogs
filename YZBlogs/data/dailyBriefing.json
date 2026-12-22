@@ -1,156 +1,159 @@
 {
   "edition": {
-    "date": "2026.12.22",
-    "weekday": "星期二",
+    "date": "2026.12.23",
+    "weekday": "星期三",
     "label": "每日选刊",
-    "notice": "聚焦大模型技术革新、开源硬件创新与前沿游戏动漫动态，洞察数字科技新趋势。"
+    "notice": "前沿模型聚焦网安博弈，塞尔达真人电影首曝，芯片新规引热议。"
   },
   "items": [
     {
-      "id": "brief-20261222-1-ce352965",
+      "id": "brief-20261223-1-3aaca6ec",
       "category": "focus",
-      "title": "OpenAI 推出 Voyager 计划赋能前沿科研",
-      "originalTitle": "Introducing OpenAI Voyager",
-      "source": "openai.com",
-      "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.21",
-      "url": "https://openai.com/index/voyager",
+      "title": "中欧批驳美国针对AI芯片出口的新设限制",
+      "originalTitle": "China and EU criticise US move to restrict AI chip exports",
+      "source": "BBC News",
+      "sourceOrg": "BBC",
+      "sourceDate": "2026.12.22",
+      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
       "tags": [
+        "时政",
         "AI大模型"
       ],
-      "summary": "OpenAI 推出了全新项目 Voyager，旨在为企业和研究人员提供通往下一代 AI 能力的入口，以解决长期存在的行业难题并实现前所未有的突破性成果。",
+      "summary": "美国通过新法案进一步收紧对先进人工智能芯片的出口管制，引发中国与欧盟的强烈批评。中国商务部警告称将采取反制措施，而欧盟亦担忧供应链割裂。此举标志着全球半导体与算力博弈步入更具对抗性的新阶段。",
       "highlights": [
-        "赋予企业和研究人员下一代 AI 核心能力",
-        "旨在攻克长期无法解决的复杂科研与应用难题"
+        "美方新法案进一步扩大AI算力芯片出口管制的覆盖面",
+        "中方警告若美方一意孤行将出台针对性反制措施"
       ],
-      "readingNote": "大模型正加速从通用对话走向解决硬核科学与工程难题的深水区。",
-      "verifiedAt": "2026.12.22",
+      "readingNote": "全球算力供应链正面临地缘政治风暴，半导体自主化已成各国不可退让的底线。",
+      "verifiedAt": "2026.12.23",
       "verificationUrls": [
-        "https://openai.com/index/voyager"
+        "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-22-1.jpg"
+      "cover": "/images/briefing/2026-12-23-1.jpg"
     },
     {
-      "id": "brief-20261222-2-4521b5f9",
+      "id": "brief-20261223-2-771285ec",
       "category": "focus",
-      "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6 引起热议",
-      "originalTitle": "Opus 5.6 and Sonnet 5.6",
-      "source": "Hacker News",
-      "sourceOrg": "Anthropic",
-      "sourceDate": "2026.12.21",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "tags": [
-        "AI大模型",
-        "网络"
-      ],
-      "summary": "Anthropic 近期正式发布了其最新模型 Claude Opus 5.6 与 Sonnet 5.6，在各大技术社区引发了广泛的性能评测与讨论，成为当前网络技术焦点。",
-      "highlights": [
-        "推出 Opus 5.6 和 Sonnet 5.6 两款主力大模型",
-        "在开发者社区掀起关于模型能力与实用性的热烈讨论"
-      ],
-      "readingNote": "大模型迭代速度持续超预期，新版本在各项评测中展现出强大竞争力。",
-      "verifiedAt": "2026.12.22",
-      "verificationUrls": [
-        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
-      ],
-      "cover": "/images/briefing/2026-12-22-2.jpg"
-    },
-    {
-      "id": "brief-20261222-3-0fa0fcca",
-      "category": "news",
-      "title": "ESP32-S3 实现无调制解调器运行 LTE 引起开源热潮",
-      "originalTitle": "jonathanmuller/NoModem (★9328)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.17",
-      "url": "https://github.com/jonathanmuller/NoModem",
-      "tags": [
-        "github开源热门"
-      ],
-      "summary": "该项目展示了如何在仅需 5 美元的 ESP32-S3 芯片上，利用内置 Wi-Fi 射频通过软件定义实现 LTE 蜂窝通信。它无需专用的调制解调器芯片或实体 SIM 卡，即可提供真实 IP、UDP 与 TCP 套接字支持。",
-      "highlights": [
-        "仅需 5 美元硬件成本即可实现软件定义 LTE 通信",
-        "内置 SoftSIM 并支持真实的 IP 及网络套接字连接"
-      ],
-      "readingNote": "极具极客精神的软硬件结合开源项目，展现了软件定义硬件的无限潜力。",
-      "verifiedAt": "2026.12.22",
-      "verificationUrls": [
-        "https://github.com/jonathanmuller/NoModem"
-      ],
-      "cover": "/images/briefing/2026-12-22-3.jpg"
-    },
-    {
-      "id": "brief-20261222-4-39a23940",
-      "category": "news",
-      "title": "中国对美国限制 AI 芯片出口的相关法律表达坚决反对",
-      "originalTitle": "China vows measures against US laws to restrict AI chip exports",
-      "source": "feeds.bbci.co.uk",
-      "sourceOrg": "BBC News",
-      "sourceDate": "2026.12.21",
-      "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo",
-      "tags": [
-        "时政"
-      ],
-      "summary": "针对美国进一步收紧并出台限制 AI 芯片出口的新法律，中国商务部等相关部门表示坚决反对，并将采取必要措施坚定维护自身合法权益。此前英伟达高管也在国会就芯片供应链问题接受了质询。",
-      "highlights": [
-        "中方承诺采取针对性反制措施维护自身权益",
-        "事件背景涵盖英伟达芯片供应链与国会质询风波"
-      ],
-      "readingNote": "全球半导体供应链与地缘政治的博弈仍在持续升级。",
-      "verifiedAt": "2026.12.22",
-      "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo"
-      ],
-      "cover": "/images/briefing/2026-12-22-4.jpg"
-    },
-    {
-      "id": "brief-20261222-5-1dd74f1f",
-      "category": "reading",
-      "title": "Cloudflare 推出全局限速功能应对分布式网络攻击",
-      "originalTitle": "Introducing global rate limiting",
-      "source": "Cloudflare Blog",
-      "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.21",
-      "url": "https://blog.cloudflare.com/global-rate-limiting/",
-      "tags": [
-        "网络"
-      ],
-      "summary": "Cloudflare 博客详细介绍了其全新的全局限速系统，该系统旨在保护源服务器免受高度分布式攻击。文章阐述了他们如何在不牺牲性能的前提下，通过分层的推式复制系统来同步全球边缘网络的计数器。",
-      "highlights": [
-        "构建分层的推式复制架构以同步全球边缘网络计数器",
-        "在不损失系统性能的前提下有效防御分布式复杂攻击"
-      ],
-      "readingNote": "对于构建高可用、抗DDoS的全球化网络架构极具参考价值。",
-      "verifiedAt": "2026.12.22",
-      "verificationUrls": [
-        "https://blog.cloudflare.com/global-rate-limiting/"
-      ],
-      "cover": "/images/briefing/2026-12-22-5.jpg"
-    },
-    {
-      "id": "brief-20261222-6-91b83416",
-      "category": "reading",
-      "title": "《赛博朋克：边缘行者 2》动画新番今日开播",
-      "originalTitle": "今日放送新番: 赛博朋克：边缘行者 2",
-      "source": "Bangumi 番组计划",
-      "sourceOrg": "Bangumi",
+      "title": "《塞尔达传说》真人电影首支预告曝光并公布新卡司",
+      "originalTitle": "Live-Action Zelda Film Reveals 1st Trailer, More Cast",
+      "source": "Anime News Network",
+      "sourceOrg": "ANN",
       "sourceDate": "2026.12.22",
-      "url": "http://bgm.tv/subject/513878",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-22/live-action-zelda-film-reveals-1st-trailer-more-cast/.245130",
       "tags": [
         "ACGN",
         "游戏"
       ],
-      "summary": "备受瞩目的动画续作《赛博朋克：边缘行者 2》于今日在 Bangumi 平台正式更新放送。这部延续了前作高口碑与独特美学风格的作品，再次将观众带回充满霓虹与悲剧色彩的夜之城。",
+      "summary": "任天堂旗下经典IP《塞尔达传说》真人电影今日正式发布首支预告片，并公布全新演职员阵容。反派盖侬道夫将由乌利·拉图克夫饰演，英帕与泰瑞等标志性角色人选也一并揭晓，宏大海拉鲁奇幻世界正式揭开序幕。",
       "highlights": [
-        "延续经典赛博朋克世界观的高人气动画续作开播",
-        "引发 ACGN 社区与游戏玩家的广泛期待与热烈讨论"
+        "首支先行预告片公布海拉鲁实景与特技质感",
+        "官方同步公开盖侬道夫、英帕等关键角色的扮演者"
       ],
-      "readingNote": "夜之城的故事再度拉开帷幕，ACGN 爱好者不可错过的年度视觉盛宴。",
-      "verifiedAt": "2026.12.22",
+      "readingNote": "游戏改编真人化进入爆发期，能否还原海拉鲁大陆的纯粹冒险感备受影迷期待。",
+      "verifiedAt": "2026.12.23",
       "verificationUrls": [
-        "http://bgm.tv/subject/513878"
+        "https://www.animenewsnetwork.com/news/2026-12-22/live-action-zelda-film-reveals-1st-trailer-more-cast/.245130"
       ],
-      "cover": "/images/briefing/2026-12-22-6.jpg"
+      "cover": "/images/briefing/2026-12-23-2.jpg"
+    },
+    {
+      "id": "brief-20261223-3-95df58fa",
+      "category": "news",
+      "title": "OpenAI发布网安专用模型GPT-6.2 Cyber及Daybreak红队平台",
+      "originalTitle": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "source": "OpenAI News",
+      "sourceOrg": "OpenAI",
+      "sourceDate": "2026.12.21",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "tags": [
+        "AI大模型",
+        "网络"
+      ],
+      "summary": "OpenAI正式推出针对网络空间安全攻防设计的GPT-6.2 Cyber模型，专注于高难度漏洞挖掘与二进制逆向工程。该模型将通过Daybreak安全平台优先面向红队演练及防御人员开放，旨在增强关键基础设施的抵御韧性。",
+      "highlights": [
+        "具备针对底层二进制逆向工程的自动化分析能力",
+        "通过Daybreak平台受控提供给经过认证的企业与安全研究机构"
+      ],
+      "readingNote": "专业级网安大模型落地意味着攻防双方正全面进入自动化智能对抗的新纪元。",
+      "verifiedAt": "2026.12.23",
+      "verificationUrls": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
+      ],
+      "cover": "/images/briefing/2026-12-23-3.jpg"
+    },
+    {
+      "id": "brief-20261223-4-93d4124f",
+      "category": "news",
+      "title": "《极限竞速：地平线6》开启“探索日本”迎新系列赛",
+      "originalTitle": "传奇之岛，探索新发现",
+      "source": "Steam 新闻",
+      "sourceOrg": "Playground Games",
+      "sourceDate": "2026.12.22",
+      "url": "https://store.steampowered.com/news/app/2483190/view/364392227660628294",
+      "tags": [
+        "游戏"
+      ],
+      "summary": "微软《极限竞速：地平线6》宣布全新系列赛“传奇探险家”将于12月31日登场，围绕传奇岛上的“探索日本”展开倒计时迎新。玩家可在全新扩展内容上线前解锁专属奖励座驾、拍摄风景，体验地平线嘉年华的丰富玩法。",
+      "highlights": [
+        "“传奇探险家”系列赛于12月31日跨年节点正式开放",
+        "完成探险可解锁限定奖励，为即将上线的赛车手乐园DLC预热"
+      ],
+      "readingNote": "日系地貌与竞速神车的结合一直是玩家期盼已久的焦点，年底不可错过的竞速大餐。",
+      "verifiedAt": "2026.12.23",
+      "verificationUrls": [
+        "https://store.steampowered.com/news/app/2483190/view/364392227660628294"
+      ],
+      "cover": "/images/briefing/2026-12-23-4.jpg"
+    },
+    {
+      "id": "brief-20261223-5-3c1a988b",
+      "category": "reading",
+      "title": "Cloudflare前线实录：抵御AI智能体驱动的新型网络攻击",
+      "originalTitle": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+      "source": "Cloudflare Blog",
+      "sourceOrg": "Cloudflare",
+      "sourceDate": "2026.12.22",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "tags": [
+        "网络",
+        "AI大模型"
+      ],
+      "summary": "Cloudflare发布实战报告指出，自12月以来应急响应呼叫暴增3000%。攻击者正广泛部署具备自主推理的AI代理框架，针对非生产测试站点、API及被窃令牌发起持续刺探。报告系统复盘了攻击链条并给出了全套防御建议。",
+      "highlights": [
+        "黑客利用自主Agent发起大规模自适应探测，传统限流策略失效",
+        "必须将API权限最小化并对低优先级非生产环境实行等同防护"
+      ],
+      "readingNote": "防御者必须重新审视攻防不对称性，防御架构若缺乏AI自主拦截将极难招架自动化渗透。",
+      "verifiedAt": "2026.12.23",
+      "verificationUrls": [
+        "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+      ],
+      "cover": "/images/briefing/2026-12-23-5.jpg"
+    },
+    {
+      "id": "brief-20261223-6-b31ee6d3",
+      "category": "reading",
+      "title": "轻量级开源引擎Bob：为AI智能体打造的单文件3D渲染利器",
+      "originalTitle": "Bndrwe/bob (★2998)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.18",
+      "url": "https://github.com/Bndrwe/bob",
+      "tags": [
+        "GitHub开源热门",
+        "AI大模型"
+      ],
+      "summary": "开源项目Bob是一款专为AI代理设计的3D建模、布光与渲染引擎。其核心代码仅为一个1.16MB的独立文件，实现零第三方外部依赖。该项目打破了传统图形工具繁重的包袱，让智能体能够轻量、高效地生成并感知三维世界环境。",
+      "highlights": [
+        "极致紧凑：全功能引擎被压缩在仅1.16MB的单一源码文件中",
+        "无外部依赖，专为智能体理解物理空间与自动化渲染场景而优化"
+      ],
+      "readingNote": "极简主义与大模型具身智能的巧妙融合，为多模态智能体与虚拟世界交互提供了绝佳基建。",
+      "verifiedAt": "2026.12.23",
+      "verificationUrls": [
+        "https://github.com/Bndrwe/bob"
+      ],
+      "cover": "/images/briefing/2026-12-23-6.jpg"
     }
   ]
 }
