@@ -1,159 +1,159 @@
 {
   "edition": {
-    "date": "2026.12.23",
-    "weekday": "星期三",
+    "date": "2026.12.24",
+    "weekday": "星期四",
     "label": "每日选刊",
-    "notice": "前沿模型聚焦网安博弈，塞尔达真人电影首曝，芯片新规引热议。"
+    "notice": "今日看点涵盖OpenAI辅助游戏开发、端侧LLM推理引擎突破、网络自主WAF防护及地缘时政与动漫动态。"
   },
   "items": [
     {
-      "id": "brief-20261223-1-3aaca6ec",
-      "category": "focus",
-      "title": "中欧批驳美国针对AI芯片出口的新设限制",
-      "originalTitle": "China and EU criticise US move to restrict AI chip exports",
-      "source": "BBC News",
-      "sourceOrg": "BBC",
-      "sourceDate": "2026.12.22",
-      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "时政",
-        "AI大模型"
-      ],
-      "summary": "美国通过新法案进一步收紧对先进人工智能芯片的出口管制，引发中国与欧盟的强烈批评。中国商务部警告称将采取反制措施，而欧盟亦担忧供应链割裂。此举标志着全球半导体与算力博弈步入更具对抗性的新阶段。",
-      "highlights": [
-        "美方新法案进一步扩大AI算力芯片出口管制的覆盖面",
-        "中方警告若美方一意孤行将出台针对性反制措施"
-      ],
-      "readingNote": "全球算力供应链正面临地缘政治风暴，半导体自主化已成各国不可退让的底线。",
-      "verifiedAt": "2026.12.23",
-      "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
-      ],
-      "cover": "/images/briefing/2026-12-23-1.jpg"
-    },
-    {
-      "id": "brief-20261223-2-771285ec",
-      "category": "focus",
-      "title": "《塞尔达传说》真人电影首支预告曝光并公布新卡司",
-      "originalTitle": "Live-Action Zelda Film Reveals 1st Trailer, More Cast",
-      "source": "Anime News Network",
-      "sourceOrg": "ANN",
-      "sourceDate": "2026.12.22",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-22/live-action-zelda-film-reveals-1st-trailer-more-cast/.245130",
-      "tags": [
-        "ACGN",
-        "游戏"
-      ],
-      "summary": "任天堂旗下经典IP《塞尔达传说》真人电影今日正式发布首支预告片，并公布全新演职员阵容。反派盖侬道夫将由乌利·拉图克夫饰演，英帕与泰瑞等标志性角色人选也一并揭晓，宏大海拉鲁奇幻世界正式揭开序幕。",
-      "highlights": [
-        "首支先行预告片公布海拉鲁实景与特技质感",
-        "官方同步公开盖侬道夫、英帕等关键角色的扮演者"
-      ],
-      "readingNote": "游戏改编真人化进入爆发期，能否还原海拉鲁大陆的纯粹冒险感备受影迷期待。",
-      "verifiedAt": "2026.12.23",
-      "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-22/live-action-zelda-film-reveals-1st-trailer-more-cast/.245130"
-      ],
-      "cover": "/images/briefing/2026-12-23-2.jpg"
-    },
-    {
-      "id": "brief-20261223-3-95df58fa",
+      "id": "brief-20261224-1-ad7fc18b",
       "category": "news",
-      "title": "OpenAI发布网安专用模型GPT-6.2 Cyber及Daybreak红队平台",
-      "originalTitle": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "source": "OpenAI News",
-      "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.21",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "tags": [
-        "AI大模型",
-        "网络"
-      ],
-      "summary": "OpenAI正式推出针对网络空间安全攻防设计的GPT-6.2 Cyber模型，专注于高难度漏洞挖掘与二进制逆向工程。该模型将通过Daybreak安全平台优先面向红队演练及防御人员开放，旨在增强关键基础设施的抵御韧性。",
-      "highlights": [
-        "具备针对底层二进制逆向工程的自动化分析能力",
-        "通过Daybreak平台受控提供给经过认证的企业与安全研究机构"
-      ],
-      "readingNote": "专业级网安大模型落地意味着攻防双方正全面进入自动化智能对抗的新纪元。",
-      "verifiedAt": "2026.12.23",
-      "verificationUrls": [
-        "https://openai.com/index/introducing-gpt-6-2-cyber"
-      ],
-      "cover": "/images/briefing/2026-12-23-3.jpg"
-    },
-    {
-      "id": "brief-20261223-4-93d4124f",
-      "category": "news",
-      "title": "《极限竞速：地平线6》开启“探索日本”迎新系列赛",
-      "originalTitle": "传奇之岛，探索新发现",
-      "source": "Steam 新闻",
-      "sourceOrg": "Playground Games",
-      "sourceDate": "2026.12.22",
-      "url": "https://store.steampowered.com/news/app/2483190/view/364392227660628294",
-      "tags": [
-        "游戏"
-      ],
-      "summary": "微软《极限竞速：地平线6》宣布全新系列赛“传奇探险家”将于12月31日登场，围绕传奇岛上的“探索日本”展开倒计时迎新。玩家可在全新扩展内容上线前解锁专属奖励座驾、拍摄风景，体验地平线嘉年华的丰富玩法。",
-      "highlights": [
-        "“传奇探险家”系列赛于12月31日跨年节点正式开放",
-        "完成探险可解锁限定奖励，为即将上线的赛车手乐园DLC预热"
-      ],
-      "readingNote": "日系地貌与竞速神车的结合一直是玩家期盼已久的焦点，年底不可错过的竞速大餐。",
-      "verifiedAt": "2026.12.23",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/app/2483190/view/364392227660628294"
-      ],
-      "cover": "/images/briefing/2026-12-23-4.jpg"
-    },
-    {
-      "id": "brief-20261223-5-3c1a988b",
-      "category": "reading",
-      "title": "Cloudflare前线实录：抵御AI智能体驱动的新型网络攻击",
-      "originalTitle": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+      "title": "Cloudflare推出自主WAF：利用AI行为模式防范隐蔽网络攻击",
+      "originalTitle": "Introducing Autonomous WAF: The attack is in the pattern",
       "source": "Cloudflare Blog",
       "sourceOrg": "Cloudflare",
       "sourceDate": "2026.12.22",
-      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "url": "https://blog.cloudflare.com/autonomous-waf/",
       "tags": [
         "网络",
         "AI大模型"
       ],
-      "summary": "Cloudflare发布实战报告指出，自12月以来应急响应呼叫暴增3000%。攻击者正广泛部署具备自主推理的AI代理框架，针对非生产测试站点、API及被窃令牌发起持续刺探。报告系统复盘了攻击链条并给出了全套防御建议。",
+      "summary": "Cloudflare推出全新的自主Web应用防火墙（Autonomous WAF）。传统防护难以识别单个看似无害的探测请求，而自主WAF通过分析数分钟内的流量行为模式，能精准识别微型探针攻击并自动下发防御规则。",
       "highlights": [
-        "黑客利用自主Agent发起大规模自适应探测，传统限流策略失效",
-        "必须将API权限最小化并对低优先级非生产环境实行等同防护"
+        "持续分析几分钟内的流量行为模式，精准捕捉隐蔽的AI Agent探测",
+        "在闭测期间成功抵御多起复杂异常攻击，具备实时自动防御能力"
       ],
-      "readingNote": "防御者必须重新审视攻防不对称性，防御架构若缺乏AI自主拦截将极难招架自动化渗透。",
-      "verifiedAt": "2026.12.23",
+      "readingNote": "网络安全迈向全面AI自主防护的重要一步，值得架构师与运维人员关注。",
+      "verifiedAt": "2026.12.24",
       "verificationUrls": [
-        "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+        "https://blog.cloudflare.com/autonomous-waf/"
       ],
-      "cover": "/images/briefing/2026-12-23-5.jpg"
+      "cover": "/images/briefing/2026-12-24-1.jpg"
     },
     {
-      "id": "brief-20261223-6-b31ee6d3",
-      "category": "reading",
-      "title": "轻量级开源引擎Bob：为AI智能体打造的单文件3D渲染利器",
-      "originalTitle": "Bndrwe/bob (★2998)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.18",
-      "url": "https://github.com/Bndrwe/bob",
+      "id": "brief-20261224-2-4712893b",
+      "category": "news",
+      "title": "《只狼》衍生TV动画《只狼：不败》发布新预告 定档1月6日首播",
+      "originalTitle": "Sekiro: No Defeat TV Anime's New Video Reveals Opening Song, January 6 Debut",
+      "source": "www.animenewsnetwork.com",
+      "sourceOrg": "Anime News Network",
+      "sourceDate": "2026.12.23",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-23/sekiro-no-defeat-tv-anime-new-video-reveals-opening-song-january-6-debut/.245139",
       "tags": [
-        "GitHub开源热门",
+        "ACGN",
+        "游戏"
+      ],
+      "summary": "改编自硬核动作游戏《只狼：影逝二度》的TV动画《只狼：不败》公开了最新宣传片与OP主题曲信息，官方确定该作将于1月6日开启全球首播，并就此前剧场版剪辑说明不够清晰向粉丝致歉。",
+      "highlights": [
+        "公布全新OP主题曲与战斗剪辑，延续游戏标志性战国武打风格",
+        "确定于2027年1月6日正式播出"
+      ],
+      "readingNote": "备受瞩目的硬核游戏改编动画，刀光剑影的动作场面值得期待。",
+      "verifiedAt": "2026.12.24",
+      "verificationUrls": [
+        "https://www.animenewsnetwork.com/news/2026-12-23/sekiro-no-defeat-tv-anime-new-video-reveals-opening-song-january-6-debut/.245139"
+      ],
+      "cover": "/images/briefing/2026-12-24-2.jpg"
+    },
+    {
+      "id": "brief-20261224-3-39d36e4d",
+      "category": "reading",
+      "title": "Inferrax：基于Rust与Metal 4.1的高效95B MoE模型推理引擎",
+      "originalTitle": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+      "source": "Hacker News",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.23",
+      "url": "https://github.com/erfanzar/inferrex",
+      "tags": [
+        "github开源热门",
         "AI大模型"
       ],
-      "summary": "开源项目Bob是一款专为AI代理设计的3D建模、布光与渲染引擎。其核心代码仅为一个1.16MB的独立文件，实现零第三方外部依赖。该项目打破了传统图形工具繁重的包袱，让智能体能够轻量、高效地生成并感知三维世界环境。",
+      "summary": "开源项目Inferrax基于Rust与Apple Metal 4.1 API开发，专为Mac终端设备优化大模型推理表现。该项目成功实现在仅23 GiB显存条件下运行95B参数的MoE混合专家模型，大幅降低端侧部署门槛。",
       "highlights": [
-        "极致紧凑：全功能引擎被压缩在仅1.16MB的单一源码文件中",
-        "无外部依赖，专为智能体理解物理空间与自动化渲染场景而优化"
+        "深度融合Rust与Metal 4.1底层硬件加速，专为Apple Silicon打造",
+        "在23 GiB显存限制下实现95B MoE模型的高效流畅推理"
       ],
-      "readingNote": "极简主义与大模型具身智能的巧妙融合，为多模态智能体与虚拟世界交互提供了绝佳基建。",
-      "verifiedAt": "2026.12.23",
+      "readingNote": "端侧大模型推理极客必备项目，其内存与硬件优化思路极具学术与实用价值。",
+      "verifiedAt": "2026.12.24",
       "verificationUrls": [
-        "https://github.com/Bndrwe/bob"
+        "https://github.com/erfanzar/inferrex"
       ],
-      "cover": "/images/briefing/2026-12-23-6.jpg"
+      "cover": "/images/briefing/2026-12-24-3.jpg"
+    },
+    {
+      "id": "brief-20261224-4-22a51f27",
+      "category": "reading",
+      "title": "Pretrain-Index：开源前沿大模型预训练知识库与训练图谱",
+      "originalTitle": "Sudhendra/pretrain-index (★1756)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.19",
+      "url": "https://github.com/Sudhendra/pretrain-index",
+      "tags": [
+        "github开源热门",
+        "AI大模型"
+      ],
+      "summary": "Pretrain-Index是一个以Markdown为驱动的开源大模型预训练知识库，汇集了354项训练规范、1450条关联关系以及24家前沿实验室的算力集群信息，支持REST API与MCP系统无缝接入。",
+      "highlights": [
+        "系统梳理顶级AI机构的底层预训练规范与算力集群架构",
+        "提供标准的MCP集成接口，便于直接嵌入AI Agent工作流"
+      ],
+      "readingNote": "了解顶尖AI实验室预训练基础设施与演进全景图的绝佳开源资料库。",
+      "verifiedAt": "2026.12.24",
+      "verificationUrls": [
+        "https://github.com/Sudhendra/pretrain-index"
+      ],
+      "cover": "/images/briefing/2026-12-24-4.jpg"
+    },
+    {
+      "id": "brief-20261224-5-c222e8ef",
+      "category": "focus",
+      "title": "OpenAI展示GPT-Ada助力游戏开发：两周内打造两款原型游戏",
+      "originalTitle": "The next generation of game development",
+      "source": "openai.com",
+      "sourceOrg": "OpenAI",
+      "sourceDate": "2026.12.21",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "tags": [
+        "AI大模型",
+        "游戏"
+      ],
+      "summary": "OpenAI展示了最新模型GPT-Ada在游戏开发领域的实际成果。团队在两周时间内协助电影制作团队改编了《CRITTERZ》，并从零构建了全新的互动游戏《Bite Size Town》，显著缩短了游戏研发周期。",
+      "highlights": [
+        "借助GPT-Ada快速生成代码与玩法机制，两周完成两款完整游戏搭建",
+        "验证了生成式AI作为全流程协同伙伴在互动娱乐领域的巨大潜力"
+      ],
+      "readingNote": "生成式AI重塑游戏制作流程的前沿试验，展现了未来游戏管线的新范式。",
+      "verifiedAt": "2026.12.24",
+      "verificationUrls": [
+        "https://openai.com/index/next-generation-game-development"
+      ],
+      "cover": "/images/briefing/2026-12-24-5.jpg"
+    },
+    {
+      "id": "brief-20261224-6-04183e86",
+      "category": "focus",
+      "title": "圣诞停火协议临近之际 乌克兰多地遭袭致至少14人死亡",
+      "originalTitle": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+      "source": "feeds.bbci.co.uk",
+      "sourceOrg": "BBC News",
+      "sourceDate": "2026.12.23",
+      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "时政"
+      ],
+      "summary": "在圣诞停火协议即将生效之际，乌克兰多地遭遇持续空袭。扎波罗热地区包括一对母女在内至少14人不幸遇难，基辅的持续袭击还导致数万户家庭供电中断，局势依然严峻。",
+      "highlights": [
+        "扎波罗热及基辅等多地遭袭击，造成严重人员伤亡与基础设施损坏",
+        "停火协议生效前的博弈加剧，地缘政治走向引发全球高度关注"
+      ],
+      "readingNote": "持续关注东欧局势演变及圣诞停火协议的具体落实情况。",
+      "verifiedAt": "2026.12.24",
+      "verificationUrls": [
+        "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss"
+      ],
+      "cover": "/images/briefing/2026-12-24-6.jpg"
     }
   ]
 }

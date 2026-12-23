@@ -232,6 +232,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "d513e2fc15f0bc734c0599cdbdd282b148c207d2e2557017950dd7b039dc03ca",
       "sourceSha256": "d513e2fc15f0bc734c0599cdbdd282b148c207d2e2557017950dd7b039dc03ca"
+    },
+    "2026.12.24": {
+      "src": "/images/briefing/2026-12-24-1.jpg",
+      "alt": "2026.12.24 每日选刊封面",
+      "theme": "modern server room, glowing network rack switches, laptop displaying network traffic dashboard, dark tech atmosphere",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "20479d3cc52274819f4004f725aee18bc34a1e2f965c8d88d41414b617364d29",
+      "sourceSha256": "20479d3cc52274819f4004f725aee18bc34a1e2f965c8d88d41414b617364d29"
     }
   }
 }
