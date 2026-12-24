@@ -240,6 +240,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "20479d3cc52274819f4004f725aee18bc34a1e2f965c8d88d41414b617364d29",
       "sourceSha256": "20479d3cc52274819f4004f725aee18bc34a1e2f965c8d88d41414b617364d29"
+    },
+    "2026.12.25": {
+      "src": "/images/briefing/2026-12-25-1.jpg",
+      "alt": "2026.12.25 每日选刊封面",
+      "theme": "press room, press conference lectern, microphones, broadcast camera, newsroom background",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "04f72b6b9aca4b819799e8d952315f87ae24403893b7830f452edbf307e2a596",
+      "sourceSha256": "04f72b6b9aca4b819799e8d952315f87ae24403893b7830f452edbf307e2a596"
     }
   }
 }

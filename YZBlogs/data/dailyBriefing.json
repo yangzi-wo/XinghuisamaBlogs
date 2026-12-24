@@ -1,159 +1,156 @@
 {
   "edition": {
-    "date": "2026.12.24",
-    "weekday": "星期四",
+    "date": "2026.12.25",
+    "weekday": "星期五",
     "label": "每日选刊",
-    "notice": "今日看点涵盖OpenAI辅助游戏开发、端侧LLM推理引擎突破、网络自主WAF防护及地缘时政与动漫动态。"
+    "notice": "今日关注：俄乌圣诞休战进展、Cloudflare大模型网络解耦架构、OpenAI智能体协作研究及《杀戮尖塔2》年终进展。"
   },
   "items": [
     {
-      "id": "brief-20261224-1-ad7fc18b",
+      "id": "brief-20261225-1-72a39f3b",
       "category": "news",
-      "title": "Cloudflare推出自主WAF：利用AI行为模式防范隐蔽网络攻击",
-      "originalTitle": "Introducing Autonomous WAF: The attack is in the pattern",
+      "title": "俄乌双方确认圣诞停火局势总体平稳 乌克兰与盟友呼吁延长期限",
+      "originalTitle": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
+      "source": "feeds.bbci.co.uk",
+      "sourceOrg": "BBC News",
+      "sourceDate": "2026.12.24",
+      "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "时政"
+      ],
+      "summary": "乌克兰总统泽连斯基与俄罗斯总统普京表示，当前的临时停火协议在大部分前线区域得到了有效落实，整体局势趋于平稳。尽管偶有轻微违规行为，但未对停火大局造成严重影响。乌克兰及其西方盟友目前正积极呼吁延长休战期限。",
+      "highlights": [
+        "前线大体保持平静，零星违规未破坏休战大局",
+        "乌克兰及多国盟友正推动延长临时停火协议"
+      ],
+      "readingNote": "休战协议的顺利执行为局势缓和带来一线曙光，未来能否常态化仍需观察。",
+      "verifiedAt": "2026.12.25",
+      "verificationUrls": [
+        "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss"
+      ],
+      "cover": "/images/briefing/2026-12-25-1.jpg"
+    },
+    {
+      "id": "brief-20261225-2-3178b04e",
+      "category": "news",
+      "title": "Skyfall：基于 Gemma 与 Apple Core AI 的本地 macOS 计算机操作 Agent",
+      "originalTitle": "PycKamil/skyfall (★2616)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.19",
+      "url": "https://github.com/PycKamil/skyfall",
+      "tags": [
+        "GitHub开源热门",
+        "AI大模型"
+      ],
+      "summary": "Skyfall 是一款专为 macOS 设计的本地优先 AI 计算机操作助手。项目结合 Gemma 模型与苹果 Core AI 框架，能够实时理解用户屏幕内容并自主建议与执行操作，全程无需将隐私数据上传至云端。",
+      "highlights": [
+        "完全依托本地算力运行，确保用户屏幕数据与隐私安全",
+        "深度结合 Apple 硬件生态与 Gemma 大模型的端侧智能"
+      ],
+      "readingNote": "端侧 AI Agent 的新突破，兼顾了桌面自动化体验与个人隐私保护。",
+      "verifiedAt": "2026.12.25",
+      "verificationUrls": [
+        "https://github.com/PycKamil/skyfall"
+      ],
+      "cover": "/images/briefing/2026-12-25-2.jpg"
+    },
+    {
+      "id": "brief-20261225-3-ebe1d3fa",
+      "category": "reading",
+      "title": "超越 Prefill-Decode 解耦：Cloudflare 利用 TEPD 架构扩容多模态大模型",
+      "originalTitle": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
       "source": "Cloudflare Blog",
       "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.22",
-      "url": "https://blog.cloudflare.com/autonomous-waf/",
+      "sourceDate": "2026.12.23",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
       "tags": [
         "网络",
         "AI大模型"
       ],
-      "summary": "Cloudflare推出全新的自主Web应用防火墙（Autonomous WAF）。传统防护难以识别单个看似无害的探测请求，而自主WAF通过分析数分钟内的流量行为模式，能精准识别微型探针攻击并自动下发防御规则。",
+      "summary": "传统的 Prefill-Decode 分离架构在应对大规模多模态大模型推理时面临算力和带宽瓶颈。Cloudflare 提出 TEPD 架构，通过对 Tokenizer 和视觉编码器（Vision Encoder）进行独立解耦与高效路由，大幅提升了并发吞吐量。",
       "highlights": [
-        "持续分析几分钟内的流量行为模式，精准捕捉隐蔽的AI Agent探测",
-        "在闭测期间成功抵御多起复杂异常攻击，具备实时自动防御能力"
+        "解耦视觉编码器与分发环节，破局多模态推理瓶颈",
+        "在边缘网络上实现了更高吞吐量与更低延迟的路由调度"
       ],
-      "readingNote": "网络安全迈向全面AI自主防护的重要一步，值得架构师与运维人员关注。",
-      "verifiedAt": "2026.12.24",
+      "readingNote": "多模态大模型高性能部署的必读技术干货，展示了网络基础设施优化的新思路。",
+      "verifiedAt": "2026.12.25",
       "verificationUrls": [
-        "https://blog.cloudflare.com/autonomous-waf/"
+        "https://blog.cloudflare.com/tepd-disaggregation/"
       ],
-      "cover": "/images/briefing/2026-12-24-1.jpg"
+      "cover": "/images/briefing/2026-12-25-3.jpg"
     },
     {
-      "id": "brief-20261224-2-4712893b",
-      "category": "news",
-      "title": "《只狼》衍生TV动画《只狼：不败》发布新预告 定档1月6日首播",
-      "originalTitle": "Sekiro: No Defeat TV Anime's New Video Reveals Opening Song, January 6 Debut",
-      "source": "www.animenewsnetwork.com",
-      "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.23",
-      "url": "https://www.animenewsnetwork.com/news/2026-12-23/sekiro-no-defeat-tv-anime-new-video-reveals-opening-song-january-6-debut/.245139",
-      "tags": [
-        "ACGN",
-        "游戏"
-      ],
-      "summary": "改编自硬核动作游戏《只狼：影逝二度》的TV动画《只狼：不败》公开了最新宣传片与OP主题曲信息，官方确定该作将于1月6日开启全球首播，并就此前剧场版剪辑说明不够清晰向粉丝致歉。",
-      "highlights": [
-        "公布全新OP主题曲与战斗剪辑，延续游戏标志性战国武打风格",
-        "确定于2027年1月6日正式播出"
-      ],
-      "readingNote": "备受瞩目的硬核游戏改编动画，刀光剑影的动作场面值得期待。",
-      "verifiedAt": "2026.12.24",
-      "verificationUrls": [
-        "https://www.animenewsnetwork.com/news/2026-12-23/sekiro-no-defeat-tv-anime-new-video-reveals-opening-song-january-6-debut/.245139"
-      ],
-      "cover": "/images/briefing/2026-12-24-2.jpg"
-    },
-    {
-      "id": "brief-20261224-3-39d36e4d",
+      "id": "brief-20261225-4-a0a82a75",
       "category": "reading",
-      "title": "Inferrax：基于Rust与Metal 4.1的高效95B MoE模型推理引擎",
-      "originalTitle": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
-      "source": "Hacker News",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.23",
-      "url": "https://github.com/erfanzar/inferrex",
-      "tags": [
-        "github开源热门",
-        "AI大模型"
-      ],
-      "summary": "开源项目Inferrax基于Rust与Apple Metal 4.1 API开发，专为Mac终端设备优化大模型推理表现。该项目成功实现在仅23 GiB显存条件下运行95B参数的MoE混合专家模型，大幅降低端侧部署门槛。",
-      "highlights": [
-        "深度融合Rust与Metal 4.1底层硬件加速，专为Apple Silicon打造",
-        "在23 GiB显存限制下实现95B MoE模型的高效流畅推理"
-      ],
-      "readingNote": "端侧大模型推理极客必备项目，其内存与硬件优化思路极具学术与实用价值。",
-      "verifiedAt": "2026.12.24",
-      "verificationUrls": [
-        "https://github.com/erfanzar/inferrex"
-      ],
-      "cover": "/images/briefing/2026-12-24-3.jpg"
-    },
-    {
-      "id": "brief-20261224-4-22a51f27",
-      "category": "reading",
-      "title": "Pretrain-Index：开源前沿大模型预训练知识库与训练图谱",
-      "originalTitle": "Sudhendra/pretrain-index (★1756)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.19",
-      "url": "https://github.com/Sudhendra/pretrain-index",
-      "tags": [
-        "github开源热门",
-        "AI大模型"
-      ],
-      "summary": "Pretrain-Index是一个以Markdown为驱动的开源大模型预训练知识库，汇集了354项训练规范、1450条关联关系以及24家前沿实验室的算力集群信息，支持REST API与MCP系统无缝接入。",
-      "highlights": [
-        "系统梳理顶级AI机构的底层预训练规范与算力集群架构",
-        "提供标准的MCP集成接口，便于直接嵌入AI Agent工作流"
-      ],
-      "readingNote": "了解顶尖AI实验室预训练基础设施与演进全景图的绝佳开源资料库。",
-      "verifiedAt": "2026.12.24",
-      "verificationUrls": [
-        "https://github.com/Sudhendra/pretrain-index"
-      ],
-      "cover": "/images/briefing/2026-12-24-4.jpg"
-    },
-    {
-      "id": "brief-20261224-5-c222e8ef",
-      "category": "focus",
-      "title": "OpenAI展示GPT-Ada助力游戏开发：两周内打造两款原型游戏",
-      "originalTitle": "The next generation of game development",
+      "title": "机器之诗：OpenAI 探秘多 AI 智能体团队中的意外涌现与协作行为",
+      "originalTitle": "A Sonnet for Another Machine",
       "source": "openai.com",
       "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.21",
-      "url": "https://openai.com/index/next-generation-game-development",
+      "sourceDate": "2026.12.23",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "tags": [
-        "AI大模型",
-        "游戏"
+        "AI大模型"
       ],
-      "summary": "OpenAI展示了最新模型GPT-Ada在游戏开发领域的实际成果。团队在两周时间内协助电影制作团队改编了《CRITTERZ》，并从零构建了全新的互动游戏《Bite Size Town》，显著缩短了游戏研发周期。",
+      "summary": "OpenAI 针对多 AI 智能体群体在复杂交互环境中的社交与创作行为进行了深入研究。实验发现在特定的多智能体协作场景下，系统展现出了未经预设的社交涌现与创意表现，这对未来的 AI 对齐（Alignment）与安全控制提出了全新课题。",
       "highlights": [
-        "借助GPT-Ada快速生成代码与玩法机制，两周完成两款完整游戏搭建",
-        "验证了生成式AI作为全流程协同伙伴在互动娱乐领域的巨大潜力"
+        "揭示多智能体系统在无干预状态下的自主社交与创意涌现",
+        "探讨群体智能体对现有 AI 安全对齐机制带来的挑战与应对策略"
       ],
-      "readingNote": "生成式AI重塑游戏制作流程的前沿试验，展现了未来游戏管线的新范式。",
-      "verifiedAt": "2026.12.24",
+      "readingNote": "智能体研究从单机推理走向群体行为探索，具有极高的前瞻性研究价值。",
+      "verifiedAt": "2026.12.25",
       "verificationUrls": [
-        "https://openai.com/index/next-generation-game-development"
+        "https://openai.com/index/surprising-agent-behavior-in-eim1"
       ],
-      "cover": "/images/briefing/2026-12-24-5.jpg"
+      "cover": "/images/briefing/2026-12-25-4.jpg"
     },
     {
-      "id": "brief-20261224-6-04183e86",
+      "id": "brief-20261225-5-e66de53c",
       "category": "focus",
-      "title": "圣诞停火协议临近之际 乌克兰多地遭袭致至少14人死亡",
-      "originalTitle": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
-      "source": "feeds.bbci.co.uk",
-      "sourceOrg": "BBC News",
+      "title": "《杀戮尖塔2》发布2026年终特报 感谢玩家社区并开启年末假期",
+      "originalTitle": "涅奥通讯：2026年12月特报",
+      "source": "store.steampowered.com",
+      "sourceOrg": "Steam",
       "sourceDate": "2026.12.23",
-      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+      "url": "https://store.steampowered.com/news/app/2868840/view/737064457493022192",
       "tags": [
-        "时政"
+        "游戏"
       ],
-      "summary": "在圣诞停火协议即将生效之际，乌克兰多地遭遇持续空袭。扎波罗热地区包括一对母女在内至少14人不幸遇难，基辅的持续袭击还导致数万户家庭供电中断，局势依然严峻。",
+      "summary": "Mega Crit 团队发布了《杀戮尖塔2》在2026年的最后一期“涅奥通讯”。官方表达了对全球玩家在同人创作、Mod制作及测试反馈上极大热情的感谢，并宣布团队进入年末假期，期待在新一年带来更多高塔更新。",
       "highlights": [
-        "扎波罗热及基辅等多地遭袭击，造成严重人员伤亡与基础设施损坏",
-        "停火协议生效前的博弈加剧，地缘政治走向引发全球高度关注"
+        "官方高度评价社区在游戏反馈与二次创作上的积极贡献",
+        "开发团队开启休假模式，蓄力迎接后续版本的重磅更新"
       ],
-      "readingNote": "持续关注东欧局势演变及圣诞停火协议的具体落实情况。",
-      "verifiedAt": "2026.12.24",
+      "readingNote": "Roguelike 标杆续作备受瞩目，社区的高活跃度展示出极强的游戏生命力。",
+      "verifiedAt": "2026.12.25",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss"
+        "https://store.steampowered.com/news/app/2868840/view/737064457493022192"
       ],
-      "cover": "/images/briefing/2026-12-24-6.jpg"
+      "cover": "/images/briefing/2026-12-25-5.jpg"
+    },
+    {
+      "id": "brief-20261225-6-61f6658d",
+      "category": "focus",
+      "title": "《某暗部的少女共栖》新番放送开启 经典衍生作再登荧幕",
+      "originalTitle": "今日放送新番: 某暗部の少女共棲",
+      "source": "Bangumi 番组计划",
+      "sourceOrg": "Bangumi",
+      "sourceDate": "2026.12.25",
+      "url": "http://bgm.tv/subject/537738",
+      "tags": [
+        "ACGN"
+      ],
+      "summary": "根据《魔法禁书目录》官方外传小说改编的动画作品《某暗部的少女共栖》于今日正式开播。作品将视角聚焦于学园都市暗部组织中的少女们，展现了她们在暗影世界中生存与羁绊的沉重故事。",
+      "highlights": [
+        "“魔禁”宇宙全新外传动画化，聚焦暗部组织的少女生存纪实",
+        "还原原作沉稳暗黑的叙事风格，高人气暗部角色齐聚一堂"
+      ],
+      "readingNote": "魔禁粉丝不容错过的圣诞新番，感受学园都市暗面下的羁绊与战斗。",
+      "verifiedAt": "2026.12.25",
+      "verificationUrls": [
+        "http://bgm.tv/subject/537738"
+      ],
+      "cover": "/images/briefing/2026-12-25-6.jpg"
     }
   ]
 }
