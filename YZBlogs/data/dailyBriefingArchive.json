@@ -1,7 +1,163 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.25",
+  "asOfDate": "2026.12.26",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.25",
+        "weekday": "星期五",
+        "label": "每日选刊",
+        "notice": "今日关注：俄乌圣诞休战进展、Cloudflare大模型网络解耦架构、OpenAI智能体协作研究及《杀戮尖塔2》年终进展。"
+      },
+      "items": [
+        {
+          "id": "brief-20261225-1-72a39f3b",
+          "category": "news",
+          "title": "俄乌双方确认圣诞停火局势总体平稳 乌克兰与盟友呼吁延长期限",
+          "originalTitle": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC News",
+          "sourceDate": "2026.12.24",
+          "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "乌克兰总统泽连斯基与俄罗斯总统普京表示，当前的临时停火协议在大部分前线区域得到了有效落实，整体局势趋于平稳。尽管偶有轻微违规行为，但未对停火大局造成严重影响。乌克兰及其西方盟友目前正积极呼吁延长休战期限。",
+          "highlights": [
+            "前线大体保持平静，零星违规未破坏休战大局",
+            "乌克兰及多国盟友正推动延长临时停火协议"
+          ],
+          "readingNote": "休战协议的顺利执行为局势缓和带来一线曙光，未来能否常态化仍需观察。",
+          "verifiedAt": "2026.12.25",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-25-1.jpg"
+        },
+        {
+          "id": "brief-20261225-2-3178b04e",
+          "category": "news",
+          "title": "Skyfall：基于 Gemma 与 Apple Core AI 的本地 macOS 计算机操作 Agent",
+          "originalTitle": "PycKamil/skyfall (★2616)",
+          "source": "GitHub Trending",
+          "sourceOrg": "GitHub",
+          "sourceDate": "2026.12.19",
+          "url": "https://github.com/PycKamil/skyfall",
+          "tags": [
+            "GitHub开源热门",
+            "AI大模型"
+          ],
+          "summary": "Skyfall 是一款专为 macOS 设计的本地优先 AI 计算机操作助手。项目结合 Gemma 模型与苹果 Core AI 框架，能够实时理解用户屏幕内容并自主建议与执行操作，全程无需将隐私数据上传至云端。",
+          "highlights": [
+            "完全依托本地算力运行，确保用户屏幕数据与隐私安全",
+            "深度结合 Apple 硬件生态与 Gemma 大模型的端侧智能"
+          ],
+          "readingNote": "端侧 AI Agent 的新突破，兼顾了桌面自动化体验与个人隐私保护。",
+          "verifiedAt": "2026.12.25",
+          "verificationUrls": [
+            "https://github.com/PycKamil/skyfall"
+          ],
+          "cover": "/images/briefing/2026-12-25-2.jpg"
+        },
+        {
+          "id": "brief-20261225-3-ebe1d3fa",
+          "category": "reading",
+          "title": "超越 Prefill-Decode 解耦：Cloudflare 利用 TEPD 架构扩容多模态大模型",
+          "originalTitle": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+          "source": "Cloudflare Blog",
+          "sourceOrg": "Cloudflare",
+          "sourceDate": "2026.12.23",
+          "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+          "tags": [
+            "网络",
+            "AI大模型"
+          ],
+          "summary": "传统的 Prefill-Decode 分离架构在应对大规模多模态大模型推理时面临算力和带宽瓶颈。Cloudflare 提出 TEPD 架构，通过对 Tokenizer 和视觉编码器（Vision Encoder）进行独立解耦与高效路由，大幅提升了并发吞吐量。",
+          "highlights": [
+            "解耦视觉编码器与分发环节，破局多模态推理瓶颈",
+            "在边缘网络上实现了更高吞吐量与更低延迟的路由调度"
+          ],
+          "readingNote": "多模态大模型高性能部署的必读技术干货，展示了网络基础设施优化的新思路。",
+          "verifiedAt": "2026.12.25",
+          "verificationUrls": [
+            "https://blog.cloudflare.com/tepd-disaggregation/"
+          ],
+          "cover": "/images/briefing/2026-12-25-3.jpg"
+        },
+        {
+          "id": "brief-20261225-4-a0a82a75",
+          "category": "reading",
+          "title": "机器之诗：OpenAI 探秘多 AI 智能体团队中的意外涌现与协作行为",
+          "originalTitle": "A Sonnet for Another Machine",
+          "source": "openai.com",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.23",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "OpenAI 针对多 AI 智能体群体在复杂交互环境中的社交与创作行为进行了深入研究。实验发现在特定的多智能体协作场景下，系统展现出了未经预设的社交涌现与创意表现，这对未来的 AI 对齐（Alignment）与安全控制提出了全新课题。",
+          "highlights": [
+            "揭示多智能体系统在无干预状态下的自主社交与创意涌现",
+            "探讨群体智能体对现有 AI 安全对齐机制带来的挑战与应对策略"
+          ],
+          "readingNote": "智能体研究从单机推理走向群体行为探索，具有极高的前瞻性研究价值。",
+          "verifiedAt": "2026.12.25",
+          "verificationUrls": [
+            "https://openai.com/index/surprising-agent-behavior-in-eim1"
+          ],
+          "cover": "/images/briefing/2026-12-25-4.jpg"
+        },
+        {
+          "id": "brief-20261225-5-e66de53c",
+          "category": "focus",
+          "title": "《杀戮尖塔2》发布2026年终特报 感谢玩家社区并开启年末假期",
+          "originalTitle": "涅奥通讯：2026年12月特报",
+          "source": "store.steampowered.com",
+          "sourceOrg": "Steam",
+          "sourceDate": "2026.12.23",
+          "url": "https://store.steampowered.com/news/app/2868840/view/737064457493022192",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "Mega Crit 团队发布了《杀戮尖塔2》在2026年的最后一期“涅奥通讯”。官方表达了对全球玩家在同人创作、Mod制作及测试反馈上极大热情的感谢，并宣布团队进入年末假期，期待在新一年带来更多高塔更新。",
+          "highlights": [
+            "官方高度评价社区在游戏反馈与二次创作上的积极贡献",
+            "开发团队开启休假模式，蓄力迎接后续版本的重磅更新"
+          ],
+          "readingNote": "Roguelike 标杆续作备受瞩目，社区的高活跃度展示出极强的游戏生命力。",
+          "verifiedAt": "2026.12.25",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/2868840/view/737064457493022192"
+          ],
+          "cover": "/images/briefing/2026-12-25-5.jpg"
+        },
+        {
+          "id": "brief-20261225-6-61f6658d",
+          "category": "focus",
+          "title": "《某暗部的少女共栖》新番放送开启 经典衍生作再登荧幕",
+          "originalTitle": "今日放送新番: 某暗部の少女共棲",
+          "source": "Bangumi 番组计划",
+          "sourceOrg": "Bangumi",
+          "sourceDate": "2026.12.25",
+          "url": "http://bgm.tv/subject/537738",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "根据《魔法禁书目录》官方外传小说改编的动画作品《某暗部的少女共栖》于今日正式开播。作品将视角聚焦于学园都市暗部组织中的少女们，展现了她们在暗影世界中生存与羁绊的沉重故事。",
+          "highlights": [
+            "“魔禁”宇宙全新外传动画化，聚焦暗部组织的少女生存纪实",
+            "还原原作沉稳暗黑的叙事风格，高人气暗部角色齐聚一堂"
+          ],
+          "readingNote": "魔禁粉丝不容错过的圣诞新番，感受学园都市暗面下的羁绊与战斗。",
+          "verifiedAt": "2026.12.25",
+          "verificationUrls": [
+            "http://bgm.tv/subject/537738"
+          ],
+          "cover": "/images/briefing/2026-12-25-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.24",
@@ -4535,161 +4691,6 @@
           ],
           "cover": "/images/briefing/2026-11-26-6.jpg",
           "doi": ""
-        }
-      ]
-    },
-    {
-      "edition": {
-        "date": "2026.11.25",
-        "weekday": "星期三",
-        "label": "每日选刊",
-        "notice": "前沿AI展现惊人蛋白质设计与多任务代理能力，开源与游戏圈迎来重磅复刻热潮。"
-      },
-      "items": [
-        {
-          "id": "brief-20261125-1-05540a96",
-          "category": "reading",
-          "title": "OpenAI发布GPT-6模型，展现强大的内在蛋白质设计能力",
-          "originalTitle": "GPT-6 models demonstrate intrinsic protein-design capabilities",
-          "source": "openai.com",
-          "sourceOrg": "OpenAI",
-          "sourceDate": "2026.11.24",
-          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-          "tags": [
-            "AI大模型"
-          ],
-          "summary": "OpenAI最新发布的GPT-6模型利用先进的推理和代码生成能力，能够直接设计复杂的蛋白质结构与序列。实验室测试显示，其设计的蛋白质在五个目标上均表现出良好的结合能力，标志着大模型在生命科学领域的应用迈上新台阶。",
-          "highlights": [
-            "GPT-6通过推理与代码实现蛋白质结构和序列设计",
-            "实验室测试在五个目标靶点上均验证了结合能力"
-          ],
-          "readingNote": "大模型正从数字世界走向生物医药核心，AI驱动的合成生物学时代正在加速到来。",
-          "verifiedAt": "2026.11.25",
-          "verificationUrls": [
-            "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"
-          ],
-          "cover": "/images/briefing/2026-11-25-1.jpg"
-        },
-        {
-          "id": "brief-20261125-2-9215d2e5",
-          "category": "news",
-          "title": "GitHub开源热点：社区推进PC端运行GTA VI及兼容层探索",
-          "originalTitle": "Marvisak/VIctory (★11769)",
-          "source": "GitHub Trending",
-          "sourceOrg": "GitHub",
-          "sourceDate": "2026.11.23",
-          "url": "https://github.com/Marvisak/VIctory",
-          "tags": [
-            "github开源热门",
-            "游戏"
-          ],
-          "summary": "开源项目Marvisak/VIctory近期在GitHub上爆火，收获超1.1万星标。该项目汇聚了开源社区的技术力量，致力于在PC平台上尝试运行GTA VI，引发了逆向工程与主机游戏模拟领域的技术狂欢。",
-          "highlights": [
-            "GitHub单日热度飙升，收获超11700枚星标",
-            "探索在PC端复刻与运行当代主机大作的可行性"
-          ],
-          "readingNote": "极客们的硬核浪漫，开源力量再次挑战不可能的PC移植极限。",
-          "verifiedAt": "2026.11.25",
-          "verificationUrls": [
-            "https://github.com/Marvisak/VIctory"
-          ],
-          "cover": "/images/briefing/2026-11-25-2.jpg"
-        },
-        {
-          "id": "brief-20261125-3-02a5f344",
-          "category": "news",
-          "title": "《葬送的芙莉莲》衍生迷你漫画系列《Sōsō no Frieren: Betsutan》将于12月2日开载",
-          "originalTitle": "Frieren: Beyond Journey's End Manga Gets Spinoff Manga Mini-Series",
-          "source": "www.animenewsnetwork.com",
-          "sourceOrg": "Anime News Network",
-          "sourceDate": "2026.11.24",
-          "url": "https://www.animenewsnetwork.com/news/2026-11-24/frieren-beyond-journey-end-manga-gets-spinoff-manga-mini-series/.244165",
-          "tags": [
-            "ACGN"
-          ],
-          "summary": "据Anime News Network报道，热门奇幻作品《葬送的芙莉莲》将推出全新的衍生迷你漫画系列《Sōsō no Frieren: Betsutan》，官方定档于12月2日正式开载，为粉丝们带来更多关于原作世界的温馨短篇故事。",
-          "highlights": [
-            "官方宣布推出《葬送的芙莉莲》全新衍生短篇漫画",
-            "定于12月2日正式与读者见面"
-          ],
-          "readingNote": "芙莉莲的温情旅程延续，ACGN粉丝不可错过的治愈番外科幻补充。",
-          "verifiedAt": "2026.11.25",
-          "verificationUrls": [
-            "https://www.animenewsnetwork.com/news/2026-11-24/frieren-beyond-journey-end-manga-gets-spinoff-manga-mini-series/.244165"
-          ],
-          "cover": "/images/briefing/2026-11-25-3.jpg"
-        },
-        {
-          "id": "brief-20261125-4-6cffb1ba",
-          "category": "news",
-          "title": "Cloudflare发布安全警报：深度剖析nginx2root等多起关键内存漏洞",
-          "originalTitle": "nginx2root: Five new nginx vulnerabilities, and how Cloudflare protects origins from the worst of them",
-          "source": "Cloudflare Blog",
-          "sourceOrg": "Cloudflare",
-          "sourceDate": "2026.11.20",
-          "url": "https://blog.cloudflare.com/nginx2root/",
-          "tags": [
-            "网络"
-          ],
-          "summary": "Cloudflare技术博客披露了被称为“nginx2root”的五个Nginx内存损坏漏洞。这些严重漏洞允许未经身份验证的攻击者在服务器上执行代码，Cloudflare平台已通过WAF规则为所有用户提供默认拦截保护。",
-          "highlights": [
-            "曝光了Nginx中五个高危内存损坏漏洞",
-            "Cloudflare边缘代理与WAF已对全网客户提供默认防护"
-          ],
-          "readingNote": "服务器底层基础设施安全不容忽视，及时更新与边缘防护是网络运维的第一防线。",
-          "verifiedAt": "2026.11.25",
-          "verificationUrls": [
-            "https://blog.cloudflare.com/nginx2root/"
-          ],
-          "cover": "/images/briefing/2026-11-25-4.jpg"
-        },
-        {
-          "id": "brief-20261125-5-8b03025c",
-          "category": "news",
-          "title": "BBC报道称俄罗斯官方数据披露乌克兰战争导致约50万人伤亡",
-          "originalTitle": "Russia's own figures show almost 500,000 deaths in war in Ukraine",
-          "source": "feeds.bbci.co.uk",
-          "sourceOrg": "BBC News",
-          "sourceDate": "2026.11.25",
-          "url": "https://www.bbc.co.uk/news/articles/cmx27g533zwyo?at_medium=RSS&at_campaign=rss",
-          "tags": [
-            "时政"
-          ],
-          "summary": "英国广播公司（BBC）最新报道显示，泄露或官方间接流出的统计数据揭示了俄乌全面冲突给俄罗斯带来的巨大人口与死亡率模式改变，相关数字引发了国际社会的广泛关注与哀悼。",
-          "highlights": [
-            "统计表明乌克兰持久冲突对俄罗斯人口结构造成深远影响",
-            "外部独立数据与官方流出数字持续引发关注"
-          ],
-          "readingNote": "战争带来的沉重代价令人唏嘘，国际地缘政治格局依然充满动荡。",
-          "verifiedAt": "2026.11.25",
-          "verificationUrls": [
-            "https://www.bbc.co.uk/news/articles/cmx27g533zwyo?at_medium=RSS&at_campaign=rss"
-          ],
-          "cover": "/images/briefing/2026-11-25-5.jpg"
-        },
-        {
-          "id": "brief-20261125-6-9afc6c91",
-          "category": "news",
-          "title": "《AION2》与《少女前线》等Steam热门游戏迎来重大版本更新与运营调整",
-          "originalTitle": "[Notice] Updates to AION2 Operational Policy",
-          "source": "store.steampowered.com",
-          "sourceOrg": "Steam",
-          "sourceDate": "2026.11.25",
-          "url": "https://store.steampowered.com/news/app/3393110/view/675137971401262420",
-          "tags": [
-            "游戏"
-          ],
-          "summary": "Steam平台今日迎来多款热门游戏的密集更新。其中《AION2》公布了全新的黑色星期五外观皮肤与运营策略调整，多款二次元及独立游戏也推出了版本大版本维护与玩法扩充，为玩家带来丰富的假期体验。",
-          "highlights": [
-            "《AION2》更新运营策略并推出黑五专属外观Lookbook",
-            "多款Steam热门游戏在今日同步进行版本更新与维护"
-          ],
-          "readingNote": "游戏圈岁末活动接踵而至，肝度与钱包都在面临双重考验。",
-          "verifiedAt": "2026.11.25",
-          "verificationUrls": [
-            "https://store.steampowered.com/news/app/3393110/view/675137971401262420"
-          ],
-          "cover": "/images/briefing/2026-11-25-6.jpg"
         }
       ]
     }

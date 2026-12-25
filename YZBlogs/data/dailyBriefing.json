@@ -1,156 +1,154 @@
 {
   "edition": {
-    "date": "2026.12.25",
-    "weekday": "星期五",
+    "date": "2026.12.26",
+    "weekday": "星期六",
     "label": "每日选刊",
-    "notice": "今日关注：俄乌圣诞休战进展、Cloudflare大模型网络解耦架构、OpenAI智能体协作研究及《杀戮尖塔2》年终进展。"
+    "notice": "今日选刊涵盖AI大模型金融落地、芯片法案局势、Cloudflare实时网络防御及2027新番展望。"
   },
   "items": [
     {
-      "id": "brief-20261225-1-72a39f3b",
+      "id": "brief-20261226-1-1c217b22",
       "category": "news",
-      "title": "俄乌双方确认圣诞停火局势总体平稳 乌克兰与盟友呼吁延长期限",
-      "originalTitle": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
-      "source": "feeds.bbci.co.uk",
-      "sourceOrg": "BBC News",
-      "sourceDate": "2026.12.24",
-      "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "时政"
-      ],
-      "summary": "乌克兰总统泽连斯基与俄罗斯总统普京表示，当前的临时停火协议在大部分前线区域得到了有效落实，整体局势趋于平稳。尽管偶有轻微违规行为，但未对停火大局造成严重影响。乌克兰及其西方盟友目前正积极呼吁延长休战期限。",
-      "highlights": [
-        "前线大体保持平静，零星违规未破坏休战大局",
-        "乌克兰及多国盟友正推动延长临时停火协议"
-      ],
-      "readingNote": "休战协议的顺利执行为局势缓和带来一线曙光，未来能否常态化仍需观察。",
-      "verifiedAt": "2026.12.25",
-      "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss"
-      ],
-      "cover": "/images/briefing/2026-12-25-1.jpg"
-    },
-    {
-      "id": "brief-20261225-2-3178b04e",
-      "category": "news",
-      "title": "Skyfall：基于 Gemma 与 Apple Core AI 的本地 macOS 计算机操作 Agent",
-      "originalTitle": "PycKamil/skyfall (★2616)",
-      "source": "GitHub Trending",
-      "sourceOrg": "GitHub",
-      "sourceDate": "2026.12.19",
-      "url": "https://github.com/PycKamil/skyfall",
-      "tags": [
-        "GitHub开源热门",
-        "AI大模型"
-      ],
-      "summary": "Skyfall 是一款专为 macOS 设计的本地优先 AI 计算机操作助手。项目结合 Gemma 模型与苹果 Core AI 框架，能够实时理解用户屏幕内容并自主建议与执行操作，全程无需将隐私数据上传至云端。",
-      "highlights": [
-        "完全依托本地算力运行，确保用户屏幕数据与隐私安全",
-        "深度结合 Apple 硬件生态与 Gemma 大模型的端侧智能"
-      ],
-      "readingNote": "端侧 AI Agent 的新突破，兼顾了桌面自动化体验与个人隐私保护。",
-      "verifiedAt": "2026.12.25",
-      "verificationUrls": [
-        "https://github.com/PycKamil/skyfall"
-      ],
-      "cover": "/images/briefing/2026-12-25-2.jpg"
-    },
-    {
-      "id": "brief-20261225-3-ebe1d3fa",
-      "category": "reading",
-      "title": "超越 Prefill-Decode 解耦：Cloudflare 利用 TEPD 架构扩容多模态大模型",
-      "originalTitle": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
-      "source": "Cloudflare Blog",
-      "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.23",
-      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
-      "tags": [
-        "网络",
-        "AI大模型"
-      ],
-      "summary": "传统的 Prefill-Decode 分离架构在应对大规模多模态大模型推理时面临算力和带宽瓶颈。Cloudflare 提出 TEPD 架构，通过对 Tokenizer 和视觉编码器（Vision Encoder）进行独立解耦与高效路由，大幅提升了并发吞吐量。",
-      "highlights": [
-        "解耦视觉编码器与分发环节，破局多模态推理瓶颈",
-        "在边缘网络上实现了更高吞吐量与更低延迟的路由调度"
-      ],
-      "readingNote": "多模态大模型高性能部署的必读技术干货，展示了网络基础设施优化的新思路。",
-      "verifiedAt": "2026.12.25",
-      "verificationUrls": [
-        "https://blog.cloudflare.com/tepd-disaggregation/"
-      ],
-      "cover": "/images/briefing/2026-12-25-3.jpg"
-    },
-    {
-      "id": "brief-20261225-4-a0a82a75",
-      "category": "reading",
-      "title": "机器之诗：OpenAI 探秘多 AI 智能体团队中的意外涌现与协作行为",
-      "originalTitle": "A Sonnet for Another Machine",
-      "source": "openai.com",
+      "title": "OpenAI推出面向金融服务的ChatGPT，升级至GPT-6.3 Astra",
+      "originalTitle": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "source": "OpenAI",
       "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.23",
-      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "sourceDate": "2026.12.22",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
       "tags": [
         "AI大模型"
       ],
-      "summary": "OpenAI 针对多 AI 智能体群体在复杂交互环境中的社交与创作行为进行了深入研究。实验发现在特定的多智能体协作场景下，系统展现出了未经预设的社交涌现与创意表现，这对未来的 AI 对齐（Alignment）与安全控制提出了全新课题。",
+      "summary": "OpenAI宣布推出搭载GPT-6.3 Astra的金融服务专属ChatGPT，显著增强了金融推理能力、公司筛选工具以及深度数据检索能力，助力专业机构进行高效财报分析与市场研究。",
       "highlights": [
-        "揭示多智能体系统在无干预状态下的自主社交与创意涌现",
-        "探讨群体智能体对现有 AI 安全对齐机制带来的挑战与应对策略"
+        "升级至GPT-6.3 Astra模型，金融推理与数据搜索能力大幅提升",
+        "集成专项公司筛选与扩展财务数据集，服务金融分析师与机构"
       ],
-      "readingNote": "智能体研究从单机推理走向群体行为探索，具有极高的前瞻性研究价值。",
-      "verifiedAt": "2026.12.25",
+      "readingNote": "AI在垂直领域的落地加速，大模型金融推理能力正跃升至全新台阶。",
+      "verifiedAt": "2026.12.26",
       "verificationUrls": [
-        "https://openai.com/index/surprising-agent-behavior-in-eim1"
+        "https://openai.com/index/chatgpt-financial-services-updates"
       ],
-      "cover": "/images/briefing/2026-12-25-4.jpg"
+      "cover": "/images/briefing/2026-12-26-1.jpg"
     },
     {
-      "id": "brief-20261225-5-e66de53c",
-      "category": "focus",
-      "title": "《杀戮尖塔2》发布2026年终特报 感谢玩家社区并开启年末假期",
-      "originalTitle": "涅奥通讯：2026年12月特报",
+      "id": "brief-20261226-2-c6b544e4",
+      "category": "news",
+      "title": "Steam热门动作游戏发布圣诞重磅更新：底层性能大幅提升",
+      "originalTitle": "THE CHRISTMAS UPDATE: The Biggest Speed Update So Far!",
       "source": "store.steampowered.com",
       "sourceOrg": "Steam",
-      "sourceDate": "2026.12.23",
-      "url": "https://store.steampowered.com/news/app/2868840/view/737064457493022192",
+      "sourceDate": "2026.12.25",
+      "url": "https://store.steampowered.com/news/app/5246700/view/268690734545111640",
       "tags": [
         "游戏"
       ],
-      "summary": "Mega Crit 团队发布了《杀戮尖塔2》在2026年的最后一期“涅奥通讯”。官方表达了对全球玩家在同人创作、Mod制作及测试反馈上极大热情的感谢，并宣布团队进入年末假期，期待在新一年带来更多高塔更新。",
+      "summary": "Steam平台热门游戏迎来了抢先体验以来最大规模的性能优化更新。本次更新显著提升了多人同屏大战场战斗下的渲染效率与运行流畅度，突破了此前困扰玩家的瓶颈。",
       "highlights": [
-        "官方高度评价社区在游戏反馈与二次创作上的积极贡献",
-        "开发团队开启休假模式，蓄力迎接后续版本的重磅更新"
+        "大规模战斗场景性能突破，支持更流畅的高帧率对战",
+        "针对单人与联机模式同步进行底层算力瓶颈消除"
       ],
-      "readingNote": "Roguelike 标杆续作备受瞩目，社区的高活跃度展示出极强的游戏生命力。",
-      "verifiedAt": "2026.12.25",
+      "readingNote": "年末重磅更新，大幅改善大场面战斗的渲染与帧率表现。",
+      "verifiedAt": "2026.12.26",
       "verificationUrls": [
-        "https://store.steampowered.com/news/app/2868840/view/737064457493022192"
+        "https://store.steampowered.com/news/app/5246700/view/268690734545111640"
       ],
-      "cover": "/images/briefing/2026-12-25-5.jpg"
+      "cover": "/images/briefing/2026-12-26-2.jpg"
     },
     {
-      "id": "brief-20261225-6-61f6658d",
+      "id": "brief-20261226-3-99c82fb2",
+      "category": "reading",
+      "title": "Cloudflare揭秘：如何用eBPF为实时业务打造UDP Flood防护",
+      "originalTitle": "How we built UDP flood protection for Cloudflare Realtime",
+      "source": "Cloudflare Blog",
+      "sourceOrg": "Cloudflare",
+      "sourceDate": "2026.12.22",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "tags": [
+        "网络"
+      ],
+      "summary": "针对实时网络业务遭受的大流量UDP攻击，Cloudflare详细阐述了其如何在边缘节点利用eBPF Socket Filter技术，构建高效无感抗DDoS防线的技术架构与实践经验。",
+      "highlights": [
+        "在内核边缘利用eBPF套接字过滤器实现极低延迟的抗DDoS过滤",
+        "成功应对突发流量冲击，保障全球低延迟实时音视频业务稳定运行"
+      ],
+      "readingNote": "网络安全与边缘计算的精妙结合，对高并发架构师极具参考价值。",
+      "verifiedAt": "2026.12.26",
+      "verificationUrls": [
+        "https://blog.cloudflare.com/dos-protection-stun-turn/"
+      ],
+      "cover": "/images/briefing/2026-12-26-3.jpg"
+    },
+    {
+      "id": "brief-20261226-4-fc06b4cd",
+      "category": "reading",
+      "title": "RSIBench研究：AI Agent能否实现智能框架的自我迭代与进化？",
+      "originalTitle": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "source": "Hugging Face Papers",
+      "sourceOrg": "Hugging Face",
+      "sourceDate": "2026.12.26",
+      "url": "https://huggingface.co/papers/2612.41450",
+      "tags": [
+        "AI大模型"
+      ],
+      "summary": "递归自我提升（RSI）是通用人工智能的核心课题。最新论文提出RSIBench基准，评估AI Agent在优化自身上下文利用、工具调度与反馈机制等 Harness 框架上的自我进化能力。",
+      "highlights": [
+        "建立评估AI Agent改进自身运行框架能力的定量基准",
+        "探讨大模型如何通过优化工具与上下文框架实现递归自我提升"
+      ],
+      "readingNote": "探究AI从‘回答问题’迈向‘自主重构底层运行环境’的关键一步。",
+      "verifiedAt": "2026.12.26",
+      "verificationUrls": [
+        "https://huggingface.co/papers/2612.41450"
+      ],
+      "cover": "/images/briefing/2026-12-26-4.jpg"
+    },
+    {
+      "id": "brief-20261226-5-2044f3cb",
       "category": "focus",
-      "title": "《某暗部的少女共栖》新番放送开启 经典衍生作再登荧幕",
-      "originalTitle": "今日放送新番: 某暗部の少女共棲",
-      "source": "Bangumi 番组计划",
-      "sourceOrg": "Bangumi",
+      "title": "中国就美国芯片法案发出警告：或引发全球经济混乱与贸易战",
+      "originalTitle": "China warns of global economic chaos over US chip law",
+      "source": "feeds.bbci.co.uk",
+      "sourceOrg": "BBC News",
       "sourceDate": "2026.12.25",
-      "url": "http://bgm.tv/subject/537738",
+      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "时政"
+      ],
+      "summary": "针对美国最新升级的芯片法案限制，中国政府发出严正警告，指出该法案将严重破坏全球半导体供应链稳定性，甚至可能引发大规模贸易战与全球经济混乱。",
+      "highlights": [
+        "警告美国芯片管制政策将推高全球产业链成本并引发经济动荡",
+        "地缘政治与半导体封锁加剧，国际商业合作面临巨大不确定性"
+      ],
+      "readingNote": "半导体产业地缘博弈再升级，全球科技供应链持续面临冲击。",
+      "verifiedAt": "2026.12.26",
+      "verificationUrls": [
+        "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+      ],
+      "cover": "/images/briefing/2026-12-26-5.jpg"
+    },
+    {
+      "id": "brief-20261226-6-d7d314d4",
+      "category": "focus",
+      "title": "2027年冬季最受期待动画公布：《电击Daisy》等新作云集",
+      "originalTitle": "The Most Anticipated Anime of Winter 2027",
+      "source": "www.animenewsnetwork.com",
+      "sourceOrg": "Anime News Network",
+      "sourceDate": "2026.12.25",
+      "url": "https://www.animenewsnetwork.com/seasonal/2027/winter/.244126",
       "tags": [
         "ACGN"
       ],
-      "summary": "根据《魔法禁书目录》官方外传小说改编的动画作品《某暗部的少女共栖》于今日正式开播。作品将视角聚焦于学园都市暗部组织中的少女们，展现了她们在暗影世界中生存与羁绊的沉重故事。",
+      "summary": "Anime News Network发布了2027年冬季档最受期待的动画阵容盘点。其中包括由上野壮太执导的经典少女漫画改编作品《电击Daisy》，以及noitaminA企划的新作《Bless》等重磅作品。",
       "highlights": [
-        "“魔禁”宇宙全新外传动画化，聚焦暗部组织的少女生存纪实",
-        "还原原作沉稳暗黑的叙事风格，高人气暗部角色齐聚一堂"
+        "经典少女漫《电击Daisy》迎动画化，由知名导演上野壮太操刀",
+        "noitaminA档期推出作画精良的新作《Bless》，备受漫迷瞩目"
       ],
-      "readingNote": "魔禁粉丝不容错过的圣诞新番，感受学园都市暗面下的羁绊与战斗。",
-      "verifiedAt": "2026.12.25",
+      "readingNote": "明年冬季新番前瞻，多部高人气改编与精品原创动画值得关注。",
+      "verifiedAt": "2026.12.26",
       "verificationUrls": [
-        "http://bgm.tv/subject/537738"
+        "https://www.animenewsnetwork.com/seasonal/2027/winter/.244126"
       ],
-      "cover": "/images/briefing/2026-12-25-6.jpg"
+      "cover": "/images/briefing/2026-12-26-6.jpg"
     }
   ]
 }
