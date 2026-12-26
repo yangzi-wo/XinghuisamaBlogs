@@ -1,154 +1,154 @@
 {
   "edition": {
-    "date": "2026.12.26",
-    "weekday": "星期六",
+    "date": "2026.12.27",
+    "weekday": "星期日",
     "label": "每日选刊",
-    "notice": "今日选刊涵盖AI大模型金融落地、芯片法案局势、Cloudflare实时网络防御及2027新番展望。"
+    "notice": "今日看点：端侧开源AI追平前沿仅隔11个月，塔科夫S2赛季重磅开启，《黑色五叶草》宣布制作最终季。"
   },
   "items": [
     {
-      "id": "brief-20261226-1-1c217b22",
+      "id": "brief-20261227-1-0b74d8a2",
       "category": "news",
-      "title": "OpenAI推出面向金融服务的ChatGPT，升级至GPT-6.3 Astra",
-      "originalTitle": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "source": "OpenAI",
-      "sourceOrg": "OpenAI",
-      "sourceDate": "2026.12.22",
-      "url": "https://openai.com/index/chatgpt-financial-services-updates",
-      "tags": [
-        "AI大模型"
-      ],
-      "summary": "OpenAI宣布推出搭载GPT-6.3 Astra的金融服务专属ChatGPT，显著增强了金融推理能力、公司筛选工具以及深度数据检索能力，助力专业机构进行高效财报分析与市场研究。",
-      "highlights": [
-        "升级至GPT-6.3 Astra模型，金融推理与数据搜索能力大幅提升",
-        "集成专项公司筛选与扩展财务数据集，服务金融分析师与机构"
-      ],
-      "readingNote": "AI在垂直领域的落地加速，大模型金融推理能力正跃升至全新台阶。",
-      "verifiedAt": "2026.12.26",
-      "verificationUrls": [
-        "https://openai.com/index/chatgpt-financial-services-updates"
-      ],
-      "cover": "/images/briefing/2026-12-26-1.jpg"
-    },
-    {
-      "id": "brief-20261226-2-c6b544e4",
-      "category": "news",
-      "title": "Steam热门动作游戏发布圣诞重磅更新：底层性能大幅提升",
-      "originalTitle": "THE CHRISTMAS UPDATE: The Biggest Speed Update So Far!",
-      "source": "store.steampowered.com",
-      "sourceOrg": "Steam",
-      "sourceDate": "2026.12.25",
-      "url": "https://store.steampowered.com/news/app/5246700/view/268690734545111640",
-      "tags": [
-        "游戏"
-      ],
-      "summary": "Steam平台热门游戏迎来了抢先体验以来最大规模的性能优化更新。本次更新显著提升了多人同屏大战场战斗下的渲染效率与运行流畅度，突破了此前困扰玩家的瓶颈。",
-      "highlights": [
-        "大规模战斗场景性能突破，支持更流畅的高帧率对战",
-        "针对单人与联机模式同步进行底层算力瓶颈消除"
-      ],
-      "readingNote": "年末重磅更新，大幅改善大场面战斗的渲染与帧率表现。",
-      "verifiedAt": "2026.12.26",
-      "verificationUrls": [
-        "https://store.steampowered.com/news/app/5246700/view/268690734545111640"
-      ],
-      "cover": "/images/briefing/2026-12-26-2.jpg"
-    },
-    {
-      "id": "brief-20261226-3-99c82fb2",
-      "category": "reading",
-      "title": "Cloudflare揭秘：如何用eBPF为实时业务打造UDP Flood防护",
-      "originalTitle": "How we built UDP flood protection for Cloudflare Realtime",
-      "source": "Cloudflare Blog",
-      "sourceOrg": "Cloudflare",
-      "sourceDate": "2026.12.22",
-      "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
-      "tags": [
-        "网络"
-      ],
-      "summary": "针对实时网络业务遭受的大流量UDP攻击，Cloudflare详细阐述了其如何在边缘节点利用eBPF Socket Filter技术，构建高效无感抗DDoS防线的技术架构与实践经验。",
-      "highlights": [
-        "在内核边缘利用eBPF套接字过滤器实现极低延迟的抗DDoS过滤",
-        "成功应对突发流量冲击，保障全球低延迟实时音视频业务稳定运行"
-      ],
-      "readingNote": "网络安全与边缘计算的精妙结合，对高并发架构师极具参考价值。",
-      "verifiedAt": "2026.12.26",
-      "verificationUrls": [
-        "https://blog.cloudflare.com/dos-protection-stun-turn/"
-      ],
-      "cover": "/images/briefing/2026-12-26-3.jpg"
-    },
-    {
-      "id": "brief-20261226-4-fc06b4cd",
-      "category": "reading",
-      "title": "RSIBench研究：AI Agent能否实现智能框架的自我迭代与进化？",
-      "originalTitle": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-      "source": "Hugging Face Papers",
-      "sourceOrg": "Hugging Face",
+      "title": "泽连斯基警告停火前或遭俄军大规模袭击",
+      "originalTitle": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
+      "source": "BBC News",
+      "sourceOrg": "BBC",
       "sourceDate": "2026.12.26",
-      "url": "https://huggingface.co/papers/2612.41450",
-      "tags": [
-        "AI大模型"
-      ],
-      "summary": "递归自我提升（RSI）是通用人工智能的核心课题。最新论文提出RSIBench基准，评估AI Agent在优化自身上下文利用、工具调度与反馈机制等 Harness 框架上的自我进化能力。",
-      "highlights": [
-        "建立评估AI Agent改进自身运行框架能力的定量基准",
-        "探讨大模型如何通过优化工具与上下文框架实现递归自我提升"
-      ],
-      "readingNote": "探究AI从‘回答问题’迈向‘自主重构底层运行环境’的关键一步。",
-      "verifiedAt": "2026.12.26",
-      "verificationUrls": [
-        "https://huggingface.co/papers/2612.41450"
-      ],
-      "cover": "/images/briefing/2026-12-26-4.jpg"
-    },
-    {
-      "id": "brief-20261226-5-2044f3cb",
-      "category": "focus",
-      "title": "中国就美国芯片法案发出警告：或引发全球经济混乱与贸易战",
-      "originalTitle": "China warns of global economic chaos over US chip law",
-      "source": "feeds.bbci.co.uk",
-      "sourceOrg": "BBC News",
-      "sourceDate": "2026.12.25",
-      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
       "tags": [
         "时政"
       ],
-      "summary": "针对美国最新升级的芯片法案限制，中国政府发出严正警告，指出该法案将严重破坏全球半导体供应链稳定性，甚至可能引发大规模贸易战与全球经济混乱。",
+      "summary": "乌克兰总统泽连斯基发出警告称，在下一轮停火协议生效前，俄军可能会发动“大规模”空袭。基辅近期袭击已造成1死13伤，扎波罗热和敖德萨等地亦遭遇多轮轰炸。",
       "highlights": [
-        "警告美国芯片管制政策将推高全球产业链成本并引发经济动荡",
-        "地缘政治与半导体封锁加剧，国际商业合作面临巨大不确定性"
+        "泽连斯基提醒警惕停火窗口期前的密集空袭",
+        "基辅、扎波罗热及敖德萨等多地基础设施遭遇破坏"
       ],
-      "readingNote": "半导体产业地缘博弈再升级，全球科技供应链持续面临冲击。",
-      "verifiedAt": "2026.12.26",
+      "readingNote": "停火前夕往往是冲突博弈最剧烈的时刻，需密切关注地缘局势演变。",
+      "verifiedAt": "2026.12.27",
       "verificationUrls": [
-        "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+        "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss"
       ],
-      "cover": "/images/briefing/2026-12-26-5.jpg"
+      "cover": "/images/briefing/2026-12-27-1.jpg"
     },
     {
-      "id": "brief-20261226-6-d7d314d4",
-      "category": "focus",
-      "title": "2027年冬季最受期待动画公布：《电击Daisy》等新作云集",
-      "originalTitle": "The Most Anticipated Anime of Winter 2027",
-      "source": "www.animenewsnetwork.com",
+      "id": "brief-20261227-2-f90a1fb5",
+      "category": "news",
+      "title": "《黑色五叶草》TV动画官宣制作最终季",
+      "originalTitle": "Black Clover Anime Gets 'Final Season'",
+      "source": "Anime News Network",
       "sourceOrg": "Anime News Network",
-      "sourceDate": "2026.12.25",
-      "url": "https://www.animenewsnetwork.com/seasonal/2027/winter/.244126",
+      "sourceDate": "2026.12.26",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-26/black-clover-anime-gets-final-season/.245241",
       "tags": [
         "ACGN"
       ],
-      "summary": "Anime News Network发布了2027年冬季档最受期待的动画阵容盘点。其中包括由上野壮太执导的经典少女漫画改编作品《电击Daisy》，以及noitaminA企划的新作《Bless》等重磅作品。",
+      "summary": "热门少年漫改动画《黑色五叶草》在第二季完结后，官方正式宣布将制作“最终季”（Final Season），阿斯塔与尤诺的冒险物语迎来终章。",
       "highlights": [
-        "经典少女漫《电击Daisy》迎动画化，由知名导演上野壮太操刀",
-        "noitaminA档期推出作画精良的新作《Bless》，备受漫迷瞩目"
+        "第二季完结后即刻宣布最终季制作计划",
+        "粉丝热切期待王都决战与最终章高光剧情的呈现"
       ],
-      "readingNote": "明年冬季新番前瞻，多部高人气改编与精品原创动画值得关注。",
-      "verifiedAt": "2026.12.26",
+      "readingNote": "经典少年热血漫改动画即将迎来高潮终章，期待制作团队的最终发挥。",
+      "verifiedAt": "2026.12.27",
       "verificationUrls": [
-        "https://www.animenewsnetwork.com/seasonal/2027/winter/.244126"
+        "https://www.animenewsnetwork.com/news/2026-12-26/black-clover-anime-gets-final-season/.245241"
       ],
-      "cover": "/images/briefing/2026-12-26-6.jpg"
+      "cover": "/images/briefing/2026-12-27-2.jpg"
+    },
+    {
+      "id": "brief-20261227-3-fa7f3c76",
+      "category": "reading",
+      "title": "前沿AI能力下沉：端侧开源模型仅落后顶尖模型11个月",
+      "originalTitle": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "source": "Hacker News",
+      "sourceOrg": "Epoch AI",
+      "sourceDate": "2026.12.26",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "tags": [
+        "AI大模型"
+      ],
+      "summary": "最新数据分析显示，能够在个人笔记本上流畅运行的开源大模型，在综合能力上仅落后业界最顶尖的前沿模型约11个月。开源社区正以前所未有的速度缩小端侧AI的性能差距。",
+      "highlights": [
+        "端侧开源模型追赶前沿梯队的时间差缩短至约11个月",
+        "轻量化蒸馏与量化技术让个人设备拥有了极强推理能力"
+      ],
+      "readingNote": "端侧AI的爆发预示着未来个人算力普及与隐私计算的重大转变。",
+      "verifiedAt": "2026.12.27",
+      "verificationUrls": [
+        "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+      ],
+      "cover": "/images/briefing/2026-12-27-3.jpg"
+    },
+    {
+      "id": "brief-20261227-4-f29c0d58",
+      "category": "reading",
+      "title": "Proxmox VE高危漏洞：容器控制台可提权至宿主机Root",
+      "originalTitle": "Proxmox VE flaw lets container console users run commands as root on the host",
+      "source": "Hacker News",
+      "sourceOrg": "StepSecurity",
+      "sourceDate": "2026.12.26",
+      "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+      "tags": [
+        "网络"
+      ],
+      "summary": "虚拟化管理平台Proxmox VE暴露重大安全漏洞（CVE-2026-157312）。攻击者仅凭LXC容器控制台权限，即可通过spiceterm组件逃逸并直接获取宿主机Root最高控制权。",
+      "highlights": [
+        "漏洞起源于spiceterm控制台组件的权限校验缺陷",
+        "影响广大私有云及自建服务器管理者，官方已紧急推送补丁"
+      ],
+      "readingNote": "虚拟化逃逸漏洞危害极高，使用Proxmox的主机管理员请务必尽快更新升级。",
+      "verifiedAt": "2026.12.27",
+      "verificationUrls": [
+        "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root"
+      ],
+      "cover": "/images/briefing/2026-12-27-4.jpg"
+    },
+    {
+      "id": "brief-20261227-5-afb83719",
+      "category": "focus",
+      "title": "《逃离塔科夫》1.4.0更新：S2赛季“UNTAR之手”开启",
+      "originalTitle": "《逃离塔科夫》1.4.0.0版本 更新日志",
+      "source": "Steam",
+      "sourceOrg": "Battlestate Games",
+      "sourceDate": "2026.12.26",
+      "url": "https://store.steampowered.com/news/app/3932890/view/759583093144161401",
+      "tags": [
+        "游戏"
+      ],
+      "summary": "《逃离塔科夫》正式推出1.4.0.0版本并开启第二赛季“UNTAR之手”。联合国部队将深入诺文斯克地区，玩家可参与掩护平民撤离的大型行动，并体验全新的全局战场机制。",
+      "highlights": [
+        "UNTAR联合国部队加入地图，清剿违规PMC与Scav",
+        "新增第二赛季专属全局效果与撤离主题系列任务"
+      ],
+      "readingNote": "新赛季新阵营机制加入，塔科夫撤离点与战术对抗再次全面升级。",
+      "verifiedAt": "2026.12.27",
+      "verificationUrls": [
+        "https://store.steampowered.com/news/app/3932890/view/759583093144161401"
+      ],
+      "cover": "/images/briefing/2026-12-27-5.jpg"
+    },
+    {
+      "id": "brief-20261227-6-00c2129b",
+      "category": "focus",
+      "title": "fursonek/smooth：Rust打造高颜值Win11部件替换库",
+      "originalTitle": "fursonek/smooth (★5829)",
+      "source": "GitHub Trending",
+      "sourceOrg": "GitHub",
+      "sourceDate": "2026.12.24",
+      "url": "https://github.com/fursonek/smooth",
+      "tags": [
+        "GitHub开源热门"
+      ],
+      "summary": "基于Rust语言构建的Windows 11系统界面增强项目。它彻底重构了Win11的任务栏、控制面板、开始菜单及窗口切换器，兼具极高的颜值与极致流畅的性能表现。",
+      "highlights": [
+        "采用Rust编写，系统资源占用极低且响应迅速",
+        "全面美化与自定义Win11系统交互组件"
+      ],
+      "readingNote": "想改造Windows 11界面外观的高阶桌面玩家不容错过的极简开源利器。",
+      "verifiedAt": "2026.12.27",
+      "verificationUrls": [
+        "https://github.com/fursonek/smooth"
+      ],
+      "cover": "/images/briefing/2026-12-27-6.jpg"
     }
   ]
 }

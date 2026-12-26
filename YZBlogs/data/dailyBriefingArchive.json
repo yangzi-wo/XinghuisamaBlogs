@@ -1,7 +1,161 @@
 {
   "windowDays": 30,
-  "asOfDate": "2026.12.26",
+  "asOfDate": "2026.12.27",
   "issues": [
+    {
+      "edition": {
+        "date": "2026.12.26",
+        "weekday": "星期六",
+        "label": "每日选刊",
+        "notice": "今日选刊涵盖AI大模型金融落地、芯片法案局势、Cloudflare实时网络防御及2027新番展望。"
+      },
+      "items": [
+        {
+          "id": "brief-20261226-1-1c217b22",
+          "category": "news",
+          "title": "OpenAI推出面向金融服务的ChatGPT，升级至GPT-6.3 Astra",
+          "originalTitle": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "source": "OpenAI",
+          "sourceOrg": "OpenAI",
+          "sourceDate": "2026.12.22",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "OpenAI宣布推出搭载GPT-6.3 Astra的金融服务专属ChatGPT，显著增强了金融推理能力、公司筛选工具以及深度数据检索能力，助力专业机构进行高效财报分析与市场研究。",
+          "highlights": [
+            "升级至GPT-6.3 Astra模型，金融推理与数据搜索能力大幅提升",
+            "集成专项公司筛选与扩展财务数据集，服务金融分析师与机构"
+          ],
+          "readingNote": "AI在垂直领域的落地加速，大模型金融推理能力正跃升至全新台阶。",
+          "verifiedAt": "2026.12.26",
+          "verificationUrls": [
+            "https://openai.com/index/chatgpt-financial-services-updates"
+          ],
+          "cover": "/images/briefing/2026-12-26-1.jpg"
+        },
+        {
+          "id": "brief-20261226-2-c6b544e4",
+          "category": "news",
+          "title": "Steam热门动作游戏发布圣诞重磅更新：底层性能大幅提升",
+          "originalTitle": "THE CHRISTMAS UPDATE: The Biggest Speed Update So Far!",
+          "source": "store.steampowered.com",
+          "sourceOrg": "Steam",
+          "sourceDate": "2026.12.25",
+          "url": "https://store.steampowered.com/news/app/5246700/view/268690734545111640",
+          "tags": [
+            "游戏"
+          ],
+          "summary": "Steam平台热门游戏迎来了抢先体验以来最大规模的性能优化更新。本次更新显著提升了多人同屏大战场战斗下的渲染效率与运行流畅度，突破了此前困扰玩家的瓶颈。",
+          "highlights": [
+            "大规模战斗场景性能突破，支持更流畅的高帧率对战",
+            "针对单人与联机模式同步进行底层算力瓶颈消除"
+          ],
+          "readingNote": "年末重磅更新，大幅改善大场面战斗的渲染与帧率表现。",
+          "verifiedAt": "2026.12.26",
+          "verificationUrls": [
+            "https://store.steampowered.com/news/app/5246700/view/268690734545111640"
+          ],
+          "cover": "/images/briefing/2026-12-26-2.jpg"
+        },
+        {
+          "id": "brief-20261226-3-99c82fb2",
+          "category": "reading",
+          "title": "Cloudflare揭秘：如何用eBPF为实时业务打造UDP Flood防护",
+          "originalTitle": "How we built UDP flood protection for Cloudflare Realtime",
+          "source": "Cloudflare Blog",
+          "sourceOrg": "Cloudflare",
+          "sourceDate": "2026.12.22",
+          "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+          "tags": [
+            "网络"
+          ],
+          "summary": "针对实时网络业务遭受的大流量UDP攻击，Cloudflare详细阐述了其如何在边缘节点利用eBPF Socket Filter技术，构建高效无感抗DDoS防线的技术架构与实践经验。",
+          "highlights": [
+            "在内核边缘利用eBPF套接字过滤器实现极低延迟的抗DDoS过滤",
+            "成功应对突发流量冲击，保障全球低延迟实时音视频业务稳定运行"
+          ],
+          "readingNote": "网络安全与边缘计算的精妙结合，对高并发架构师极具参考价值。",
+          "verifiedAt": "2026.12.26",
+          "verificationUrls": [
+            "https://blog.cloudflare.com/dos-protection-stun-turn/"
+          ],
+          "cover": "/images/briefing/2026-12-26-3.jpg"
+        },
+        {
+          "id": "brief-20261226-4-fc06b4cd",
+          "category": "reading",
+          "title": "RSIBench研究：AI Agent能否实现智能框架的自我迭代与进化？",
+          "originalTitle": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+          "source": "Hugging Face Papers",
+          "sourceOrg": "Hugging Face",
+          "sourceDate": "2026.12.26",
+          "url": "https://huggingface.co/papers/2612.41450",
+          "tags": [
+            "AI大模型"
+          ],
+          "summary": "递归自我提升（RSI）是通用人工智能的核心课题。最新论文提出RSIBench基准，评估AI Agent在优化自身上下文利用、工具调度与反馈机制等 Harness 框架上的自我进化能力。",
+          "highlights": [
+            "建立评估AI Agent改进自身运行框架能力的定量基准",
+            "探讨大模型如何通过优化工具与上下文框架实现递归自我提升"
+          ],
+          "readingNote": "探究AI从‘回答问题’迈向‘自主重构底层运行环境’的关键一步。",
+          "verifiedAt": "2026.12.26",
+          "verificationUrls": [
+            "https://huggingface.co/papers/2612.41450"
+          ],
+          "cover": "/images/briefing/2026-12-26-4.jpg"
+        },
+        {
+          "id": "brief-20261226-5-2044f3cb",
+          "category": "focus",
+          "title": "中国就美国芯片法案发出警告：或引发全球经济混乱与贸易战",
+          "originalTitle": "China warns of global economic chaos over US chip law",
+          "source": "feeds.bbci.co.uk",
+          "sourceOrg": "BBC News",
+          "sourceDate": "2026.12.25",
+          "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+          "tags": [
+            "时政"
+          ],
+          "summary": "针对美国最新升级的芯片法案限制，中国政府发出严正警告，指出该法案将严重破坏全球半导体供应链稳定性，甚至可能引发大规模贸易战与全球经济混乱。",
+          "highlights": [
+            "警告美国芯片管制政策将推高全球产业链成本并引发经济动荡",
+            "地缘政治与半导体封锁加剧，国际商业合作面临巨大不确定性"
+          ],
+          "readingNote": "半导体产业地缘博弈再升级，全球科技供应链持续面临冲击。",
+          "verifiedAt": "2026.12.26",
+          "verificationUrls": [
+            "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+          ],
+          "cover": "/images/briefing/2026-12-26-5.jpg"
+        },
+        {
+          "id": "brief-20261226-6-d7d314d4",
+          "category": "focus",
+          "title": "2027年冬季最受期待动画公布：《电击Daisy》等新作云集",
+          "originalTitle": "The Most Anticipated Anime of Winter 2027",
+          "source": "www.animenewsnetwork.com",
+          "sourceOrg": "Anime News Network",
+          "sourceDate": "2026.12.25",
+          "url": "https://www.animenewsnetwork.com/seasonal/2027/winter/.244126",
+          "tags": [
+            "ACGN"
+          ],
+          "summary": "Anime News Network发布了2027年冬季档最受期待的动画阵容盘点。其中包括由上野壮太执导的经典少女漫画改编作品《电击Daisy》，以及noitaminA企划的新作《Bless》等重磅作品。",
+          "highlights": [
+            "经典少女漫《电击Daisy》迎动画化，由知名导演上野壮太操刀",
+            "noitaminA档期推出作画精良的新作《Bless》，备受漫迷瞩目"
+          ],
+          "readingNote": "明年冬季新番前瞻，多部高人气改编与精品原创动画值得关注。",
+          "verifiedAt": "2026.12.26",
+          "verificationUrls": [
+            "https://www.animenewsnetwork.com/seasonal/2027/winter/.244126"
+          ],
+          "cover": "/images/briefing/2026-12-26-6.jpg"
+        }
+      ]
+    },
     {
       "edition": {
         "date": "2026.12.25",
@@ -4530,167 +4684,6 @@
             "https://www.bbc.co.uk/news/articles/cqlymky8kpzjo?at_medium=RSS&at_campaign=rss"
           ],
           "cover": "/images/briefing/2026-11-27-6.jpg"
-        }
-      ]
-    },
-    {
-      "edition": {
-        "date": "2026.11.26",
-        "weekday": "星期四",
-        "label": "每日选刊",
-        "notice": "今日科技与文化前沿：AI大模型突破蛋白质设计，开源社区热议GTA VI PC移植进展。"
-      },
-      "items": [
-        {
-          "id": "brief-20261126-1-aebbf9e4",
-          "category": "news",
-          "title": "GPT-6模型展现蛋白质设计能力",
-          "originalTitle": "GPT-6 models demonstrate intrinsic protein-design capabilities",
-          "source": "openai.com",
-          "sourceOrg": "OpenAI",
-          "sourceDate": "2026.11.24",
-          "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-          "tags": [
-            "AI大模型"
-          ],
-          "summary": "OpenAI最新发布的GPT-6模型在蛋白质结构与序列设计上展现出卓越的推理能力。实验室测试表明，该模型能够设计出具有实际结合能力的蛋白质，为生物医药研发带来新可能。",
-          "highlights": [
-            "模型具备蛋白质结构推理能力",
-            "实验室测试验证了结合活性"
-          ],
-          "readingNote": "AI在生物科学领域的应用正从辅助转向创造，值得密切关注。",
-          "verifiedAt": "2026.11.26",
-          "verificationUrls": [
-            "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"
-          ],
-          "cover": "/images/briefing/2026-11-26-1.jpg",
-          "doi": ""
-        },
-        {
-          "id": "brief-20261126-2-b7e1c1b0",
-          "category": "news",
-          "title": "《At 25:00, in Akasaka》BL漫画宣布动画化",
-          "originalTitle": "'At 25:00, in Akasaka' Boys-Love Manga Gets TV Anime in 2027",
-          "source": "www.animenewsnetwork.com",
-          "sourceOrg": "Anime News Network",
-          "sourceDate": "2026.11.25",
-          "url": "https://www.animenewsnetwork.com/news/2026-11-25/at-25-00-in-akasaka-boys-love-manga-gets-tv-anime-in-2027/.244187",
-          "tags": [
-            "ACGN"
-          ],
-          "summary": "夏野宽子创作的BL漫画《在赤坂，25点》正式宣布将于2027年推出TV动画。该作由齐藤壮马与佐藤拓也担任主演，讲述了演艺圈背景下的情感故事。",
-          "highlights": [
-            "2027年动画化确定",
-            "齐藤壮马与佐藤拓也领衔主演"
-          ],
-          "readingNote": "演艺圈题材的BL作品，期待动画对原作细腻情感的还原。",
-          "verifiedAt": "2026.11.26",
-          "verificationUrls": [
-            "https://www.animenewsnetwork.com/news/2026-11-25/at-25-00-in-akasaka-boys-love-manga-gets-tv-anime-in-2027/.244187"
-          ],
-          "cover": "/images/briefing/2026-11-26-2.jpg",
-          "doi": ""
-        },
-        {
-          "id": "brief-20261126-3-cc154f12",
-          "category": "reading",
-          "title": "OWE-Bench：衡量现实世界工程能力的基准",
-          "originalTitle": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
-          "source": "Hugging Face Papers",
-          "sourceOrg": "Hugging Face",
-          "sourceDate": "2026.11.26",
-          "url": "https://huggingface.co/papers/2611.30017",
-          "tags": [
-            "AI大模型"
-          ],
-          "summary": "OWE-Bench是一个全新的长周期工程基准测试，涵盖了软件工程、物理工程、机器学习等领域的26项复杂任务，旨在评估AI模型在真实工程环境中的实际解决问题能力。",
-          "highlights": [
-            "涵盖26项长周期工程任务",
-            "多学科领域专家共同编写"
-          ],
-          "readingNote": "AI评估正从简单的问答转向复杂的工程实践，这是衡量模型实用性的关键。",
-          "verifiedAt": "2026.11.26",
-          "verificationUrls": [
-            "https://huggingface.co/papers/2611.30017"
-          ],
-          "cover": "/images/briefing/2026-11-26-3.jpg",
-          "doi": ""
-        },
-        {
-          "id": "brief-20261126-4-0869063c",
-          "category": "reading",
-          "title": "Cloudflare推出AI代理搜索功能",
-          "originalTitle": "Introducing Search for Agents",
-          "source": "Cloudflare Blog",
-          "sourceOrg": "Cloudflare",
-          "sourceDate": "2026.11.25",
-          "url": "https://blog.cloudflare.com/search-for-agents/",
-          "tags": [
-            "网络"
-          ],
-          "summary": "Cloudflare推出了一项新功能，允许网站一键开启AI代理搜索支持，通过自动内容索引和发现API，使网站内容能被AI智能体更高效地检索与利用。",
-          "highlights": [
-            "一键开启AI代理搜索",
-            "支持自动内容索引与HTTP QUERY"
-          ],
-          "readingNote": "这是网站适应AI时代检索方式的重要基础设施升级。",
-          "verifiedAt": "2026.11.26",
-          "verificationUrls": [
-            "https://blog.cloudflare.com/search-for-agents/"
-          ],
-          "cover": "/images/briefing/2026-11-26-4.jpg",
-          "doi": ""
-        },
-        {
-          "id": "brief-20261126-5-96b21c34",
-          "category": "focus",
-          "title": "GitHub热门：GTA VI PC移植项目",
-          "originalTitle": "Marvisak/VIctory (★12349)",
-          "source": "GitHub Trending",
-          "sourceOrg": "GitHub",
-          "sourceDate": "2026.11.23",
-          "url": "https://github.com/Marvisak/VIctory",
-          "tags": [
-            "github开源热门",
-            "游戏"
-          ],
-          "summary": "开源项目VIctory在GitHub上引发热议，该项目致力于通过社区力量实现《GTA VI》的PC移植与兼容运行，目前已获得超过1.2万颗星标。",
-          "highlights": [
-            "社区驱动的PC移植尝试",
-            "GitHub热门开源项目"
-          ],
-          "readingNote": "开源社区对大作移植的热情极高，但技术实现难度巨大，建议关注后续进展。",
-          "verifiedAt": "2026.11.26",
-          "verificationUrls": [
-            "https://github.com/Marvisak/VIctory"
-          ],
-          "cover": "/images/briefing/2026-11-26-5.jpg",
-          "doi": ""
-        },
-        {
-          "id": "brief-20261126-6-00e16b8b",
-          "category": "focus",
-          "title": "俄乌冲突最新伤亡数据披露",
-          "originalTitle": "Russia's own figures show it has lost nearly 500,000 people in Ukraine war",
-          "source": "feeds.bbci.co.uk",
-          "sourceOrg": "BBC",
-          "sourceDate": "2026.11.25",
-          "url": "https://www.bbc.co.uk/news/articles/cmx27g533zwyo?at_medium=RSS&at_campaign=rss",
-          "tags": [
-            "时政"
-          ],
-          "summary": "据BBC报道，泄露的数据显示俄乌战争已导致俄罗斯方面近50万人伤亡，这场全面入侵从根本上改变了俄罗斯国内的人口死亡模式。",
-          "highlights": [
-            "伤亡人数近50万",
-            "人口死亡模式发生改变"
-          ],
-          "readingNote": "战争带来的深远影响持续发酵，国际局势依然严峻。",
-          "verifiedAt": "2026.11.26",
-          "verificationUrls": [
-            "https://www.bbc.co.uk/news/articles/cmx27g533zwyo?at_medium=RSS&at_campaign=rss"
-          ],
-          "cover": "/images/briefing/2026-11-26-6.jpg",
-          "doi": ""
         }
       ]
     }

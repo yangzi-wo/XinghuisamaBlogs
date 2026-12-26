@@ -1,14 +1,6 @@
 {
   "version": 1,
   "covers": {
-    "2026.11.26": {
-      "src": "/images/briefing/2026-11-26-1.jpg",
-      "alt": "2026.11.26 每日选刊封面",
-      "theme": "biotech laboratory, DNA double helix hologram, white-haired dragon girl, scientific research equipment, glowing blue dat",
-      "model": "doubao-seedream-5-0-flash-260915",
-      "sha256": "059d3aee29fdf87861b78fcfc2b07312258336bac93bfc6c86660b8716e3a477",
-      "sourceSha256": "059d3aee29fdf87861b78fcfc2b07312258336bac93bfc6c86660b8716e3a477"
-    },
     "2026.11.27": {
       "src": "/images/briefing/2026-11-27-1.jpg",
       "alt": "2026.11.27 每日选刊封面",
@@ -248,6 +240,14 @@
       "model": "doubao-seedream-5-0-flash-260915",
       "sha256": "9c02f741eca4bc92fbe39951b6e5f549dd7f8f69bf62e99d9db148d354681316",
       "sourceSha256": "9c02f741eca4bc92fbe39951b6e5f549dd7f8f69bf62e99d9db148d354681316"
+    },
+    "2026.12.27": {
+      "src": "/images/briefing/2026-12-27-1.jpg",
+      "alt": "2026.12.27 每日选刊封面",
+      "theme": "holding press microphone, global newsroom studio, broadcast camera, live news ticker background",
+      "model": "doubao-seedream-5-0-flash-260915",
+      "sha256": "f4e28a6f78095a5f2cb6b9368e69f4b4f676aa68456a499c2f3a7507e80d0dd5",
+      "sourceSha256": "f4e28a6f78095a5f2cb6b9368e69f4b4f676aa68456a499c2f3a7507e80d0dd5"
     }
   }
 }
